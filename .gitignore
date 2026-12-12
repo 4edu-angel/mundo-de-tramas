@@ -8,6 +8,7 @@ node_modules/
 out/
 *.tsbuildinfo
 *.zip
+*.tar.gz
 
 # Testing & Playwright artifacts
 coverage/

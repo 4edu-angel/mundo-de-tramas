@@ -8,14 +8,14 @@ describe("RuleSearchEngine (Fuse.js over faithful rule transcriptions)", () => {
   const engine = new RuleSearchEngine(pages);
 
   const requiredQueries: Array<{ query: string; expectedPages: number[] }> = [
-    { query: "Mana", expectedPages: [2, 3, 7] },
-    { query: "Estamina", expectedPages: [2, 3, 4] },
+    { query: "Mana", expectedPages: [2, 3, 6] },
+    { query: "Estamina", expectedPages: [2, 3, 6] },
     { query: "Constituição", expectedPages: [2, 3, 4] },
-    { query: "Guerreiro", expectedPages: [2, 3, 5, 6] },
+    { query: "Guerreiro", expectedPages: [2, 4, 5] },
     { query: "Arcanista", expectedPages: [2] },
-    { query: "Ataque mágico", expectedPages: [5, 6] },
-    { query: "Pontos de Domínio", expectedPages: [4, 7] },
-    { query: "Despertar de Habilidade", expectedPages: [4] },
+    { query: "Ataque mágico", expectedPages: [4, 5] },
+    { query: "Pontos de Domínio", expectedPages: [3, 6] },
+    { query: "Despertar de Habilidade", expectedPages: [3] },
   ];
 
   for (const { query, expectedPages } of requiredQueries) {
@@ -32,7 +32,7 @@ describe("RuleSearchEngine (Fuse.js over faithful rule transcriptions)", () => {
     expect(typoResults.length).toBeGreaterThan(0);
 
     const noAccentResults = engine.search("Dominio de Magias");
-    expect(noAccentResults[0]?.page.pageNumber).toBe(7);
+    expect(noAccentResults[0]?.page.pageNumber).toBe(6);
 
     const noAccentAttr = engine.search("Constituicao");
     expect(noAccentAttr.length).toBeGreaterThan(0);

@@ -13,11 +13,10 @@ test.describe("Mundo de Tramas — Livro de Regras Digital Interativo", () => {
 
     await page.goto("/", { waitUntil: "networkidle" });
 
-    // 1. Verifica todas as 6 imagens oficiais + capa acessíveis via HTTP 200
+    // 1. Verifica todas as 5 imagens oficiais + capa acessíveis via HTTP 200
     const assetUrls = [
       "/books/livro-de-regras/cover.jpg",
       "/books/livro-de-regras/pages/page-02-perfis-e-classes.jpeg",
-      "/books/livro-de-regras/pages/page-03-aumento-por-nivel.png",
       "/books/livro-de-regras/pages/page-04-atributos-e-evolucao.png",
       "/books/livro-de-regras/pages/page-05-atributos-e-modificadores.png",
       "/books/livro-de-regras/pages/page-06-ataques-por-passos.png",
@@ -100,17 +99,17 @@ test.describe("Mundo de Tramas — Livro de Regras Digital Interativo", () => {
         }
       }
 
-      // Visão Geral (Miniaturas) -> salto para Pág. 06
+      // Visão Geral (Miniaturas) -> salto para Pág. 05 (Ataques por Passos)
       await page.getByTestId("btn-toggle-overview").click();
       await expect(page.getByTestId("page-overview-modal")).toBeVisible();
       await page.waitForTimeout(300);
       if (shotDir) {
         await page.screenshot({ path: `${shotDir}/24-v3-overview-modal.png` });
       }
-      await page.getByTestId("overview-card-page-6").click();
+      await page.getByTestId("overview-card-page-5").click();
       await expect(page.getByTestId("page-overview-modal")).toBeHidden();
       await page.waitForTimeout(1400);
-      await expect(pageIndicator).toContainText("06");
+      await expect(pageIndicator).toContainText("05");
 
       // Ferramentas de Mesa: Rolador de Passos + Calculadora Oficial
       await page.getByTestId("btn-toggle-tools").click();
@@ -155,9 +154,9 @@ test.describe("Mundo de Tramas — Livro de Regras Digital Interativo", () => {
     // 4. Navegação, índice, busca Fuse.js e marcadores persistentes
     await page.getByTestId("btn-toggle-index").click();
     await expect(page.getByTestId("interactive-index-drawer")).toBeVisible();
-    await page.getByTestId("index-item-page-7").click();
+    await page.getByTestId("index-item-page-6").click();
     await page.waitForTimeout(1500);
-    await expect(pageIndicator).toContainText("07");
+    await expect(pageIndicator).toContainText("06");
 
     await page.getByTestId("btn-toggle-search").click();
     await expect(page.getByTestId("rule-search-modal")).toBeVisible();

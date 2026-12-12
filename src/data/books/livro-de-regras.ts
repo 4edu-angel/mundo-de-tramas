@@ -11,7 +11,7 @@ export const LIVRO_DE_REGRAS_MANIFEST: BookManifest = {
   coverImage: "/books/livro-de-regras/cover.jpg",
   spineTitle: "MUNDO DE TRAMAS",
   description:
-    "Compêndio oficial de regras básicas para o RPG de mesa Mundo de Tramas: perfis, classes, evolução por nível, atributos, modificadores, ataques por passos e domínio de magias e técnicas.",
+    "Compêndio oficial de regras básicas para o RPG de mesa Mundo de Tramas: perfis, classes, atributos, modificadores, ataques por passos e domínio de magias e técnicas.",
   status: "available",
   isBuiltIn: true,
   theme: {
@@ -46,7 +46,7 @@ export const LIVRO_DE_REGRAS_MANIFEST: BookManifest = {
       ruleVersion: "1.0",
       kind: "index",
       transcription:
-        "Índice Geral — Mundo de Tramas, Livro de Regras. Capítulo 01: Índice Geral (Página 01). Capítulo 02: Sistema de Perfis e Classes (Página 02). Capítulo 03: Sistema de Aumento por Nível (Página 03). Capítulo 04: Sistema de Atributos e Evolução (Página 04). Capítulo 05: Atributos e Modificadores (Página 05). Capítulo 06: Ataques por Passos (Página 06). Capítulo 07: Domínio de Magias e Técnicas (Página 07). Capítulo 08: Colofão e Encerramento (Página 08).",
+        "Índice Geral — Mundo de Tramas, Livro de Regras. Capítulo 01: Índice Geral (Página 01). Capítulo 02: Sistema de Perfis e Classes (Página 02). Capítulo 03: Sistema de Atributos e Evolução (Página 03). Capítulo 04: Atributos e Modificadores (Página 04). Capítulo 05: Ataques por Passos (Página 05). Capítulo 06: Domínio de Magias e Técnicas (Página 06). Capítulo 07: Colofão e Encerramento (Página 07).",
     },
     {
       id: "page-02-perfis-e-classes",
@@ -100,58 +100,8 @@ export const LIVRO_DE_REGRAS_MANIFEST: BookManifest = {
 7. Fórmula definitiva: Dado do Perfil + Bônus da Classe + Modificador do Atributo = Ganho permanente do recurso. Vida e Estamina usam Constituição. Mana usa Inteligência. Neste modelo, os passos dos dados aumentam automaticamente com o nível.`,
     },
     {
-      id: "page-03-aumento-por-nivel",
-      pageNumber: 3,
-      title: "Sistema de Aumento por Nível",
-      chapter: "Aumento por Nível",
-      imagePath: "/books/livro-de-regras/pages/page-03-aumento-por-nivel.png",
-      description:
-        "Guia rápido de progressão de recursos, ganhos por classe, especializações de Mago e Combatente, evolução ao subir de nível e aquisição de habilidades.",
-      keywords: [
-        "aumento por nível",
-        "subir de nível",
-        "ganhos por classe",
-        "magos",
-        "combatentes",
-        "feiticeiro",
-        "necromante",
-        "invocador",
-        "guerreiro",
-        "cavaleiro",
-        "espadachim",
-        "assassino",
-        "especializações",
-        "vida",
-        "estamina",
-        "mana",
-        "constituição",
-        "inteligência",
-        "evolução",
-        "despertar",
-        "habilidade",
-        "50%",
-      ],
-      displayOrder: 3,
-      status: "published",
-      ruleVersion: "1.0",
-      kind: "image",
-      transcription: `Sistema de Aumento por Nível — Guia rápido de progressão de recursos, atributos e habilidades.
-Visão Geral: Ao subir de nível, o personagem recebe recursos e faz escolhas que definem sua evolução.
-Ganhos por Classe:
-Magos (Feiticeiro, Necromante, Invocador): Vida 1d4 + Constituição, Estamina 1d6 + Constituição, Mana 1d8 + Inteligência. Mais mana, menos resistência física.
-Combatentes (Guerreiro, Cavaleiro, Espadachim, Assassino): Vida 1d8 + Constituição, Estamina 1d6 + Constituição, Mana 1d4 + Inteligência. Mais vigor e resistência, menos foco em mana.
-Especializações:
-Especialização de Mago: Feiticeiro — aumento de passo no dado de Vida ou Mana; Necromante — aumento de passo no dado de Mana; Invocador — aumento de passo no dado de Vida ou Mana.
-Especialização de Combatente: Guerreiro — aumento de passo no dado de Vida; Cavaleiro — aumento de passo no dado de Vida ou Estamina; Espadachim — aumento de passo no dado de Vida, Estamina ou Mana; Assassino — aumento de passo no dado de Estamina.
-Ao Subir de Nível:
-1º Ganho: Receba os valores de Vida, Estamina e Mana conforme sua classe.
-2º Evolução: Aumentar 1 atributo em +2 ou Adquirir 1 habilidade abaixo do seu nível atual. A habilidade escolhida começa com 50% do despertar completo.
-Habilidades: A habilidade escolhida começa com 50% do despertar completo. Apenas habilidades abaixo do nível atual podem ser escolhidas.
-Resumo: ganhe seus recursos da classe e escolha 1 evolução a cada nível.`,
-    },
-    {
       id: "page-04-atributos-e-evolucao",
-      pageNumber: 4,
+      pageNumber: 3,
       title: "Sistema de Atributos e Evolução",
       chapter: "Atributos e Evolução",
       imagePath: "/books/livro-de-regras/pages/page-04-atributos-e-evolucao.png",
@@ -182,7 +132,7 @@ Resumo: ganhe seus recursos da classe e escolha 1 evolução a cada nível.`,
         "estamina",
         "mana",
       ],
-      displayOrder: 4,
+      displayOrder: 3,
       status: "published",
       ruleVersion: "1.0",
       kind: "image",
@@ -203,7 +153,7 @@ Observação de balanceamento: Os 10 pontos iniciais e o limite inicial de +3 s�
     },
     {
       id: "page-05-atributos-e-modificadores",
-      pageNumber: 5,
+      pageNumber: 4,
       title: "Atributos e Modificadores",
       chapter: "Atributos e Modificadores",
       imagePath:
@@ -233,7 +183,7 @@ Observação de balanceamento: Os 10 pontos iniciais e o limite inicial de +3 s�
         "constituição",
         "esquiva",
       ],
-      displayOrder: 5,
+      displayOrder: 4,
       status: "published",
       ruleVersion: "1.0",
       kind: "image",
@@ -248,7 +198,7 @@ Resumo: Os passos mostram a evolução da classe. Os modificadores mostram a cap
     },
     {
       id: "page-06-ataques-por-passos",
-      pageNumber: 6,
+      pageNumber: 5,
       title: "Ataques por Passos",
       chapter: "Ataques por Passos",
       imagePath: "/books/livro-de-regras/pages/page-06-ataques-por-passos.png",
@@ -276,7 +226,7 @@ Resumo: Os passos mostram a evolução da classe. Os modificadores mostram a cap
         "assassino",
         "aumento de passo",
       ],
-      displayOrder: 6,
+      displayOrder: 5,
       status: "published",
       ruleVersion: "1.0",
       kind: "image",
@@ -292,7 +242,7 @@ Resumo: Ataques evoluem por passos, subindo para o próximo dado da escala sem a
     },
     {
       id: "page-07-dominio-magias-tecnicas",
-      pageNumber: 7,
+      pageNumber: 6,
       title: "Domínio de Magias e Técnicas",
       chapter: "Domínio de Magias e Técnicas",
       imagePath:
@@ -324,7 +274,7 @@ Resumo: Ataques evoluem por passos, subindo para o próximo dado da escala sem a
         "mana",
         "estamina",
       ],
-      displayOrder: 7,
+      displayOrder: 6,
       status: "published",
       ruleVersion: "1.0",
       kind: "image",
@@ -340,7 +290,7 @@ Resumo: o nível mostra a experiência do personagem. O domínio mostra o quanto
     },
     {
       id: "page-08-encerramento",
-      pageNumber: 8,
+      pageNumber: 7,
       title: "Colofão — Fim do Livro de Regras",
       chapter: "Encerramento",
       imagePath: null,
@@ -354,7 +304,7 @@ Resumo: o nível mostra a experiência do personagem. O domínio mostra o quanto
         "mundo de tramas",
         "biblioteca",
       ],
-      displayOrder: 8,
+      displayOrder: 7,
       status: "published",
       ruleVersion: "1.0",
       kind: "colophon",

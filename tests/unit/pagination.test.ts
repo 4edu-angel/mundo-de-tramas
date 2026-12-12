@@ -12,17 +12,16 @@ import {
 import type { BookManifest, BookPageData } from "@/types/book";
 
 describe("Pagination & Data-Driven Book Geometry", () => {
-  it("normalizes all 8 official pages in display order", () => {
+  it("normalizes all 7 official pages in display order", () => {
     const pages = getPublishedPages(LIVRO_DE_REGRAS_MANIFEST);
-    expect(pages).toHaveLength(8);
+    expect(pages).toHaveLength(7);
     expect(pages[0].title).toBe("Índice Geral");
     expect(pages[1].title).toBe("Sistema de Perfis e Classes");
-    expect(pages[2].title).toBe("Sistema de Aumento por Nível");
-    expect(pages[3].title).toBe("Sistema de Atributos e Evolução");
-    expect(pages[4].title).toBe("Atributos e Modificadores");
-    expect(pages[5].title).toBe("Ataques por Passos");
-    expect(pages[6].title).toBe("Domínio de Magias e Técnicas");
-    expect(pages[7].kind).toBe("colophon");
+    expect(pages[2].title).toBe("Sistema de Atributos e Evolução");
+    expect(pages[3].title).toBe("Atributos e Modificadores");
+    expect(pages[4].title).toBe("Ataques por Passos");
+    expect(pages[5].title).toBe("Domínio de Magias e Técnicas");
+    expect(pages[6].kind).toBe("colophon");
   });
 
   it("pairs spreads matching the official layout (Page 01 left, Page 02 right)", () => {
@@ -32,7 +31,7 @@ describe("Pagination & Data-Driven Book Geometry", () => {
     expect(spreads[0].leftPage?.pageNumber).toBe(1);
     expect(spreads[0].rightPage?.pageNumber).toBe(2);
     expect(spreads[3].leftPage?.pageNumber).toBe(7);
-    expect(spreads[3].rightPage?.pageNumber).toBe(8);
+    expect(spreads[3].rightPage).toBeNull();
   });
 
   it("builds physically coherent turnable sheets with independent front and back pages", () => {
@@ -73,14 +72,14 @@ describe("Pagination & Data-Driven Book Geometry", () => {
     };
 
     const published = getPublishedPages(largeManifest);
-    // 8 iniciais + 111 publicadas (1 draft ignorada) = 119
-    expect(published).toHaveLength(119);
+    // 7 iniciais + 111 publicadas (1 draft ignorada) = 118
+    expect(published).toHaveLength(118);
     const largeMetrics = calculateBookMetrics(published);
 
-    expect(largeMetrics.totalSpreads).toBe(60);
+    expect(largeMetrics.totalSpreads).toBe(59);
     expect(largeMetrics.blockThickness).toBeGreaterThan(baseMetrics.blockThickness);
     expect(largeMetrics.spineWidth).toBeGreaterThan(baseMetrics.spineWidth);
-    expect(getIndexEntries(published)).toHaveLength(118);
+    expect(getIndexEntries(published)).toHaveLength(117);
   });
 
   it("maps page numbers to spread indices and bounded preload windows", () => {
