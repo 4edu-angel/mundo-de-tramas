@@ -7,11 +7,11 @@ export const LIVRO_DE_REGRAS_MANIFEST: BookManifest = {
   subtitle: "LIVRO DE REGRAS",
   category: "Livro de Regras",
   edition: "1ª Edição Digital",
-  ruleVersion: "1.0",
+  ruleVersion: "1.1",
   coverImage: "/books/livro-de-regras/cover.jpg",
   spineTitle: "MUNDO DE TRAMAS",
   description:
-    "Compêndio oficial de regras básicas para o RPG de mesa Mundo de Tramas: perfis, classes, atributos, modificadores, ataques por passos e domínio de magias e técnicas.",
+    "Compêndio oficial de regras básicas para o RPG de mesa Mundo de Tramas: perfis, classes, atributos, perícias por passos, combate (ataque e defesa), armas, armaduras, escudos e domínio de magias e técnicas.",
   status: "available",
   isBuiltIn: true,
   theme: {
@@ -25,11 +25,15 @@ export const LIVRO_DE_REGRAS_MANIFEST: BookManifest = {
     metalColor: "#B89551",
   },
   pages: [
+    // =========================================================================
+    // ABERTURA 1 (Págs. 01–02): Índice Geral | Perfis e Classes
+    // =========================================================================
     {
       id: "page-01-indice",
       pageNumber: 1,
       title: "Índice Geral",
       chapter: "Índice",
+      section: "Abertura",
       imagePath: null,
       description:
         "Sumário interativo do Livro de Regras de Mundo de Tramas com acesso direto a todos os capítulos.",
@@ -43,16 +47,17 @@ export const LIVRO_DE_REGRAS_MANIFEST: BookManifest = {
       ],
       displayOrder: 1,
       status: "published",
-      ruleVersion: "1.0",
+      ruleVersion: "1.1",
       kind: "index",
       transcription:
-        "Índice Geral — Mundo de Tramas, Livro de Regras. Capítulo 01: Índice Geral (Página 01). Capítulo 02: Sistema de Perfis e Classes (Página 02). Capítulo 03: Sistema de Atributos e Evolução (Página 03). Capítulo 04: Atributos e Modificadores (Página 04). Capítulo 05: Ataques por Passos (Página 05). Capítulo 06: Domínio de Magias e Técnicas (Página 06). Capítulo 07: Colofão e Encerramento (Página 07).",
+        "Índice Geral — Mundo de Tramas, Livro de Regras. Página 01: Índice Geral. Página 02: Sistema de Perfis e Classes. Página 03: Sistema de Atributos e Evolução. Página 04: Atributos e Modificadores. Página 05: Sistema de Perícias por Passos. Página 06: Perícias Disponíveis. Página 07: Ataques por Passos. Página 08: Sistema de Defesa no Combate. Página 09: Sistema de Armas. Página 10: Armaduras e Escudos. Página 11: Domínio de Magias e Técnicas. Página 12: Colofão e Encerramento.",
     },
     {
       id: "page-02-perfis-e-classes",
       pageNumber: 2,
       title: "Sistema de Perfis e Classes",
       chapter: "Perfis e Classes",
+      section: "Personagem & Atributos",
       imagePath: "/books/livro-de-regras/pages/page-02-perfis-e-classes.jpeg",
       description:
         "Base inicial dos perfis Arcanista e Combatente, dados-base de evolução, bônus de classe, progressão dos passos e fórmula definitiva de recursos.",
@@ -99,11 +104,16 @@ export const LIVRO_DE_REGRAS_MANIFEST: BookManifest = {
 6. Exemplo prático: Guerreiro — Recursos iniciais no nível 1: Vida 16 (12 + 4), Estamina 14 (12 + 2), Mana 6 (6 + 0). Ganhos ao subir de nível: Vida (Níveis 2-5: 1d8 + 4, Níveis 6-10: 1d10 + 4), Estamina (Níveis 2-5: 1d6 + 2, Níveis 6-10: 1d8 + 2), Mana (Níveis 2-5: 1d4, Níveis 6-10: 1d6). Somar também o modificador do atributo correspondente.
 7. Fórmula definitiva: Dado do Perfil + Bônus da Classe + Modificador do Atributo = Ganho permanente do recurso. Vida e Estamina usam Constituição. Mana usa Inteligência. Neste modelo, os passos dos dados aumentam automaticamente com o nível.`,
     },
+
+    // =========================================================================
+    // ABERTURA 2 (Págs. 03–04): Atributos e Evolução | Atributos e Modificadores
+    // =========================================================================
     {
       id: "page-04-atributos-e-evolucao",
       pageNumber: 3,
       title: "Sistema de Atributos e Evolução",
       chapter: "Atributos e Evolução",
+      section: "Personagem & Atributos",
       imagePath: "/books/livro-de-regras/pages/page-04-atributos-e-evolucao.png",
       description:
         "Regras de distribuição dos 10 pontos iniciais de atributo, tabela completa de progressão do nível 1 ao 20 e funcionamento do Despertar de Habilidade.",
@@ -156,6 +166,7 @@ Observação de balanceamento: Os 10 pontos iniciais e o limite inicial de +3 s�
       pageNumber: 4,
       title: "Atributos e Modificadores",
       chapter: "Atributos e Modificadores",
+      section: "Personagem & Atributos",
       imagePath:
         "/books/livro-de-regras/pages/page-05-atributos-e-modificadores.png",
       description:
@@ -196,11 +207,146 @@ Exemplos: Guerreiro: FOR +3 -> 1d8 + 3. Assassino: DES +4 -> 1d8 + 4. Feiticeiro
 A cada 4 níveis: +1 passo no ataque, +1 em um atributo.
 Resumo: Os passos mostram a evolução da classe. Os modificadores mostram a capacidade do personagem.`,
     },
+
+    // =========================================================================
+    // ABERTURA 3 (Págs. 05–06): Sistema de Perícias por Passos | Perícias Disponíveis
+    // =========================================================================
+    {
+      id: "page-pericias-por-passos",
+      pageNumber: 5,
+      title: "Sistema de Perícias por Passos",
+      chapter: "Perícias por Passos",
+      section: "Perícias",
+      imagePath: "/books/livro-de-regras/pages/sistema-pericias-por-passos.jpg",
+      description:
+        "Como as perícias funcionam em Mundo de Tramas: tabela de aumento de dado por atributo, exemplo prático, como fazer testes contra CD e evolução.",
+      keywords: [
+        "perícias",
+        "perícias por passos",
+        "teste de perícia",
+        "cd",
+        "classe de dificuldade",
+        "1d4",
+        "1d6",
+        "1d8",
+        "1d10",
+        "1d12",
+        "evolução de perícias",
+        "níveis ímpares",
+        "alquimia",
+        "arcanismo",
+        "percepção",
+        "valor",
+        "atributos",
+      ],
+      displayOrder: 5,
+      status: "published",
+      ruleVersion: "1.1",
+      kind: "image",
+      transcription: `SISTEMA DE PERÍCIAS POR PASSOS — Como as perícias funcionam em Mundo de Tramas.
+1. Regra principal: Todas as perícias começam em 1d4. Cada +1 em um atributo aumenta 1 passo em todas as perícias ligadas a ele. Atributo define o dado das perícias.
+2. Tabela de aumento do dado: Atributo 0 (Nenhum, 1d4), +1 (+1 passo, 1d6), +2 (+2 passos, 1d8), +3 (+3 passos, 1d10), +4 (+4 passos, 1d12), +5 (+5 passos, 1d12 + 1), +6 (+6 passos, 1d12 + 2), +7 (+7 passos, 1d12 + 3). Depois do 1d12, cada novo passo vira +1 no resultado.
+3. Ordem dos passos: 1d4 -> 1d6 -> 1d8 -> 1d10 -> 1d12. Depois: 1d12 + 1, 1d12 + 2, 1d12 + 3.
+4. Perícias por atributo: FORÇA (FOR): Atletismo, Ferraria, Intimidação Física, Esforço. DESTREZA (DES): Acrobacia, Furtividade, Ladinagem, Pilotagem. CONSTITUIÇÃO (CON): Vigor. INTELIGÊNCIA (INT): Arcanismo, Runas, Alquimia, História, Investigação, Religião, Análise Tática, Engenharia. SABEDORIA (SAB): Valor, Percepção, Intuição, Sobrevivência, Medicina, Adestramento. CARISMA (CAR): Persuasão, Enganação, Intimidação, Atuação, Liderança, Negociação.
+5. Exemplo prático: Personagem com Inteligência +3 (1d4 -> 1d6 -> 1d8 -> 1d10): Arcanismo 1d10, Runas 1d10, Alquimia 1d10, História 1d10, Investigação 1d10, Religião 1d10, Análise Tática 1d10, Engenharia 1d10. Não é preciso distribuir pontos de perícia. Todas evoluem juntas com o atributo.
+6. Como fazer um teste: 1. Escolha a perícia. 2. Veja qual atributo ela usa. 3. Role o dado da perícia. 4. Compare o resultado com a CD. O atributo não é somado no teste. Ele já define o dado da perícia. Exemplo: Alquimia com Inteligência +3 usa 1d10. Se rolar 8 e a CD for 7, o teste tem sucesso.
+7. Evolução: Nos níveis ímpares, o personagem recebe +1 em um atributo. Quando um atributo aumenta, todas as perícias ligadas a ele aumentam 1 passo automaticamente. Antes (Sabedoria +2): Valor 1d8, Percepção 1d8. Depois (Sabedoria +3): Valor 1d10, Percepção 1d10.
+8. Resumo rápido: Não existe distribuição de pontos de perícia. Toda perícia começa em 1d4. O atributo determina o dado da perícia. Aumentou o atributo, aumentaram as perícias ligadas a ele. Para testar, role apenas o dado da perícia.
+Regra fundamental: aumentou o atributo, aumentou todas as perícias vinculadas a ele.`,
+    },
+    {
+      id: "page-pericias-disponiveis",
+      pageNumber: 6,
+      title: "Perícias Disponíveis",
+      chapter: "Perícias Disponíveis",
+      section: "Perícias",
+      imagePath: "/books/livro-de-regras/pages/pericias-disponiveis.jpg",
+      description:
+        "Lista completa das 29 perícias organizadas por atributo (FOR, DES, CON, INT, SAB e CAR) com a descrição prática de cada uma.",
+      keywords: [
+        "perícias disponíveis",
+        "atletismo",
+        "ferraria",
+        "intimidação física",
+        "esforço",
+        "acrobacia",
+        "furtividade",
+        "ladinagem",
+        "pilotagem",
+        "vigor",
+        "arcanismo",
+        "runas",
+        "alquimia",
+        "história",
+        "investigação",
+        "religião",
+        "análise tática",
+        "engenharia",
+        "valor",
+        "percepção",
+        "intuição",
+        "sobrevivência",
+        "medicina",
+        "adestramento",
+        "persuasão",
+        "enganação",
+        "intimidação",
+        "atuação",
+        "liderança",
+        "negociação",
+      ],
+      displayOrder: 6,
+      status: "published",
+      ruleVersion: "1.1",
+      kind: "image",
+      transcription: `PERÍCIAS DISPONÍVEIS — Lista organizada por atributo.
+FORÇA (FOR):
+Atletismo: Escalar, nadar, saltar e correr.
+Ferraria: Forjar, reparar e manter equipamentos.
+Intimidação Física: Ameaçar usando força e presença.
+Esforço: Levantar, empurrar, arrastar e quebrar objetos.
+DESTREZA (DES):
+Acrobacia: Equilíbrio, saltos e movimentos ágeis.
+Furtividade: Mover-se sem ser percebido.
+Ladinagem: Abrir fechaduras, furtar e desarmar mecanismos.
+Pilotagem: Conduzir veículos e embarcações.
+CONSTITUIÇÃO (CON):
+Vigor: Suportar cansaço, esforço e condições físicas adversas.
+INTELIGÊNCIA (INT):
+Arcanismo: Entender magias e fenômenos sobrenaturais.
+Runas: Ler, interpretar e criar runas.
+Alquimia: Criar poções, venenos e substâncias.
+História: Lembrar fatos, povos e eventos antigos.
+Investigação: Analisar pistas e encontrar respostas.
+Religião: Conhecer deuses, cultos e rituais.
+Análise Tática: Analisar inimigos, formas de luta e batalhas.
+Engenharia: Entender estruturas, mecanismos e construções.
+SABEDORIA (SAB):
+Valor: Enfrentar medo, coragem e sanidade.
+Percepção: Notar detalhes, sons e perigos.
+Intuição: Perceber intenções e mentiras.
+Sobrevivência: Rastrear, caçar e viver na natureza.
+Medicina: Tratar ferimentos e doenças.
+Adestramento: Lidar, treinar e entender animais.
+CARISMA (CAR):
+Persuasão: Convencer com argumentos.
+Enganação: Mentir, blefar e manipular.
+Intimidação: Pressionar com palavras e presença.
+Atuação: Interpretar, cantar e entreter.
+Liderança: Comandar, inspirar e organizar pessoas.
+Negociação: Barganhar e fechar acordos.
+Resumo rápido: Cada perícia pertence a um atributo. Para fazer um teste: role o dado da perícia e some o atributo correspondente. Exemplo: Vigor 1d8 + Constituição +3.`,
+    },
+
+    // =========================================================================
+    // ABERTURA 4 (Págs. 07–08): Ataques por Passos | Sistema de Defesa no Combate
+    // =========================================================================
     {
       id: "page-06-ataques-por-passos",
-      pageNumber: 5,
+      pageNumber: 7,
       title: "Ataques por Passos",
       chapter: "Ataques por Passos",
+      section: "Combate",
       imagePath: "/books/livro-de-regras/pages/page-06-ataques-por-passos.png",
       description:
         "Guia rápido de progressão ofensiva, escala completa de dados de 1d4 até 1d12, ataque inicial por classe e funcionamento do aumento de passo.",
@@ -226,7 +372,7 @@ Resumo: Os passos mostram a evolução da classe. Os modificadores mostram a cap
         "assassino",
         "aumento de passo",
       ],
-      displayOrder: 5,
+      displayOrder: 7,
       status: "published",
       ruleVersion: "1.0",
       kind: "image",
@@ -241,10 +387,251 @@ Exemplos: Guerreiro (Ataque Físico 1d8 -> 1d10), Assassino (Ataque Físico 1d8 
 Resumo: Ataques evoluem por passos, subindo para o próximo dado da escala sem acumular vários dados.`,
     },
     {
+      id: "page-defesa-no-combate",
+      pageNumber: 8,
+      title: "Sistema de Defesa no Combate",
+      chapter: "Defesa no Combate",
+      section: "Combate",
+      imagePath: "/books/livro-de-regras/pages/sistema-defesa-combate.jpg",
+      description:
+        "Modelo Ataque vs. Defesa, evolução do dado de Defesa por nível, Esquiva, Aparar, Bloqueio, redução de dano da armadura e durabilidade.",
+      keywords: [
+        "defesa",
+        "sistema de defesa",
+        "combate",
+        "ataque vs defesa",
+        "esquiva",
+        "aparar",
+        "bloqueio",
+        "dado de defesa",
+        "proteção da armadura",
+        "redução de dano",
+        "durabilidade",
+        "bônus de equipamento",
+        "armadura leve",
+        "armadura média",
+        "armadura pesada",
+        "escudo leve",
+        "escudo pesado",
+      ],
+      displayOrder: 8,
+      status: "published",
+      ruleVersion: "1.1",
+      kind: "image",
+      transcription: `SISTEMA DE DEFESA NO COMBATE — Como a Defesa funciona no modelo Ataque vs. Defesa.
+1. Regra principal: ATAQUE = Dado de Ataque + Atributo. DEFESA = Dado de Defesa + Atributo + Equipamento. Se o Ataque for igual ou maior que a Defesa, o golpe acerta. Se a Defesa for maior, o golpe é evitado.
+2. Do que a Defesa é feita? Dado de Defesa: representa o treino e a experiência do personagem. Atributo: representa a forma como ele se protege. Equipamento: representa a ajuda da armadura, do escudo ou da arma. Defesa = Dado-base + Atributo + Bônus do equipamento.
+3. Evolução do dado de Defesa: Nível 1-5 (Combatente 1d6, Arcanista 1d4), Nível 6-10 (Combatente 1d8, Arcanista 1d6), Nível 11-15 (Combatente 1d10, Arcanista 1d8), Nível 16-20 (Combatente 1d12, Arcanista 1d10). Quando o personagem sobe de nível, seu dado de Defesa pode aumentar de passo.
+4. Tipos de Defesa: Esquiva (Dado de Defesa + Destreza — Desviar do golpe com velocidade e reflexo), Aparar (Dado de Defesa + Força — Desviar o ataque usando a arma), Bloqueio (Dado de Defesa + Constituição — Aguentar o impacto com escudo ou armadura). O jogador escolhe a defesa que faz sentido naquela situação.
+5. Bônus de equipamento: Armadura leve (+1), Armadura média (+2), Armadura pesada (+3), Escudo leve (+1), Escudo pesado (+2). Equipamentos melhoram a defesa certa, dependendo do estilo do personagem.
+6. Proteção da Armadura: Além de aumentar a Defesa, a armadura reduz o dano quando o golpe acerta. Redução de Dano = Bônus de Defesa da armadura. Exemplo: uma armadura com +2 na Defesa reduz 2 pontos do dano recebido. Durabilidade: Toda armadura tem Durabilidade (Dur). Quando reduz dano, ela perde 1 ponto de Durabilidade. Ao chegar em 0, a armadura quebra e perde seu bônus.
+7. Exemplo passo a passo: Guerreiro com armadura média (+2). 1. Ataque do Inimigo: Dado de Ataque 1d8 + Força +3 = 9. 2. Defesa do Guerreiro: Dado de Defesa 1d8 + Constituição +3 + Armadura (+2) = 10. 3. Resultado: Ataque 9 x Defesa 10 — O golpe não acerta. Se o Ataque fosse 12 (acertando): Dano rolado 7, Redução da armadura (+2): 7 - 2 = 5, A armadura perde 1 ponto de Durabilidade.
+8. Como aumentar a Defesa? 1. Subir de nível: aumenta o dado de Defesa. 2. Melhorar atributos: aumenta o modificador defensivo. 3. Conseguir equipamentos: melhora a proteção e pode fornecer redução de dano. 4. Aprender habilidades defensivas: desbloqueia novas formas de se defender. 5. Treinar habilidades: aperfeiçoa a defesa ao longo da campanha.
+Resumo: a Defesa vem do dado, atributo e equipamento. Armaduras e escudos aumentam a Defesa e reduzem o dano recebido em um valor igual ao seu bônus, mas se desgastam até quebrar.`,
+    },
+
+    // =========================================================================
+    // ABERTURA 5 (Págs. 09–10): Sistema de Armas | Armaduras e Escudos
+    // =========================================================================
+    {
+      id: "page-sistema-de-armas",
+      pageNumber: 9,
+      title: "Sistema de Armas",
+      chapter: "Armas e Catalisadores",
+      section: "Equipamentos",
+      imagePath: "/books/livro-de-regras/pages/sistema-de-armas.jpg",
+      description:
+        "Tabelas de armas corpo a corpo, armas à distância, catalisadores arcanos e regras gerais de acerto, dano, aparar, recarga e dupla empunhadura.",
+      keywords: [
+        "armas",
+        "sistema de armas",
+        "corpo a corpo",
+        "à distância",
+        "catalisadores arcanos",
+        "acerto",
+        "dano",
+        "aparar",
+        "potência",
+        "duas mãos",
+        "recarga",
+        "dupla empunhadura",
+        "adaga",
+        "espada curta",
+        "espada longa",
+        "rapieira",
+        "katana",
+        "montante",
+        "machado",
+        "maça",
+        "martelo de guerra",
+        "lança",
+        "alabarda",
+        "foice de guerra",
+        "chicote",
+        "bastão",
+        "manoplas",
+        "funda",
+        "arco curto",
+        "arco longo",
+        "besta leve",
+        "besta pesada",
+        "pistola",
+        "revólver",
+        "mosquete",
+        "shuriken",
+        "varinha",
+        "cajado arcano",
+        "báculo ritualístico",
+        "grimório",
+        "orbe arcano",
+        "cetro",
+        "cristal elemental",
+        "símbolo sagrado",
+        "adaga ritualística",
+      ],
+      displayOrder: 9,
+      status: "published",
+      ruleVersion: "1.1",
+      kind: "image",
+      transcription: `SISTEMA DE ARMAS — Bônus, efeitos e estilos de combate.
+Como funciona: As armas não possuem dado de dano próprio. Em vez disso, modificam o dado de ataque, o dano e alguns efeitos especiais do personagem. Acerto = bônus na rolagem de ataque. Dano = bônus no dano causado. Efeito especial = vantagem única da arma.
+Armas corpo a corpo:
+Adaga: Acerto +1, Dano —, Efeito especial: Pode ser arremessada até 6 m.
+Espada curta: Acerto +1, Dano —, Efeito especial: +1 ao Aparar.
+Espada longa: Acerto —, Dano +1, Efeito especial: +1 ao Aparar.
+Rapieira: Acerto +2, Dano —, Efeito especial: Utiliza Destreza.
+Katana: Acerto —, Dano +2, Efeito especial: Utiliza Força ou Destreza.
+Montante: Acerto -1, Dano +3, Efeito especial: Exige duas mãos.
+Machado de batalha: Acerto —, Dano +2, Efeito especial: —.
+Machado pesado: Acerto -1, Dano +3, Efeito especial: Exige duas mãos.
+Maça: Acerto —, Dano +1, Efeito especial: Ignora 1 ponto de armadura.
+Martelo de guerra: Acerto -1, Dano +2, Efeito especial: Ignora 2 pontos de armadura.
+Lança: Acerto +1, Dano —, Efeito especial: Alcance de 3 m.
+Alabarda: Acerto —, Dano +2, Efeito especial: Alcance de 3 m e exige duas mãos.
+Foice de guerra: Acerto -1, Dano +2, Efeito especial: +1 em derrubadas.
+Chicote: Acerto +1, Dano -1, Efeito especial: Alcance de 3 m.
+Bastão: Acerto —, Dano —, Efeito especial: +2 ao Aparar.
+Manoplas: Acerto +1, Dano +1, Efeito especial: Permite técnicas desarmadas.
+Armas à distância:
+Funda: Acerto +1, Dano -1, Alcance 12 m, Efeito especial: —.
+Arco curto: Acerto +1, Dano —, Alcance 18 m, Efeito especial: —.
+Arco longo: Acerto —, Dano +2, Alcance 30 m, Efeito especial: Exige duas mãos.
+Besta leve: Acerto +2, Dano —, Alcance 24 m, Efeito especial: Exige recarga.
+Besta pesada: Acerto —, Dano +3, Alcance 36 m, Efeito especial: Exige recarga e duas mãos.
+Pistola: Acerto +1, Dano +1, Alcance 15 m, Efeito especial: Exige munição.
+Revólver: Acerto —, Dano +2, Alcance 18 m, Efeito especial: Exige munição.
+Mosquete: Acerto -1, Dano +4, Alcance 40 m, Efeito especial: Exige recarga e duas mãos.
+Shuriken: Acerto +2, Dano -1, Alcance 9 m, Efeito especial: Arremesso.
+Catalisadores arcanos:
+Varinha: +1 no acerto de magias.
+Cajado arcano: +1 no dano mágico.
+Báculo ritualístico: +1 na potência de efeitos mágicos.
+Grimório: +5 no treinamento de magias contidas nele.
+Orbe arcano: +1 na Resistência Mental.
+Cetro: +1 na potência de encantamentos.
+Cristal elemental: +2 no dano mágico de um elemento.
+Símbolo sagrado: +1 nas rolagens de cura mágica.
+Adaga ritualística: +1 na potência de maldições.
+Regras gerais: Acerto modifica a rolagem de ataque. Dano modifica o dano causado após acertar. Aparar modifica a Defesa realizada com arma. Potência modifica rolagens de efeitos contra Resistência. Duas mãos impede usar escudo ou outra arma. Recarga exige ação bônus para recarregar. Dupla empunhadura: os bônus de duas armas não se somam.
+Filosofia do sistema: cada arma oferece um estilo próprio de combate. Nenhuma arma deve ser melhor em tudo.`,
+    },
+    {
+      id: "page-armaduras-e-escudos",
+      pageNumber: 10,
+      title: "Armaduras e Escudos",
+      chapter: "Armaduras e Escudos",
+      section: "Equipamentos",
+      imagePath: "/books/livro-de-regras/pages/armaduras-e-escudos.jpg",
+      description:
+        "Tabela completa de armaduras leves, médias, pesadas e escudos com bônus de Defesa (DEF), Redução (RED), Durabilidade (DUR), efeitos e requisitos.",
+      keywords: [
+        "armaduras",
+        "escudos",
+        "armaduras leves",
+        "armaduras médias",
+        "armaduras pesadas",
+        "def",
+        "red",
+        "dur",
+        "durabilidade",
+        "redução de dano",
+        "requisitos de uso",
+        "traje acolchoado",
+        "couro simples",
+        "couro reforçado",
+        "couro sombrio",
+        "traje de duelista",
+        "manto arcano",
+        "gibão de anéis",
+        "cota de malha",
+        "armadura de escamas",
+        "brigandina",
+        "peitoral de aço",
+        "armadura de caçador",
+        "malha pesada",
+        "armadura lamelar",
+        "meia armadura de placas",
+        "armadura completa de placas",
+        "armadura de gladiator",
+        "armadura de fortaleza",
+        "broquel",
+        "escudo de madeira",
+        "escudo redondo",
+        "escudo de ferro",
+        "escudo de cavaleiro",
+        "escudo de aço",
+        "escudo torre",
+        "escudo bastião",
+      ],
+      displayOrder: 10,
+      status: "published",
+      ruleVersion: "1.1",
+      kind: "image",
+      transcription: `ARMADURAS E ESCUDOS — Tabela simples de defesa, redução, durabilidade e efeitos.
+Como funciona: DEF = bônus no teste de Defesa. RED = dano reduzido. DUR = quantos usos de redução o equipamento suporta. Sempre que o equipamento reduzir dano, perde 1 ponto de Durabilidade.
+ARMADURAS LEVES:
+Traje acolchoado: DEF +1, RED 1, DUR 3, Efeito: Nenhum.
+Couro simples: DEF +1, RED 1, DUR 4, Efeito: Sem penalidade de Furtividade.
+Couro reforçado: DEF +1, RED 1, DUR 5, Efeito: +1 contra empurrões.
+Couro sombrio: DEF +1, RED 1, DUR 3, Efeito: +1 em Furtividade.
+Traje de duelista: DEF +1, RED 1, DUR 3, Efeito: +1 ao Aparar.
+Manto arcano: DEF +1, RED 1, DUR 2, Efeito: +1 na Resistência Mental.
+ARMADURAS MÉDIAS:
+Gibão de anéis: DEF +2, RED 2, DUR 4, Efeito: Nenhum.
+Cota de malha: DEF +2, RED 2, DUR 5, Efeito: +1 contra sangramento.
+Armadura de escamas: DEF +2, RED 2, DUR 6, Efeito: -1 em Furtividade.
+Brigandina: DEF +2, RED 2, DUR 5, Efeito: +1 contra derrubadas.
+Peitoral de aço: DEF +2, RED 2, DUR 7, Efeito: -1 em Furtividade.
+Armadura de caçador: DEF +2, RED 2, DUR 4, Efeito: +1 em Sobrevivência.
+ARMADURAS PESADAS:
+Malha pesada: DEF +3, RED 3, DUR 6, Efeito: -1 na Esquiva.
+Armadura lamelar: DEF +3, RED 3, DUR 7, Efeito: -1 na Esquiva.
+Meia armadura de placas: DEF +3, RED 3, DUR 8, Efeito: -1 na Esquiva e Furtividade.
+Armadura completa de placas: DEF +3, RED 3, DUR 9, Efeito: -2 na Esquiva.
+Armadura de gladiator: DEF +3, RED 3, DUR 5, Efeito: +1 contra derrubadas.
+Armadura de fortaleza: DEF +3, RED 3, DUR 10, Efeito: -2 na Esquiva e -3 m de movimento.
+ESCUDOS:
+Broquel: DEF +1, RED 1, DUR 3, Efeito: +1 ao Aparar com o escudo.
+Escudo de madeira: DEF +1, RED 1, DUR 4, Efeito: Nenhum.
+Escudo redondo: DEF +1, RED 1, DUR 5, Efeito: +1 contra empurrões.
+Escudo de ferro: DEF +1, RED 1, DUR 6, Efeito: Nenhum.
+Escudo de cavaleiro: DEF +2, RED 2, DUR 6, Efeito: +1 contra derrubadas.
+Escudo de aço: DEF +2, RED 2, DUR 7, Efeito: Nenhum.
+Escudo torre: DEF +2, RED 2, DUR 8, Efeito: +1 no Bloqueio contra projéteis e -3 m de movimento.
+Escudo bastião: DEF +2, RED 2, DUR 10, Efeito: +2 contra empurrões e -3 m de movimento.
+Requisitos de uso: Armadura leve (Nenhum), Armadura média (Constituição +2), Armadura pesada (Constituição +3), Escudo leve (Força +1), Escudo pesado (Força +3).
+Resumo rápido: Leve: mais mobilidade. Média: equilíbrio. Pesada: mais proteção. Escudos: defesa extra no Bloqueio. Ao chegar em 0 de DUR, o equipamento quebra e perde os bônus até ser reparado.`,
+    },
+
+    // =========================================================================
+    // ABERTURA 6 (Págs. 11–12): Domínio de Magias e Técnicas | Colofão
+    // =========================================================================
+    {
       id: "page-07-dominio-magias-tecnicas",
-      pageNumber: 6,
+      pageNumber: 11,
       title: "Domínio de Magias e Técnicas",
       chapter: "Domínio de Magias e Técnicas",
+      section: "Magias & Encerramento",
       imagePath:
         "/books/livro-de-regras/pages/page-07-dominio-magias-tecnicas.png",
       description:
@@ -274,7 +661,7 @@ Resumo: Ataques evoluem por passos, subindo para o próximo dado da escala sem a
         "mana",
         "estamina",
       ],
-      displayOrder: 6,
+      displayOrder: 11,
       status: "published",
       ruleVersion: "1.0",
       kind: "image",
@@ -290,9 +677,10 @@ Resumo: o nível mostra a experiência do personagem. O domínio mostra o quanto
     },
     {
       id: "page-08-encerramento",
-      pageNumber: 7,
+      pageNumber: 12,
       title: "Colofão — Fim do Livro de Regras",
       chapter: "Encerramento",
+      section: "Magias & Encerramento",
       imagePath: null,
       description:
         "Página final ornamentada do Livro de Regras de Mundo de Tramas.",
@@ -304,12 +692,12 @@ Resumo: o nível mostra a experiência do personagem. O domínio mostra o quanto
         "mundo de tramas",
         "biblioteca",
       ],
-      displayOrder: 7,
+      displayOrder: 12,
       status: "published",
-      ruleVersion: "1.0",
+      ruleVersion: "1.1",
       kind: "colophon",
       transcription:
-        "Mundo de Tramas — Livro de Regras — Fim do Tomo I. Edição Digital Interativa v1.0. Este compêndio integra a Biblioteca de Mundo de Tramas.",
+        "Mundo de Tramas — Livro de Regras — Fim do Tomo I. Edição Digital Interativa v1.1. Este compêndio integra a Biblioteca de Mundo de Tramas.",
     },
   ],
 };

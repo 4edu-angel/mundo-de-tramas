@@ -8,14 +8,22 @@ describe("RuleSearchEngine (Fuse.js over faithful rule transcriptions)", () => {
   const engine = new RuleSearchEngine(pages);
 
   const requiredQueries: Array<{ query: string; expectedPages: number[] }> = [
-    { query: "Mana", expectedPages: [2, 3, 6] },
-    { query: "Estamina", expectedPages: [2, 3, 6] },
-    { query: "Constituição", expectedPages: [2, 3, 4] },
-    { query: "Guerreiro", expectedPages: [2, 4, 5] },
-    { query: "Arcanista", expectedPages: [2] },
-    { query: "Ataque mágico", expectedPages: [4, 5] },
-    { query: "Pontos de Domínio", expectedPages: [3, 6] },
+    { query: "Mana", expectedPages: [2, 3, 11] },
+    { query: "Estamina", expectedPages: [2, 3, 11] },
+    { query: "Constituição", expectedPages: [2, 3, 4, 8, 10] },
+    { query: "Guerreiro", expectedPages: [2, 4, 7, 8] },
+    { query: "Arcanista", expectedPages: [2, 8] },
+    { query: "Ataque mágico", expectedPages: [4, 7] },
+    { query: "Pontos de Domínio", expectedPages: [3, 11] },
     { query: "Despertar de Habilidade", expectedPages: [3] },
+    // Novas páginas: Perícias, Defesa, Armas, Armaduras & Escudos
+    { query: "Perícias por Passos", expectedPages: [5] },
+    { query: "Furtividade", expectedPages: [5, 6, 10] },
+    { query: "Bloqueio", expectedPages: [8, 10] },
+    { query: "Katana", expectedPages: [9] },
+    { query: "Catalisadores arcanos", expectedPages: [9] },
+    { query: "Brigandina", expectedPages: [10] },
+    { query: "Escudo torre", expectedPages: [10] },
   ];
 
   for (const { query, expectedPages } of requiredQueries) {
@@ -32,9 +40,12 @@ describe("RuleSearchEngine (Fuse.js over faithful rule transcriptions)", () => {
     expect(typoResults.length).toBeGreaterThan(0);
 
     const noAccentResults = engine.search("Dominio de Magias");
-    expect(noAccentResults[0]?.page.pageNumber).toBe(6);
+    expect(noAccentResults[0]?.page.pageNumber).toBe(11);
 
     const noAccentAttr = engine.search("Constituicao");
     expect(noAccentAttr.length).toBeGreaterThan(0);
+
+    const noAccentSkills = engine.search("Pericias Disponiveis");
+    expect(noAccentSkills[0]?.page.pageNumber).toBe(6);
   });
 });

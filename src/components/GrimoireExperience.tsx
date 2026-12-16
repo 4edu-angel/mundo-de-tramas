@@ -105,6 +105,7 @@ export function GrimoireExperience() {
 
   useEffect(() => {
     const hasBlockingUi = (st: ReturnType<typeof useBookStore.getState>) =>
+      st.singlePageMode ||
       st.indexOpen ||
       st.searchOpen ||
       st.bookmarksOpen ||
@@ -128,7 +129,7 @@ export function GrimoireExperience() {
           if (latest.bookState === "OPEN" && !hasBlockingUi(latest)) {
             setControlsVisible(false);
           }
-        }, 5500);
+        }, 12000);
       }
     };
 

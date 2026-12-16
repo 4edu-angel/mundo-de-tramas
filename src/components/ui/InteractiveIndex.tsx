@@ -113,12 +113,16 @@ function InteractiveIndexDrawer() {
           </div>
         </header>
 
-        {/* Lista dinâmica de capítulos e páginas */}
+        {/* Lista dinâmica de capítulos e páginas agrupados por seção temática */}
         <nav
           aria-label="Capítulos e páginas do livro"
           className="medieval-scroll flex-1 space-y-2.5 overflow-y-auto px-4 py-4"
         >
-          {pages.map((page) => {
+          {pages.map((page, idx) => {
+            const prevSection = idx > 0 ? pages[idx - 1]?.section : undefined;
+            const showSectionHeader =
+              Boolean(page.section) && page.section !== prevSection;
+
             const isActive = isSingleView
               ? page.pageNumber === activePageNumber
               : currentSpreadPair?.leftPage?.pageNumber === page.pageNumber ||
@@ -130,8 +134,21 @@ function InteractiveIndexDrawer() {
             const roman = toRomanNumeral(page.pageNumber);
 
             return (
+              <div key={page.id} className="space-y-2">
+                {showSectionHeader && (
+                  <div
+                    className={`flex items-center gap-2 px-1 ${
+                      idx === 0 ? "pt-0.5" : "pt-2.5"
+                    }`}
+                  >
+                    <span className="h-px flex-1 bg-[#B89551]/25" aria-hidden="true" />
+                    <span className="font-display text-[10px] font-semibold tracking-[0.2em] text-[#B89551]/90 uppercase">
+                      {page.section}
+                    </span>
+                    <span className="h-px flex-1 bg-[#B89551]/25" aria-hidden="true" />
+                  </div>
+                )}
               <button
-                key={page.id}
                 type="button"
                 data-testid={`index-item-page-${page.pageNumber}`}
                 onClick={() => handleSelectPage(page.pageNumber)}
@@ -206,6 +223,7 @@ function InteractiveIndexDrawer() {
                   )}
                 </div>
               </button>
+              </div>
             );
           })}
         </nav>

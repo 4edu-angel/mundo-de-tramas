@@ -29,6 +29,7 @@ export interface BookPageData {
   pageNumber: number;
   title: string;
   chapter: string;
+  section?: string;
   imagePath: string | null;
   description: string;
   keywords: string[];

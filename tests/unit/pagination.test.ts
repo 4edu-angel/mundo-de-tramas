@@ -12,39 +12,50 @@ import {
 import type { BookManifest, BookPageData } from "@/types/book";
 
 describe("Pagination & Data-Driven Book Geometry", () => {
-  it("normalizes all 7 official pages in display order", () => {
+  it("normalizes all 12 official pages in organized display order", () => {
     const pages = getPublishedPages(LIVRO_DE_REGRAS_MANIFEST);
-    expect(pages).toHaveLength(7);
+    expect(pages).toHaveLength(12);
     expect(pages[0].title).toBe("Índice Geral");
     expect(pages[1].title).toBe("Sistema de Perfis e Classes");
     expect(pages[2].title).toBe("Sistema de Atributos e Evolução");
     expect(pages[3].title).toBe("Atributos e Modificadores");
-    expect(pages[4].title).toBe("Ataques por Passos");
-    expect(pages[5].title).toBe("Domínio de Magias e Técnicas");
-    expect(pages[6].kind).toBe("colophon");
+    expect(pages[4].title).toBe("Sistema de Perícias por Passos");
+    expect(pages[5].title).toBe("Perícias Disponíveis");
+    expect(pages[6].title).toBe("Ataques por Passos");
+    expect(pages[7].title).toBe("Sistema de Defesa no Combate");
+    expect(pages[8].title).toBe("Sistema de Armas");
+    expect(pages[9].title).toBe("Armaduras e Escudos");
+    expect(pages[10].title).toBe("Domínio de Magias e Técnicas");
+    expect(pages[11].kind).toBe("colophon");
   });
 
-  it("pairs spreads matching the official layout (Page 01 left, Page 02 right)", () => {
+  it("pairs 6 thematic spreads matching the official layout (Page 01-02 through 11-12)", () => {
     const pages = getPublishedPages(LIVRO_DE_REGRAS_MANIFEST);
     const spreads = buildSpreads(pages);
-    expect(spreads).toHaveLength(4);
+    expect(spreads).toHaveLength(6);
     expect(spreads[0].leftPage?.pageNumber).toBe(1);
     expect(spreads[0].rightPage?.pageNumber).toBe(2);
-    expect(spreads[3].leftPage?.pageNumber).toBe(7);
-    expect(spreads[3].rightPage).toBeNull();
+    expect(spreads[2].leftPage?.title).toBe("Sistema de Perícias por Passos");
+    expect(spreads[2].rightPage?.title).toBe("Perícias Disponíveis");
+    expect(spreads[3].leftPage?.title).toBe("Ataques por Passos");
+    expect(spreads[3].rightPage?.title).toBe("Sistema de Defesa no Combate");
+    expect(spreads[4].leftPage?.title).toBe("Sistema de Armas");
+    expect(spreads[4].rightPage?.title).toBe("Armaduras e Escudos");
+    expect(spreads[5].leftPage?.pageNumber).toBe(11);
+    expect(spreads[5].rightPage?.pageNumber).toBe(12);
   });
 
   it("builds physically coherent turnable sheets with independent front and back pages", () => {
     const pages = getPublishedPages(LIVRO_DE_REGRAS_MANIFEST);
     const sheets = buildPhysicalSheets(pages);
 
-    expect(sheets).toHaveLength(3);
+    expect(sheets).toHaveLength(5);
     expect(sheets[0].frontPage.pageNumber).toBe(2);
     expect(sheets[0].backPage.pageNumber).toBe(3);
-    expect(sheets[1].frontPage.pageNumber).toBe(4);
-    expect(sheets[1].backPage.pageNumber).toBe(5);
     expect(sheets[2].frontPage.pageNumber).toBe(6);
     expect(sheets[2].backPage.pageNumber).toBe(7);
+    expect(sheets[4].frontPage.pageNumber).toBe(10);
+    expect(sheets[4].backPage.pageNumber).toBe(11);
   });
 
   it("automatically recalculates thickness, spreads, and index when scaling to 100+ pages", () => {
@@ -72,14 +83,14 @@ describe("Pagination & Data-Driven Book Geometry", () => {
     };
 
     const published = getPublishedPages(largeManifest);
-    // 7 iniciais + 111 publicadas (1 draft ignorada) = 118
-    expect(published).toHaveLength(118);
+    // 12 iniciais + 111 publicadas (1 draft ignorada) = 123
+    expect(published).toHaveLength(123);
     const largeMetrics = calculateBookMetrics(published);
 
-    expect(largeMetrics.totalSpreads).toBe(59);
+    expect(largeMetrics.totalSpreads).toBe(62);
     expect(largeMetrics.blockThickness).toBeGreaterThan(baseMetrics.blockThickness);
     expect(largeMetrics.spineWidth).toBeGreaterThan(baseMetrics.spineWidth);
-    expect(getIndexEntries(published)).toHaveLength(117);
+    expect(getIndexEntries(published)).toHaveLength(122);
   });
 
   it("maps page numbers to spread indices and bounded preload windows", () => {

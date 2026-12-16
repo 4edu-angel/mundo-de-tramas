@@ -167,6 +167,33 @@ function paintMedievalFrame(
   ctx.restore();
 }
 
+function toRomanNumeral(num: number): string {
+  const numerals: ReadonlyArray<readonly [number, string]> = [
+    [1000, "M"],
+    [900, "CM"],
+    [500, "D"],
+    [400, "CD"],
+    [100, "C"],
+    [90, "XC"],
+    [50, "L"],
+    [40, "XL"],
+    [10, "X"],
+    [9, "IX"],
+    [5, "V"],
+    [4, "IV"],
+    [1, "I"],
+  ];
+  let rem = Math.max(1, Math.floor(num));
+  let out = "";
+  for (const [val, sym] of numerals) {
+    while (rem >= val) {
+      out += sym;
+      rem -= val;
+    }
+  }
+  return out;
+}
+
 /**
  * Desenha divisor medieval com losango central.
  */
@@ -270,22 +297,22 @@ export function renderIndexPageCanvas(
   ctx.textAlign = "right";
   ctx.fillText("PÁGINA", marginX + contentWidth - 24 * s, headerY + 35 * s);
 
-  // Lista dinâmica dos capítulos a partir do manifesto (com escala adaptativa para muitos capítulos)
+  // Lista dinâmica dos capítulos a partir do manifesto (com escala adaptativa para 11+ capítulos)
   const entries = getIndexEntries(pages);
   const visibleEntries = entries.slice(0, 18);
-  const listTop = headerY + headerH + 22 * s;
-  const listBottom = height - 205 * s;
+  const listTop = headerY + headerH + 18 * s;
+  const listBottom = height - 186 * s;
   const availableH = Math.max(300 * s, listBottom - listTop);
   const rowHeight = Math.min(118 * s, availableH / Math.max(1, visibleEntries.length));
-  const densityScale = Math.min(1, rowHeight / (96 * s));
+  const densityScale = Math.min(1, rowHeight / (92 * s));
 
   const hitRegions: IndexHitRegion[] = [];
 
   visibleEntries.forEach((entry, idx) => {
     const rowTop = listTop + idx * rowHeight;
     const rowMid = rowTop + rowHeight * 0.5;
-    const roman = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X"][idx] ?? `${idx + 1}`;
-    const showDesc = rowHeight >= 66 * s;
+    const roman = toRomanNumeral(idx + 1);
+    const showDesc = rowHeight >= 62 * s;
 
     // Fundo suave alternado estilo pergaminho
     ctx.fillStyle =
@@ -293,39 +320,43 @@ export function renderIndexPageCanvas(
     ctx.strokeStyle = "rgba(121, 13, 13, 0.24)";
     ctx.lineWidth = Math.max(1, 1.4 * s);
     ctx.beginPath();
-    ctx.roundRect(marginX, rowTop + 4 * s, contentWidth, rowHeight - 8 * s, 8 * s);
+    ctx.roundRect(marginX, rowTop + 3.5 * s, contentWidth, rowHeight - 7 * s, 8 * s);
     ctx.fill();
     ctx.stroke();
 
     // Emblema romano
     ctx.fillStyle = accentColor;
     ctx.textAlign = "left";
-    ctx.font = `700 ${Math.round(22 * s * densityScale)}px ${displayFont}`;
-    ctx.fillText(`${roman}.`, marginX + 20 * s, showDesc ? rowMid - 6 * s : rowMid + 7 * s * densityScale);
+    ctx.font = `700 ${Math.round(21 * s * Math.max(0.78, densityScale))}px ${displayFont}`;
+    ctx.fillText(
+      `${roman}.`,
+      marginX + 18 * s,
+      showDesc ? rowMid - 6 * s * densityScale : rowMid + 7 * s * densityScale
+    );
 
     // Título do capítulo (com limite horizontal para não sobrepor o badge de página)
-    const maxTitleW = contentWidth - 190 * s;
+    const maxTitleW = contentWidth - 196 * s;
     ctx.fillStyle = "#1D0E08";
-    ctx.font = `700 ${Math.round(26 * s * densityScale)}px ${displayFont}`;
+    ctx.font = `700 ${Math.round(25 * s * Math.max(0.78, densityScale))}px ${displayFont}`;
     ctx.fillText(
       entry.title,
-      marginX + 86 * s,
-      showDesc ? rowMid - 6 * s : rowMid + 7 * s * densityScale,
+      marginX + 90 * s,
+      showDesc ? rowMid - 6 * s * densityScale : rowMid + 7 * s * densityScale,
       maxTitleW
     );
 
     // Descrição resumida (quando há espaço vertical confortável)
     if (showDesc) {
       ctx.fillStyle = "#4A2E1A";
-      ctx.font = `italic 500 ${Math.round(20 * s * densityScale)}px ${bodyFont}`;
+      ctx.font = `italic 500 ${Math.round(19.5 * s * Math.max(0.76, densityScale))}px ${bodyFont}`;
       const shortDesc =
-        entry.description.length > 60
-          ? `${entry.description.slice(0, 58)}…`
+        entry.description.length > 62
+          ? `${entry.description.slice(0, 60)}…`
           : entry.description;
       ctx.fillText(
         shortDesc,
-        marginX + 86 * s,
-        rowMid + 23 * s * densityScale,
+        marginX + 90 * s,
+        rowMid + 21 * s * Math.max(0.76, densityScale),
         maxTitleW
       );
     }

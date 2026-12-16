@@ -82,6 +82,8 @@ export function BookAnimationController({
 
   // Limpeza completa de timers e tweens GSAP ao desmontar
   useEffect(() => {
+    // Garante tempo real de abertura/fechamento mesmo em GPUs mais lentas ou renderização em software
+    gsap.ticker.lagSmoothing(0);
     const driver = animDriverRef.current;
     return () => {
       gsap.killTweensOf(driver);

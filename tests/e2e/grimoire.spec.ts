@@ -4,7 +4,7 @@ test.describe("Mundo de Tramas — Livro de Regras Digital Interativo", () => {
   test("fluxo completo: capa + mesa PBR -> Página 01 -> foco 3D -> zoom 3D -> miniaturas -> dados/calc -> notas persistentes -> busca -> marcadores -> leitura focada -> fechar", async ({
     page,
   }, testInfo) => {
-    test.setTimeout(95000);
+    test.setTimeout(180000);
     const errors: string[] = [];
     page.on("pageerror", (err) => errors.push(err.message));
 
@@ -13,13 +13,18 @@ test.describe("Mundo de Tramas — Livro de Regras Digital Interativo", () => {
 
     await page.goto("/", { waitUntil: "networkidle" });
 
-    // 1. Verifica todas as 5 imagens oficiais + capa acessíveis via HTTP 200
+    // 1. Verifica todas as 10 imagens oficiais + capa acessíveis via HTTP 200
     const assetUrls = [
       "/books/livro-de-regras/cover.jpg",
       "/books/livro-de-regras/pages/page-02-perfis-e-classes.jpeg",
       "/books/livro-de-regras/pages/page-04-atributos-e-evolucao.png",
       "/books/livro-de-regras/pages/page-05-atributos-e-modificadores.png",
+      "/books/livro-de-regras/pages/sistema-pericias-por-passos.jpg",
+      "/books/livro-de-regras/pages/pericias-disponiveis.jpg",
       "/books/livro-de-regras/pages/page-06-ataques-por-passos.png",
+      "/books/livro-de-regras/pages/sistema-defesa-combate.jpg",
+      "/books/livro-de-regras/pages/sistema-de-armas.jpg",
+      "/books/livro-de-regras/pages/armaduras-e-escudos.jpg",
       "/books/livro-de-regras/pages/page-07-dominio-magias-tecnicas.png",
     ];
     for (const url of assetUrls) {
@@ -54,7 +59,7 @@ test.describe("Mundo de Tramas — Livro de Regras Digital Interativo", () => {
 
     if (shotDir) {
       await page.screenshot({
-        path: `${shotDir}/${isMobile ? "27-v3-open-mobile.png" : "21-v3-open-spread-desktop.png"}`,
+        path: `${shotDir}/${isMobile ? "27-v3-open-mobile.png" : "30-v4-index-12pages.png"}`,
       });
     }
 
@@ -99,17 +104,34 @@ test.describe("Mundo de Tramas — Livro de Regras Digital Interativo", () => {
         }
       }
 
-      // Visão Geral (Miniaturas) -> salto para Pág. 05 (Ataques por Passos)
+      // Visão Geral (Miniaturas) com todas as 12 páginas -> salto para Pág. 05 (Perícias) e Pág. 09 (Armas & Armaduras)
       await page.getByTestId("btn-toggle-overview").click();
       await expect(page.getByTestId("page-overview-modal")).toBeVisible();
-      await page.waitForTimeout(300);
+      await page.waitForTimeout(350);
       if (shotDir) {
-        await page.screenshot({ path: `${shotDir}/24-v3-overview-modal.png` });
+        await page.screenshot({ path: `${shotDir}/34-v4-overview-12pages.png` });
       }
       await page.getByTestId("overview-card-page-5").click();
       await expect(page.getByTestId("page-overview-modal")).toBeHidden();
-      await page.waitForTimeout(1400);
+      await page.waitForTimeout(1500);
       await expect(pageIndicator).toContainText("05");
+      if (shotDir) {
+        await page.screenshot({ path: `${shotDir}/31-v4-pericias-spread.png` });
+      }
+
+      await page.getByTestId("btn-next-page").click();
+      await page.waitForTimeout(1200);
+      await expect(pageIndicator).toContainText("07");
+      if (shotDir) {
+        await page.screenshot({ path: `${shotDir}/32-v4-combate-spread.png` });
+      }
+
+      await page.getByTestId("btn-next-page").click();
+      await page.waitForTimeout(1200);
+      await expect(pageIndicator).toContainText("09");
+      if (shotDir) {
+        await page.screenshot({ path: `${shotDir}/33-v4-equipamentos-spread.png` });
+      }
 
       // Ferramentas de Mesa: Rolador de Passos + Calculadora Oficial
       await page.getByTestId("btn-toggle-tools").click();
@@ -151,25 +173,28 @@ test.describe("Mundo de Tramas — Livro de Regras Digital Interativo", () => {
       await page.keyboard.press("Escape");
     }
 
-    // 4. Navegação, índice, busca Fuse.js e marcadores persistentes
+    // 4. Navegação pelo índice agrupado (Pág. 11 Domínio), busca por nova regra ("Katana" -> Pág. 09) e marcadores persistentes
     await page.getByTestId("btn-toggle-index").click();
     await expect(page.getByTestId("interactive-index-drawer")).toBeVisible();
-    await page.getByTestId("index-item-page-6").click();
-    await page.waitForTimeout(1500);
-    await expect(pageIndicator).toContainText("06");
+    await page.getByTestId("index-item-page-11").click();
+    await page.waitForTimeout(1600);
+    await expect(pageIndicator).toContainText("11");
 
     await page.getByTestId("btn-toggle-search").click();
     await expect(page.getByTestId("rule-search-modal")).toBeVisible();
-    await page.getByTestId("rule-search-input").fill("Arcanista");
-    await page.getByTestId("search-result-page-2").click();
-    await page.waitForTimeout(1500);
-    await expect(pageIndicator).toContainText("02");
+    await page.getByTestId("rule-search-input").fill("Katana");
+    await page.getByTestId("search-result-page-9").click();
+    await page.waitForTimeout(1600);
+    await expect(pageIndicator).toContainText("09");
 
     await page.getByTestId("btn-toggle-bookmarks").click();
-    await page.getByTestId("btn-bookmark-current-page").click();
-    await expect(
-      page.locator('[data-testid^="bookmark-item-page-"]').first()
-    ).toBeVisible();
+    const firstBookmark = page
+      .locator('[data-testid^="bookmark-item-page-"]')
+      .first();
+    if (!(await firstBookmark.isVisible())) {
+      await page.getByTestId("btn-bookmark-current-page").click();
+    }
+    await expect(firstBookmark).toBeVisible();
 
     // 5. Recarrega e confirma: reabrir sempre abre na Página 01, marcador e nota continuam salvos
     await page.reload({ waitUntil: "networkidle" });

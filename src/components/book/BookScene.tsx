@@ -480,10 +480,17 @@ export function BookScene() {
     if (pages[0]?.kind !== "index") {
       textureManager.clearIndexHitRegions();
     }
-    const keepPages = getPreloadPageNumbers(currentSpread, pages.length, 2);
+    if (bookState === "CLOSED" || bookState === "OPENING") {
+      // Pré-carrega apenas o spread inicial (Págs. 01–02) para abertura instantânea sem travar a GPU
+      const initialPages = pages.length >= 2 ? [1, 2] : [1];
+      textureManager.preloadAndPrune(manifest, pages, initialPages);
+      return;
+    }
+    const radius = performanceTier === "low" ? 1 : 2;
+    const keepPages = getPreloadPageNumbers(currentSpread, pages.length, radius);
     if (!keepPages.includes(1)) keepPages.push(1);
     textureManager.preloadAndPrune(manifest, pages, keepPages);
-  }, [textureManager, manifest, pages, currentSpread]);
+  }, [textureManager, manifest, pages, currentSpread, bookState, performanceTier]);
 
   const registerSheetMaterial = useCallback(
     (sheetIndex: number, mat: THREE.ShaderMaterial | null) => {
@@ -1232,10 +1239,13 @@ export function BookScene() {
 
           {sheets.map((sheet) => {
             // Limita VRAM estritamente às folhas próximas ao spread atual e destino (seguro até 120+ págs)
-            const nearCurrent = Math.abs(sheet.sheetIndex - currentSpread) <= 2;
+            const sheetRadius =
+              bookState === "OPENING" || performanceTier === "low" ? 1 : 2;
+            const nearCurrent =
+              Math.abs(sheet.sheetIndex - currentSpread) <= sheetRadius;
             const nearTarget =
               targetSpread !== null &&
-              Math.abs(sheet.sheetIndex - targetSpread) <= 2;
+              Math.abs(sheet.sheetIndex - targetSpread) <= sheetRadius;
             const isNear = nearCurrent || nearTarget;
             return (
               <BookPage
@@ -1267,7 +1277,11 @@ export function BookScene() {
               sharpenStrength={sharpenStrength}
               textureManager={textureManager}
               registerMaterial={registerLastPageMat}
-              visible={showPages}
+              visible={
+                showPages &&
+                (currentSpread >= sheets.length - 1 ||
+                  (targetSpread !== null && targetSpread >= sheets.length - 1))
+              }
             />
           )}
 
