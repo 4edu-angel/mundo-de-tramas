@@ -17,7 +17,7 @@ test.describe("Mundo de Tramas — Livro de Regras Digital Interativo", () => {
     const assetUrls = [
       "/books/livro-de-regras/cover.jpg",
       "/books/livro-de-regras/pages/page-02-perfis-e-classes.jpeg",
-      "/books/livro-de-regras/pages/page-04-atributos-e-evolucao.png",
+      "/books/livro-de-regras/pages/sistema-atributos-e-evolucao.jpg",
       "/books/livro-de-regras/pages/page-05-atributos-e-modificadores.png",
       "/books/livro-de-regras/pages/sistema-pericias-por-passos.jpg",
       "/books/livro-de-regras/pages/pericias-disponiveis.jpg",
@@ -25,7 +25,7 @@ test.describe("Mundo de Tramas — Livro de Regras Digital Interativo", () => {
       "/books/livro-de-regras/pages/sistema-defesa-combate.jpg",
       "/books/livro-de-regras/pages/sistema-de-armas.jpg",
       "/books/livro-de-regras/pages/armaduras-e-escudos.jpg",
-      "/books/livro-de-regras/pages/page-07-dominio-magias-tecnicas.png",
+      "/books/livro-de-regras/pages/dominio-magias-tecnicas.jpg",
     ];
     for (const url of assetUrls) {
       const res = await page.request.get(url);

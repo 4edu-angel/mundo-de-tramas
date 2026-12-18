@@ -114,9 +114,9 @@ export const LIVRO_DE_REGRAS_MANIFEST: BookManifest = {
       title: "Sistema de Atributos e Evolução",
       chapter: "Atributos e Evolução",
       section: "Personagem & Atributos",
-      imagePath: "/books/livro-de-regras/pages/page-04-atributos-e-evolucao.png",
+      imagePath: "/books/livro-de-regras/pages/sistema-atributos-e-evolucao.jpg",
       description:
-        "Regras de distribuição dos 10 pontos iniciais de atributo, tabela completa de progressão do nível 1 ao 20 e funcionamento do Despertar de Habilidade.",
+        "Regras de distribuição dos 10 pontos iniciais de atributo, tabela completa de progressão do nível 1 ao 20 (raça, talentos, ascensão) e Despertar de Habilidade.",
       keywords: [
         "atributos",
         "evolução",
@@ -133,10 +133,16 @@ export const LIVRO_DE_REGRAS_MANIFEST: BookManifest = {
         "sab",
         "car",
         "despertar de habilidade",
-        "tabela de progressão",
+        "poder mágico",
+        "habilidade marcial",
+        "habilidade da raça",
+        "talento",
+        "ascensão",
+        "progressão de nível",
         "nível 20",
         "pontos de atributo",
         "pontos de domínio",
+        "aumento de passo",
         "balanceamento",
         "vida",
         "estamina",
@@ -144,7 +150,7 @@ export const LIVRO_DE_REGRAS_MANIFEST: BookManifest = {
       ],
       displayOrder: 3,
       status: "published",
-      ruleVersion: "1.0",
+      ruleVersion: "1.2",
       kind: "image",
       transcription: `SISTEMA DE ATRIBUTOS E EVOLUÇÃO — Regras de atributos, progressão por nível e despertar de habilidades.
 1. Atributos iniciais — Nível 1: O personagem começa com 10 pontos de atributo para distribuir livremente entre os seis atributos.
@@ -155,10 +161,29 @@ Inteligência (INT): Conhecimento, raciocínio e Mana.
 Sabedoria (SAB): Percepção, intuição e discernimento.
 Carisma (CAR): Persuasão, presença e influência.
 Regras de distribuição inicial: Todos os atributos começam em 0. Nenhum atributo pode ultrapassar +3 durante a criação. Os atributos são representados diretamente pelos modificadores, sem valores-base.
-2. Evolução por nível: Níveis ímpares: recebe +1 em um atributo à sua escolha. Níveis pares: recebe um Despertar de Habilidade. Níveis 6, 11 e 16: também recebe o aumento automático dos passos dos dados de evolução do perfil.
-3. Tabela de progressão: Nível 1 (10 pontos de atributo), Nível 2 (Despertar de Habilidade), Nível 3 (+1 Atributo), Nível 4 (Despertar de Habilidade), Nível 5 (+1 Atributo), Nível 6 (Despertar + aumento de passos), Nível 7 (+1 Atributo), Nível 8 (Despertar de Habilidade), Nível 9 (+1 Atributo), Nível 10 (Despertar de Habilidade), Nível 11 (+1 Atributo + aumento de passos), Nível 12 (Despertar de Habilidade), Nível 13 (+1 Atributo), Nível 14 (Despertar de Habilidade), Nível 15 (+1 Atributo), Nível 16 (Despertar + aumento de passos), Nível 17 (+1 Atributo), Nível 18 (Despertar de Habilidade), Nível 19 (+1 Atributo), Nível 20 (Despertar de Habilidade).
-4. Despertar de Habilidade: Ao receber um Despertar, o jogador pode escolher uma nova magia ou técnica. A habilidade começa na categoria Básica, com 50% dos Pontos de Domínio necessários para aprendê-la. O restante deverá ser conquistado através do treinamento.
-5. Progressão total até o nível 20: 10 Pontos de atributo iniciais, 9 Pontos de atributo conquistados, 10 Despertares de Habilidade, 3 Aumentos de passos do perfil. Total de pontos de atributo no nível 20: 19 pontos.
+2. Progressão de Nível:
+Nível 1: Escolha seu Perfil, a Classe correspondente e receba os benefícios para este nível.
+Nível 2: Desperta um Poder Mágico ou Habilidade Marcial.
+Nível 3: Aumento de um atributo em 2 pontos ou dois atributos em 1 ponto.
+Nível 4: Aumento de passo nos dados.
+Nível 5: Recebe uma habilidade da sua raça.
+Nível 6: Receba os benefícios de Perfil e Classe para este nível.
+Nível 7: Desperta um Poder Mágico ou Habilidade Marcial.
+Nível 8: Aumento de um atributo em 2 pontos ou dois atributos em 1 ponto.
+Nível 9: Aumento de passo nos dados.
+Nível 10: Escolha um Talento.
+Nível 11: Receba os benefícios de Perfil e Classe para este nível.
+Nível 12: Desperta um Poder Mágico ou Habilidade Marcial.
+Nível 13: Aumento de um atributo em 2 pontos ou dois atributos em 1 ponto.
+Nível 14: Aumento de passo nos dados.
+Nível 15: Escolha um Talento.
+Nível 16: Receba os benefícios de Perfil e Classe para este nível.
+Nível 17: Desperta um Poder Mágico ou Habilidade Marcial.
+Nível 18: Aumento de um atributo em 2 pontos ou dois atributos em 1 ponto.
+Nível 19: Aumento de passo nos dados.
+Nível 20: Ascensão.
+3. Despertar de Habilidade: Ao receber um Despertar, o jogador pode escolher uma nova magia ou técnica. A habilidade começa na categoria Básica, com 50% dos Pontos de Domínio necessários para aprendê-la. O restante deverá ser conquistado através do treinamento.
+4. Progressão total até o nível 20: 10 Pontos de atributo iniciais, 8 Pontos de atributo conquistados, 4 Despertares de Habilidade, 4 Aumentos de passo nos dados. Total de pontos de atributo no nível 20: 18 pontos.
 Observação de balanceamento: Os 10 pontos iniciais e o limite inicial de +3 são sugestões. Como os modificadores também influenciam o crescimento de recursos e o tempo de treinamento, é importante evitar atributos excessivamente elevados no início da campanha.`,
     },
     {
@@ -633,9 +658,9 @@ Resumo rápido: Leve: mais mobilidade. Média: equilíbrio. Pesada: mais proteç
       chapter: "Domínio de Magias e Técnicas",
       section: "Magias & Encerramento",
       imagePath:
-        "/books/livro-de-regras/pages/page-07-dominio-magias-tecnicas.png",
+        "/books/livro-de-regras/pages/dominio-magias-tecnicas.jpg",
       description:
-        "Progressão de magias e técnicas (Básica, Mediana e Avançada), Pontos de Domínio (PD), regras de treinamento diário, experiência em cena e exemplo de Lança Flamejante.",
+        "Progressão de magias e técnicas (Básica, Mediana e Avançada), Pontos de Domínio (PD), treinamento diário, limite simultâneo e exemplo de Lança Flamejante.",
       keywords: [
         "domínio",
         "magias",
@@ -654,6 +679,8 @@ Resumo rápido: Leve: mais mobilidade. Média: equilíbrio. Pesada: mais proteç
         "experiência",
         "conhecimento prévio",
         "limite de treinamento",
+        "limite simultâneo",
+        "metade do nível",
         "lança flamejante",
         "bola de fogo",
         "barreira arcana",
@@ -663,7 +690,7 @@ Resumo rápido: Leve: mais mobilidade. Média: equilíbrio. Pesada: mais proteç
       ],
       displayOrder: 11,
       status: "published",
-      ruleVersion: "1.0",
+      ruleVersion: "1.2",
       kind: "image",
       transcription: `DOMÍNIO DE MAGIAS E TÉCNICAS — Toda habilidade nova começa Básica e evolui com treinamento.
 1. Ideia central: Nova habilidade -> Básica -> Mediana -> Avançada. Não importa o nível do personagem: toda magia ou técnica nova começa na forma Básica.
@@ -671,7 +698,7 @@ Resumo rápido: Leve: mais mobilidade. Média: equilíbrio. Pesada: mais proteç
 3. Treinamento: Cada 30 minutos de treino = 1 rolagem de 1d20. Com afinidade: 1d20 + modificador. Com livro: +5. Com tutor: +10. 20 natural: dobra o resultado antes dos bônus. 1 natural: nenhum progresso. Tempo de treino por dia: Modificador +1 a +2 (1 hora, 2 rolagens), +3 a +4 (2 horas, 4 rolagens), +5 a +6 (3 horas, 6 rolagens), +7 a +8 (4 horas, 8 rolagens), +9 a +10 (5 horas, 10 rolagens).
 4. Aprendizado pela experiência: Uso relevante (+2 PD), Aplicação criativa (+5 PD), Grande desafio (+10 PD), Descoberta extraordinária (+20 PD). O mestre concede apenas o maior bônus por cena.
 5. Conhecimento prévio: Nenhum conhecimento (0%), Habilidade semelhante dominada (25%), Habilidade diretamente relacionada em forma avançada (50%). Os bônus não são cumulativos.
-6. Limite de treinamento: O tempo diário de treinamento é compartilhado entre todas as habilidades. Exemplo: Bola de Fogo (1 hora), Barreira Arcana (1 hora), Manipulação de Mana (1 hora), Total: 3 horas. O jogador deve declarar a divisão do tempo antes das rolagens.
+6. Limite de treinamento: O tempo diário de treinamento é compartilhado entre todas as habilidades. Exemplo: Bola de Fogo (1 hora), Barreira Arcana (1 hora), Manipulação de Mana (1 hora), Total: 3 horas. O jogador deve declarar a divisão do tempo antes das rolagens. Limite simultâneo: só é possível treinar habilidades e magias por vez igual à metade do seu nível. Ex.: um personagem nível 20 pode treinar 10 habilidades ao mesmo tempo.
 7. Exemplo simples: Lança Flamejante — Básica (Lança uma chama em 1 alvo, Custo: 4 Mana, Domínio: 100 PD), Mediana (Dispara 3 lanças de fogo, Custo: 10 Mana, Domínio: 350 PD), Avançada (Invoca uma grande lança flamejante em área, Custo: 20 Mana, Domínio: 750 PD).
 Resumo: o nível mostra a experiência do personagem. O domínio mostra o quanto ele treinou aquela habilidade.`,
     },

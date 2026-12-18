@@ -24,6 +24,9 @@ describe("RuleSearchEngine (Fuse.js over faithful rule transcriptions)", () => {
     { query: "Catalisadores arcanos", expectedPages: [9] },
     { query: "Brigandina", expectedPages: [10] },
     { query: "Escudo torre", expectedPages: [10] },
+    { query: "Ascensão", expectedPages: [3] },
+    { query: "Talento", expectedPages: [3] },
+    { query: "Limite simultâneo", expectedPages: [11] },
   ];
 
   for (const { query, expectedPages } of requiredQueries) {
