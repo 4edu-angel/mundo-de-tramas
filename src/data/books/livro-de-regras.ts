@@ -7,11 +7,11 @@ export const LIVRO_DE_REGRAS_MANIFEST: BookManifest = {
   subtitle: "LIVRO DE REGRAS",
   category: "Livro de Regras",
   edition: "1ª Edição Digital",
-  ruleVersion: "1.1",
+  ruleVersion: "1.3",
   coverImage: "/books/livro-de-regras/cover.jpg",
   spineTitle: "MUNDO DE TRAMAS",
   description:
-    "Compêndio oficial de regras básicas para o RPG de mesa Mundo de Tramas: perfis, classes, atributos, perícias por passos, combate (ataque e defesa), armas, armaduras, escudos e domínio de magias e técnicas.",
+    "Compêndio oficial de regras básicas para o RPG de mesa Mundo de Tramas: raças, perfis e classes (com guia do Combatente), atributos, perícias por passos, combate (ataque e defesa), armas, armaduras, escudos e domínio de magias e técnicas.",
   status: "available",
   isBuiltIn: true,
   theme: {
@@ -26,14 +26,14 @@ export const LIVRO_DE_REGRAS_MANIFEST: BookManifest = {
   },
   pages: [
     // =========================================================================
-    // ABERTURA 1 (Págs. 01–02): Índice Geral | Perfis e Classes
+    // ABERTURA 1 (Págs. 01–02): Índice Geral | Sistema de Raças (Origem)
     // =========================================================================
     {
       id: "page-01-indice",
       pageNumber: 1,
       title: "Índice Geral",
       chapter: "Índice",
-      section: "Abertura",
+      section: "Abertura & Origem",
       imagePath: null,
       description:
         "Sumário interativo do Livro de Regras de Mundo de Tramas com acesso direto a todos os capítulos.",
@@ -47,17 +47,86 @@ export const LIVRO_DE_REGRAS_MANIFEST: BookManifest = {
       ],
       displayOrder: 1,
       status: "published",
-      ruleVersion: "1.1",
+      ruleVersion: "1.3",
       kind: "index",
       transcription:
-        "Índice Geral — Mundo de Tramas, Livro de Regras. Página 01: Índice Geral. Página 02: Sistema de Perfis e Classes. Página 03: Sistema de Atributos e Evolução. Página 04: Atributos e Modificadores. Página 05: Sistema de Perícias por Passos. Página 06: Perícias Disponíveis. Página 07: Ataques por Passos. Página 08: Sistema de Defesa no Combate. Página 09: Sistema de Armas. Página 10: Armaduras e Escudos. Página 11: Domínio de Magias e Técnicas. Página 12: Colofão e Encerramento.",
+        "Índice Geral — Mundo de Tramas, Livro de Regras. Página 01: Índice Geral. Página 02: Sistema de Raças. Página 03: Sistema de Perfis e Classes. Página 04: Perfil: Combatente. Página 05: Sistema de Atributos e Evolução. Página 06: Atributos e Modificadores. Página 07: Sistema de Perícias por Passos. Página 08: Perícias Disponíveis. Página 09: Ataques por Passos. Página 10: Sistema de Defesa no Combate. Página 11: Sistema de Armas. Página 12: Armaduras e Escudos. Página 13: Domínio de Magias e Técnicas. Página 14: Colofão e Encerramento.",
     },
     {
-      id: "page-02-perfis-e-classes",
+      id: "page-sistema-de-racas",
       pageNumber: 2,
+      title: "Sistema de Raças",
+      chapter: "Sistema de Raças",
+      section: "Abertura & Origem",
+      imagePath: "/books/livro-de-regras/pages/sistema-de-racas.jpg",
+      description:
+        "13 raças jogáveis com +2 em atributos e habilidades raciais iniciais (Humano, Orc, Goblinoide, Tiefling, Anão, Halfling, Elfos, Draconato, Golias e Ferais).",
+      keywords: [
+        "raças",
+        "sistema de raças",
+        "origem",
+        "habilidade racial",
+        "humano",
+        "adaptabilidade",
+        "orc",
+        "brutalidade natural",
+        "goblinoide",
+        "instinto de fuga",
+        "tiefling",
+        "sangue infernal",
+        "anão",
+        "mãos da forja",
+        "halfling",
+        "pequeno e escorregadio",
+        "elfo comum",
+        "sentidos élficos",
+        "alto elfo",
+        "herança arcana",
+        "draconato",
+        "sopro dracônico",
+        "meio-orc",
+        "resistência implacável",
+        "meio-elfo",
+        "entre dois mundos",
+        "golias",
+        "corpo da montanha",
+        "ferais",
+      ],
+      displayOrder: 2,
+      status: "published",
+      ruleVersion: "1.3",
+      kind: "image",
+      transcription: `SISTEMA DE RAÇAS — Mundo de Tramas — Origem, bônus de atributos e habilidades raciais.
+1. COMO FUNCIONA:
++2 em Atributos: Cada raça concede +2 pontos no total de atributos.
+Habilidade Inicial: Cada raça tem 1 habilidade Básica que já começa aprendida.
+Evolução por Treino: Sua habilidade racial pode evoluir para Mediana e Avançada.
+2. RAÇAS E HABILIDADES RACIAIS:
+HUMANO — Bônus: +1 em dois atributos diferentes à escolha. Adaptabilidade: Uma vez por dia, ao falhar em um teste de perícia, pode rolar novamente e deve ficar com o novo resultado.
+ORC — Bônus: +1 FOR e +1 CON. Brutalidade Natural: Ao acertar um ataque físico, pode gastar 3 de Estamina para aumentar em 1 passo o dado de dano. Uma vez por turno.
+GOBLINOIDE — Bônus: +1 DES e +1 INT. Instinto de Fuga: Como ação bônus, gasta 2 de Estamina para se deslocar até 3 metros sem provocar ataques de oportunidade.
+TIEFLING — Bônus: +1 CAR e +1 INT. Sangue Infernal: Reduz em 2 todo dano de fogo recebido, até o mínimo de 0.
+ANÃO — Bônus: +1 CON e +1 FOR. Mãos da Forja: Uma vez por dia, após 30 minutos de trabalho com ferramentas adequadas, recupera 1 ponto de Durabilidade de um equipamento metálico.
+HALFLING — Bônus: +1 DES e +1 CAR. Pequeno e Escorregadio: Pode atravessar espaços ocupados por criaturas maiores, sem terminar o movimento neles.
+ELFO COMUM — Bônus: +1 DES e +1 SAB. Sentidos Élficos: Recebe +1 passo na perícia Percepção quando usar visão ou audição.
+ALTO ELFO — Bônus: +1 INT e +1 SAB. Herança Arcana: Uma vez por dia, recebe +5 em uma rolagem de aprendizado no treinamento de uma magia.
+DRACONATO — Bônus: +1 FOR e +1 CAR. Sopro Dracônico: Ação principal. Custo: 4 de Estamina. Cone de 3 metros. Potência = dado físico + Constituição. Dano = 1d6 + Constituição. O alvo resiste com Destreza. Linhagens: Vermelha (Fogo), Azul (Eletricidade), Branca (Gelo), Verde (Veneno) e Negra (Ácido).
+MEIO-ORC — Bônus: +1 FOR e +1 em outro atributo. Resistência Implacável: Uma vez por dia, quando sua Vida seria reduzida a 0 por um ataque, permanece com 1 ponto de Vida.
+MEIO-ELFO — Bônus: +1 CAR e +1 em outro atributo. Entre Dois Mundos: Uma vez por cena, recebe +1 passo em um teste de Persuasão ou Intuição ao interagir com outros povos ou culturas.
+GOLIAS — Bônus: +1 FOR e +1 CON. Corpo da Montanha: Como reação, gasta 2 de Estamina para reduzir o dano físico sofrido em 3 pontos, mínimo 0. Uma vez por rodada.
+FERAIS — Bônus: varia conforme a linhagem. Habilidade: Variável. A habilidade e o bônus são definidos de acordo com o tipo de Feral, em consenso com o mestre.
+13 raças disponíveis · Escolha 1 raça na criação, some os bônus de atributos e anote sua Habilidade Racial na ficha.`,
+    },
+
+    // =========================================================================
+    // ABERTURA 2 (Págs. 03–04): Sistema de Perfis e Classes | Perfil: Combatente
+    // =========================================================================
+    {
+      id: "page-02-perfis-e-classes",
+      pageNumber: 3,
       title: "Sistema de Perfis e Classes",
       chapter: "Perfis e Classes",
-      section: "Personagem & Atributos",
+      section: "Perfis & Classes",
       imagePath: "/books/livro-de-regras/pages/page-02-perfis-e-classes.jpeg",
       description:
         "Base inicial dos perfis Arcanista e Combatente, dados-base de evolução, bônus de classe, progressão dos passos e fórmula definitiva de recursos.",
@@ -91,7 +160,7 @@ export const LIVRO_DE_REGRAS_MANIFEST: BookManifest = {
         "fórmula definitiva",
         "progressão dos passos",
       ],
-      displayOrder: 2,
+      displayOrder: 3,
       status: "published",
       ruleVersion: "1.0",
       kind: "image",
@@ -104,16 +173,78 @@ export const LIVRO_DE_REGRAS_MANIFEST: BookManifest = {
 6. Exemplo prático: Guerreiro — Recursos iniciais no nível 1: Vida 16 (12 + 4), Estamina 14 (12 + 2), Mana 6 (6 + 0). Ganhos ao subir de nível: Vida (Níveis 2-5: 1d8 + 4, Níveis 6-10: 1d10 + 4), Estamina (Níveis 2-5: 1d6 + 2, Níveis 6-10: 1d8 + 2), Mana (Níveis 2-5: 1d4, Níveis 6-10: 1d6). Somar também o modificador do atributo correspondente.
 7. Fórmula definitiva: Dado do Perfil + Bônus da Classe + Modificador do Atributo = Ganho permanente do recurso. Vida e Estamina usam Constituição. Mana usa Inteligência. Neste modelo, os passos dos dados aumentam automaticamente com o nível.`,
     },
+    {
+      id: "page-perfil-combatente",
+      pageNumber: 4,
+      title: "Perfil: Combatente",
+      chapter: "Perfil: Combatente",
+      section: "Perfis & Classes",
+      imagePath: "/books/livro-de-regras/pages/perfil-combatente.jpg",
+      description:
+        "O guia completo da linha de frente: dados iniciais, evolução dos passos, todas as 10 classes Combatentes (incluindo Bárbaro e Lutador) e conselhos de campo.",
+      keywords: [
+        "perfil combatente",
+        "combatente",
+        "palavra de guerreiro",
+        "linha de frente",
+        "guerreiro",
+        "cavaleiro",
+        "bárbaro",
+        "lutador",
+        "lanceiro",
+        "espadachim",
+        "ladino",
+        "pistoleiro",
+        "arqueiro",
+        "ninja",
+        "técnicas marciais",
+        "dados iniciais",
+        "evolução dos dados",
+        "conselhos de campo",
+      ],
+      displayOrder: 4,
+      status: "published",
+      ruleVersion: "1.3",
+      kind: "image",
+      transcription: `PERFIL: COMBATENTE — Mundo de Tramas — O guia da linha de frente, explicado por um Guerreiro.
+PALAVRA DE GUERREIRO: Escute bem, recruta! Enquanto os arcanistas leem livros lá atrás, somos nós que seguramos a linha de frente. Nosso corpo é a nossa arma: temos mais Vida para aguentar o tranco, mais Estamina para emendar técnicas marciais e o golpe físico mais pesado do campo de batalha. Escolha seu aço, confie na sua armadura e nunca recue!
+1. O QUE DEFINE UM COMBATENTE:
+Base Inicial — Nv 1: Vida 12, Estamina 12, Mana 6 (Antes do bônus da classe).
+Dados Iniciais: Ataque Físico 1d8, Ataque Mágico 1d4, Defesa 1d6.
+Atributos-Chave: FOR (Pesado / Aparar), DES (Ágil / Esquiva), CON (Vida / Bloqueio).
+2. EVOLUÇÃO DOS DADOS (PASSOS):
+Vida: 1º Passo 1d8, 2º Passo 1d10, 3º Passo 1d12, 4º Passo 1d12 + 1.
+Estamina: 1º Passo 1d6, 2º Passo 1d8, 3º Passo 1d10, 4º Passo 1d12.
+Mana: 1º Passo 1d4, 2º Passo 1d6, 3º Passo 1d8, 4º Passo 1d10.
+Ataque Físico: 1º Passo 1d8, 2º Passo 1d10, 3º Passo 1d12, 4º Passo 1d12 + 1.
+Defesa: 1º Passo 1d6, 2º Passo 1d8, 3º Passo 1d10, 4º Passo 1d12.
+Fórmula ao evoluir recursos: Dado do Perfil + Bônus da Classe + CON (Vida/Estamina) ou + INT (Mana).
+3. AS 10 CLASSES COMBATENTES (+6 PONTOS DE BÔNUS):
+GUERREIRO (Vida +4 | Est. +2 | Mana +0): Linha de frente equilibrada.
+CAVALEIRO (Vida +5 | Est. +1 | Mana +0): Muralha de aço e proteção.
+BÁRBARO (Vida +5 | Est. +1 | Mana +0): Fúria e resistência brutal.
+LUTADOR (Vida +3 | Est. +3 | Mana +0): Combate desarmado e vigor.
+LANCEIRO (Vida +3 | Est. +3 | Mana +0): Alcance, vigor e controle.
+ESPADACHIM (Vida +2 | Est. +3 | Mana +1): Duelos e técnica apurada.
+LADINO (Vida +2 | Est. +4 | Mana +0): Furtividade e golpes rápidos.
+PISTOLEIRO (Vida +2 | Est. +4 | Mana +0): Precisão com armas de fogo.
+ARQUEIRO (Vida +1 | Est. +4 | Mana +1): Combate letal à distância.
+NINJA (Vida +1 | Est. +3 | Mana +2): Sombras e técnicas místicas.
+4. CONSELHOS DE CAMPO DO GUERREIRO:
+Armas não têm dado próprio: elas dão bônus em Acerto, Dano e Efeitos especiais.
+Armaduras e Escudos aumentam a Defesa e reduzem dano (RED), mas perdem 1 de Durabilidade (DUR) ao bloquear. Requisitos: Média (CON +2), Pesada (CON +3), Escudo Leve (FOR +1), Escudo Pesado (FOR +3).
+Suas técnicas marciais gastam Estamina e evoluem com treino: Básica (100 PD) -> Mediana (350 PD) -> Avançada (750 PD).`,
+    },
 
     // =========================================================================
-    // ABERTURA 2 (Págs. 03–04): Atributos e Evolução | Atributos e Modificadores
+    // ABERTURA 3 (Págs. 05–06): Atributos e Evolução | Atributos e Modificadores
     // =========================================================================
     {
       id: "page-04-atributos-e-evolucao",
-      pageNumber: 3,
+      pageNumber: 5,
       title: "Sistema de Atributos e Evolução",
       chapter: "Atributos e Evolução",
-      section: "Personagem & Atributos",
+      section: "Atributos & Evolução",
       imagePath: "/books/livro-de-regras/pages/sistema-atributos-e-evolucao.jpg",
       description:
         "Regras de distribuição dos 10 pontos iniciais de atributo, tabela completa de progressão do nível 1 ao 20 (raça, talentos, ascensão) e Despertar de Habilidade.",
@@ -148,7 +279,7 @@ export const LIVRO_DE_REGRAS_MANIFEST: BookManifest = {
         "estamina",
         "mana",
       ],
-      displayOrder: 3,
+      displayOrder: 5,
       status: "published",
       ruleVersion: "1.2",
       kind: "image",
@@ -188,10 +319,10 @@ Observação de balanceamento: Os 10 pontos iniciais e o limite inicial de +3 s�
     },
     {
       id: "page-05-atributos-e-modificadores",
-      pageNumber: 4,
+      pageNumber: 6,
       title: "Atributos e Modificadores",
       chapter: "Atributos e Modificadores",
-      section: "Personagem & Atributos",
+      section: "Atributos & Evolução",
       imagePath:
         "/books/livro-de-regras/pages/page-05-atributos-e-modificadores.png",
       description:
@@ -219,7 +350,7 @@ Observação de balanceamento: Os 10 pontos iniciais e o limite inicial de +3 s�
         "constituição",
         "esquiva",
       ],
-      displayOrder: 4,
+      displayOrder: 6,
       status: "published",
       ruleVersion: "1.0",
       kind: "image",
@@ -234,11 +365,11 @@ Resumo: Os passos mostram a evolução da classe. Os modificadores mostram a cap
     },
 
     // =========================================================================
-    // ABERTURA 3 (Págs. 05–06): Sistema de Perícias por Passos | Perícias Disponíveis
+    // ABERTURA 4 (Págs. 07–08): Sistema de Perícias por Passos | Perícias Disponíveis
     // =========================================================================
     {
       id: "page-pericias-por-passos",
-      pageNumber: 5,
+      pageNumber: 7,
       title: "Sistema de Perícias por Passos",
       chapter: "Perícias por Passos",
       section: "Perícias",
@@ -264,7 +395,7 @@ Resumo: Os passos mostram a evolução da classe. Os modificadores mostram a cap
         "valor",
         "atributos",
       ],
-      displayOrder: 5,
+      displayOrder: 7,
       status: "published",
       ruleVersion: "1.1",
       kind: "image",
@@ -281,7 +412,7 @@ Regra fundamental: aumentou o atributo, aumentou todas as perícias vinculadas a
     },
     {
       id: "page-pericias-disponiveis",
-      pageNumber: 6,
+      pageNumber: 8,
       title: "Perícias Disponíveis",
       chapter: "Perícias Disponíveis",
       section: "Perícias",
@@ -320,7 +451,7 @@ Regra fundamental: aumentou o atributo, aumentou todas as perícias vinculadas a
         "liderança",
         "negociação",
       ],
-      displayOrder: 6,
+      displayOrder: 8,
       status: "published",
       ruleVersion: "1.1",
       kind: "image",
@@ -364,11 +495,11 @@ Resumo rápido: Cada perícia pertence a um atributo. Para fazer um teste: role 
     },
 
     // =========================================================================
-    // ABERTURA 4 (Págs. 07–08): Ataques por Passos | Sistema de Defesa no Combate
+    // ABERTURA 5 (Págs. 09–10): Ataques por Passos | Sistema de Defesa no Combate
     // =========================================================================
     {
       id: "page-06-ataques-por-passos",
-      pageNumber: 7,
+      pageNumber: 9,
       title: "Ataques por Passos",
       chapter: "Ataques por Passos",
       section: "Combate",
@@ -397,7 +528,7 @@ Resumo rápido: Cada perícia pertence a um atributo. Para fazer um teste: role 
         "assassino",
         "aumento de passo",
       ],
-      displayOrder: 7,
+      displayOrder: 9,
       status: "published",
       ruleVersion: "1.0",
       kind: "image",
@@ -413,7 +544,7 @@ Resumo: Ataques evoluem por passos, subindo para o próximo dado da escala sem a
     },
     {
       id: "page-defesa-no-combate",
-      pageNumber: 8,
+      pageNumber: 10,
       title: "Sistema de Defesa no Combate",
       chapter: "Defesa no Combate",
       section: "Combate",
@@ -439,7 +570,7 @@ Resumo: Ataques evoluem por passos, subindo para o próximo dado da escala sem a
         "escudo leve",
         "escudo pesado",
       ],
-      displayOrder: 8,
+      displayOrder: 10,
       status: "published",
       ruleVersion: "1.1",
       kind: "image",
@@ -456,11 +587,11 @@ Resumo: a Defesa vem do dado, atributo e equipamento. Armaduras e escudos aument
     },
 
     // =========================================================================
-    // ABERTURA 5 (Págs. 09–10): Sistema de Armas | Armaduras e Escudos
+    // ABERTURA 6 (Págs. 11–12): Sistema de Armas | Armaduras e Escudos
     // =========================================================================
     {
       id: "page-sistema-de-armas",
-      pageNumber: 9,
+      pageNumber: 11,
       title: "Sistema de Armas",
       chapter: "Armas e Catalisadores",
       section: "Equipamentos",
@@ -514,7 +645,7 @@ Resumo: a Defesa vem do dado, atributo e equipamento. Armaduras e escudos aument
         "símbolo sagrado",
         "adaga ritualística",
       ],
-      displayOrder: 9,
+      displayOrder: 11,
       status: "published",
       ruleVersion: "1.1",
       kind: "image",
@@ -562,7 +693,7 @@ Filosofia do sistema: cada arma oferece um estilo próprio de combate. Nenhuma a
     },
     {
       id: "page-armaduras-e-escudos",
-      pageNumber: 10,
+      pageNumber: 12,
       title: "Armaduras e Escudos",
       chapter: "Armaduras e Escudos",
       section: "Equipamentos",
@@ -608,7 +739,7 @@ Filosofia do sistema: cada arma oferece um estilo próprio de combate. Nenhuma a
         "escudo torre",
         "escudo bastião",
       ],
-      displayOrder: 10,
+      displayOrder: 12,
       status: "published",
       ruleVersion: "1.1",
       kind: "image",
@@ -649,11 +780,11 @@ Resumo rápido: Leve: mais mobilidade. Média: equilíbrio. Pesada: mais proteç
     },
 
     // =========================================================================
-    // ABERTURA 6 (Págs. 11–12): Domínio de Magias e Técnicas | Colofão
+    // ABERTURA 7 (Págs. 13–14): Domínio de Magias e Técnicas | Colofão
     // =========================================================================
     {
       id: "page-07-dominio-magias-tecnicas",
-      pageNumber: 11,
+      pageNumber: 13,
       title: "Domínio de Magias e Técnicas",
       chapter: "Domínio de Magias e Técnicas",
       section: "Magias & Encerramento",
@@ -688,7 +819,7 @@ Resumo rápido: Leve: mais mobilidade. Média: equilíbrio. Pesada: mais proteç
         "mana",
         "estamina",
       ],
-      displayOrder: 11,
+      displayOrder: 13,
       status: "published",
       ruleVersion: "1.2",
       kind: "image",
@@ -704,7 +835,7 @@ Resumo: o nível mostra a experiência do personagem. O domínio mostra o quanto
     },
     {
       id: "page-08-encerramento",
-      pageNumber: 12,
+      pageNumber: 14,
       title: "Colofão — Fim do Livro de Regras",
       chapter: "Encerramento",
       section: "Magias & Encerramento",
@@ -719,12 +850,12 @@ Resumo: o nível mostra a experiência do personagem. O domínio mostra o quanto
         "mundo de tramas",
         "biblioteca",
       ],
-      displayOrder: 12,
+      displayOrder: 14,
       status: "published",
-      ruleVersion: "1.1",
+      ruleVersion: "1.3",
       kind: "colophon",
       transcription:
-        "Mundo de Tramas — Livro de Regras — Fim do Tomo I. Edição Digital Interativa v1.1. Este compêndio integra a Biblioteca de Mundo de Tramas.",
+        "Mundo de Tramas — Livro de Regras — Fim do Tomo I. Edição Digital Interativa v1.3. Este compêndio integra a Biblioteca de Mundo de Tramas.",
     },
   ],
 };

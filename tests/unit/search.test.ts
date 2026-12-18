@@ -8,25 +8,28 @@ describe("RuleSearchEngine (Fuse.js over faithful rule transcriptions)", () => {
   const engine = new RuleSearchEngine(pages);
 
   const requiredQueries: Array<{ query: string; expectedPages: number[] }> = [
-    { query: "Mana", expectedPages: [2, 3, 11] },
-    { query: "Estamina", expectedPages: [2, 3, 11] },
-    { query: "Constituição", expectedPages: [2, 3, 4, 8, 10] },
-    { query: "Guerreiro", expectedPages: [2, 4, 7, 8] },
-    { query: "Arcanista", expectedPages: [2, 8] },
-    { query: "Ataque mágico", expectedPages: [4, 7] },
-    { query: "Pontos de Domínio", expectedPages: [3, 11] },
-    { query: "Despertar de Habilidade", expectedPages: [3] },
-    // Novas páginas: Perícias, Defesa, Armas, Armaduras & Escudos
-    { query: "Perícias por Passos", expectedPages: [5] },
-    { query: "Furtividade", expectedPages: [5, 6, 10] },
-    { query: "Bloqueio", expectedPages: [8, 10] },
-    { query: "Katana", expectedPages: [9] },
-    { query: "Catalisadores arcanos", expectedPages: [9] },
-    { query: "Brigandina", expectedPages: [10] },
-    { query: "Escudo torre", expectedPages: [10] },
-    { query: "Ascensão", expectedPages: [3] },
-    { query: "Talento", expectedPages: [3] },
-    { query: "Limite simultâneo", expectedPages: [11] },
+    { query: "Draconato", expectedPages: [2] },
+    { query: "Mãos da Forja", expectedPages: [2] },
+    { query: "Mana", expectedPages: [3, 4, 5, 13] },
+    { query: "Estamina", expectedPages: [2, 3, 4, 5, 13] },
+    { query: "Constituição", expectedPages: [2, 3, 4, 5, 6, 10, 12] },
+    { query: "Guerreiro", expectedPages: [3, 4, 6, 9, 10] },
+    { query: "Bárbaro", expectedPages: [4] },
+    { query: "Lutador", expectedPages: [4] },
+    { query: "Arcanista", expectedPages: [3, 10] },
+    { query: "Ascensão", expectedPages: [5] },
+    { query: "Talento", expectedPages: [5] },
+    { query: "Perícias por Passos", expectedPages: [7] },
+    { query: "Furtividade", expectedPages: [7, 8, 12] },
+    { query: "Ataque mágico", expectedPages: [4, 6, 9] },
+    { query: "Bloqueio", expectedPages: [4, 10, 12] },
+    { query: "Katana", expectedPages: [11] },
+    { query: "Catalisadores arcanos", expectedPages: [11] },
+    { query: "Brigandina", expectedPages: [12] },
+    { query: "Escudo torre", expectedPages: [12] },
+    { query: "Pontos de Domínio", expectedPages: [5, 13] },
+    { query: "Despertar de Habilidade", expectedPages: [5] },
+    { query: "Limite simultâneo", expectedPages: [13] },
   ];
 
   for (const { query, expectedPages } of requiredQueries) {
@@ -42,13 +45,13 @@ describe("RuleSearchEngine (Fuse.js over faithful rule transcriptions)", () => {
     const typoResults = engine.search("Guereiro");
     expect(typoResults.length).toBeGreaterThan(0);
 
-    const noAccentResults = engine.search("Dominio de Magias");
-    expect(noAccentResults[0]?.page.pageNumber).toBe(11);
+    const noAccentRaces = engine.search("Sistema de Racas");
+    expect(noAccentRaces[0]?.page.pageNumber).toBe(2);
 
-    const noAccentAttr = engine.search("Constituicao");
-    expect(noAccentAttr.length).toBeGreaterThan(0);
+    const noAccentResults = engine.search("Dominio de Magias");
+    expect(noAccentResults[0]?.page.pageNumber).toBe(13);
 
     const noAccentSkills = engine.search("Pericias Disponiveis");
-    expect(noAccentSkills[0]?.page.pageNumber).toBe(6);
+    expect(noAccentSkills[0]?.page.pageNumber).toBe(8);
   });
 });

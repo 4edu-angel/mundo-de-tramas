@@ -18,10 +18,16 @@ describe("Mundo de Tramas — Escala de Passos e Calculadora Oficial (Pág. 02 &
   });
 
   it("matches every official class bonus sum (6 points total per class)", () => {
-    expect(OFFICIAL_CLASSES).toHaveLength(16);
+    expect(OFFICIAL_CLASSES).toHaveLength(18);
     for (const cls of OFFICIAL_CLASSES) {
       expect(cls.vidaBonus + cls.estaminaBonus + cls.manaBonus).toBe(6);
     }
+    const barbaro = calculateCharacterProgression("barbaro", 1, 0, 0);
+    expect(barbaro.vida.initial).toBe(17);
+    expect(barbaro.estamina.initial).toBe(13);
+    const lutador = calculateCharacterProgression("lutador", 1, 0, 0);
+    expect(lutador.vida.initial).toBe(15);
+    expect(lutador.estamina.initial).toBe(15);
   });
 
   it("reproduces the official Guerreiro example from Page 02 exactly", () => {

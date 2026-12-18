@@ -297,11 +297,11 @@ export function renderIndexPageCanvas(
   ctx.textAlign = "right";
   ctx.fillText("PÁGINA", marginX + contentWidth - 24 * s, headerY + 35 * s);
 
-  // Lista dinâmica dos capítulos a partir do manifesto (com escala adaptativa para 11+ capítulos)
+  // Lista dinâmica dos capítulos a partir do manifesto (com escala adaptativa elegante para 13+ capítulos)
   const entries = getIndexEntries(pages);
   const visibleEntries = entries.slice(0, 18);
-  const listTop = headerY + headerH + 18 * s;
-  const listBottom = height - 186 * s;
+  const listTop = headerY + headerH + 16 * s;
+  const listBottom = height - 178 * s;
   const availableH = Math.max(300 * s, listBottom - listTop);
   const rowHeight = Math.min(118 * s, availableH / Math.max(1, visibleEntries.length));
   const densityScale = Math.min(1, rowHeight / (92 * s));
@@ -312,7 +312,7 @@ export function renderIndexPageCanvas(
     const rowTop = listTop + idx * rowHeight;
     const rowMid = rowTop + rowHeight * 0.5;
     const roman = toRomanNumeral(idx + 1);
-    const showDesc = rowHeight >= 62 * s;
+    const showDesc = rowHeight >= 66 * s;
 
     // Fundo suave alternado estilo pergaminho
     ctx.fillStyle =
@@ -325,28 +325,30 @@ export function renderIndexPageCanvas(
     ctx.stroke();
 
     // Emblema romano
+    const badgeW = 68 * s * Math.max(0.76, densityScale);
+    const badgeH = Math.min(rowHeight - 14 * s, 40 * s * Math.max(0.76, densityScale));
+    const badgeX = marginX + contentWidth - badgeW - 16 * s;
+
     ctx.fillStyle = accentColor;
     ctx.textAlign = "left";
-    ctx.font = `700 ${Math.round(21 * s * Math.max(0.78, densityScale))}px ${displayFont}`;
+    ctx.font = `700 ${Math.round((showDesc ? 21 : 22) * s * Math.max(0.82, densityScale))}px ${displayFont}`;
     ctx.fillText(
       `${roman}.`,
       marginX + 18 * s,
-      showDesc ? rowMid - 6 * s * densityScale : rowMid + 7 * s * densityScale
+      showDesc ? rowMid - 6 * s * densityScale : rowMid + 7 * s * Math.max(0.84, densityScale)
     );
 
-    // Título do capítulo (com limite horizontal para não sobrepor o badge de página)
-    const maxTitleW = contentWidth - 196 * s;
-    ctx.fillStyle = "#1D0E08";
-    ctx.font = `700 ${Math.round(25 * s * Math.max(0.78, densityScale))}px ${displayFont}`;
-    ctx.fillText(
-      entry.title,
-      marginX + 90 * s,
-      showDesc ? rowMid - 6 * s * densityScale : rowMid + 7 * s * densityScale,
-      maxTitleW
-    );
-
-    // Descrição resumida (quando há espaço vertical confortável)
     if (showDesc) {
+      const maxTitleW = contentWidth - 196 * s;
+      ctx.fillStyle = "#1D0E08";
+      ctx.font = `700 ${Math.round(25 * s * Math.max(0.78, densityScale))}px ${displayFont}`;
+      ctx.fillText(
+        entry.title,
+        marginX + 94 * s,
+        rowMid - 6 * s * densityScale,
+        maxTitleW
+      );
+
       ctx.fillStyle = "#4A2E1A";
       ctx.font = `italic 500 ${Math.round(19.5 * s * Math.max(0.76, densityScale))}px ${bodyFont}`;
       const shortDesc =
@@ -355,16 +357,39 @@ export function renderIndexPageCanvas(
           : entry.description;
       ctx.fillText(
         shortDesc,
-        marginX + 90 * s,
+        marginX + 94 * s,
         rowMid + 21 * s * Math.max(0.76, densityScale),
         maxTitleW
       );
+    } else {
+      // Layout editorial de 1 linha ultra-nítido (12–18 capítulos): Título em destaque + rótulo da seção
+      const sectionTag = entry.section ?? "";
+      const sectionReserve = sectionTag ? 175 * s : 0;
+      const maxTitleW = badgeX - (marginX + 96 * s) - sectionReserve - 16 * s;
+
+      ctx.fillStyle = "#1D0E08";
+      ctx.font = `700 ${Math.round(23.5 * s * Math.max(0.85, densityScale))}px ${displayFont}`;
+      ctx.fillText(
+        entry.title,
+        marginX + 96 * s,
+        rowMid + 7.5 * s * Math.max(0.85, densityScale),
+        Math.max(240 * s, maxTitleW)
+      );
+
+      if (sectionTag) {
+        ctx.fillStyle = bronzeColor;
+        ctx.textAlign = "right";
+        ctx.font = `italic 500 ${Math.round(18.5 * s * Math.max(0.82, densityScale))}px ${bodyFont}`;
+        ctx.fillText(
+          sectionTag,
+          badgeX - 18 * s,
+          rowMid + 6.5 * s * Math.max(0.82, densityScale),
+          165 * s
+        );
+      }
     }
 
     // Badge do número da página
-    const badgeW = 68 * s * Math.max(0.75, densityScale);
-    const badgeH = Math.min(rowHeight - 16 * s, 42 * s * Math.max(0.75, densityScale));
-    const badgeX = marginX + contentWidth - badgeW - 18 * s;
     const badgeY = rowMid - badgeH / 2;
 
     ctx.fillStyle = accentColor;

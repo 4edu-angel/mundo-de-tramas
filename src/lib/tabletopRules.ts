@@ -142,10 +142,10 @@ export const PROFILE_BASE: Record<
 };
 
 /**
- * Todas as 16 classes oficiais exatamente como constam na Página 02.
+ * Todas as 18 classes oficiais (8 Arcanistas da Pág. 03 + 10 Combatentes da Pág. 04).
  */
 export const OFFICIAL_CLASSES: readonly ClassSpec[] = [
-  // Arcanistas
+  // Arcanistas (8)
   { id: "mago", name: "Mago", profile: "arcanista", vidaBonus: 1, estaminaBonus: 1, manaBonus: 4 },
   { id: "esticeiro", name: "Esticeiro", profile: "arcanista", vidaBonus: 0, estaminaBonus: 2, manaBonus: 4 },
   { id: "bruxo", name: "Bruxo", profile: "arcanista", vidaBonus: 2, estaminaBonus: 0, manaBonus: 4 },
@@ -154,15 +154,17 @@ export const OFFICIAL_CLASSES: readonly ClassSpec[] = [
   { id: "elementalista", name: "Elementalista", profile: "arcanista", vidaBonus: 0, estaminaBonus: 1, manaBonus: 5 },
   { id: "alquimista", name: "Alquimista", profile: "arcanista", vidaBonus: 1, estaminaBonus: 3, manaBonus: 2 },
   { id: "invocador", name: "Invocador", profile: "arcanista", vidaBonus: 1, estaminaBonus: 0, manaBonus: 5 },
-  // Combatentes
+  // Combatentes (10 — incluindo Bárbaro e Lutador de Perfil: Combatente)
   { id: "guerreiro", name: "Guerreiro", profile: "combatente", vidaBonus: 4, estaminaBonus: 2, manaBonus: 0 },
+  { id: "cavaleiro", name: "Cavaleiro", profile: "combatente", vidaBonus: 5, estaminaBonus: 1, manaBonus: 0 },
+  { id: "barbaro", name: "Bárbaro", profile: "combatente", vidaBonus: 5, estaminaBonus: 1, manaBonus: 0 },
+  { id: "lutador", name: "Lutador", profile: "combatente", vidaBonus: 3, estaminaBonus: 3, manaBonus: 0 },
+  { id: "lanceiro", name: "Lanceiro", profile: "combatente", vidaBonus: 3, estaminaBonus: 3, manaBonus: 0 },
   { id: "espadachim", name: "Espadachim", profile: "combatente", vidaBonus: 2, estaminaBonus: 3, manaBonus: 1 },
   { id: "ladino", name: "Ladino", profile: "combatente", vidaBonus: 2, estaminaBonus: 4, manaBonus: 0 },
-  { id: "cavaleiro", name: "Cavaleiro", profile: "combatente", vidaBonus: 5, estaminaBonus: 1, manaBonus: 0 },
+  { id: "pistoleiro", name: "Pistoleiro", profile: "combatente", vidaBonus: 2, estaminaBonus: 4, manaBonus: 0 },
   { id: "arqueiro", name: "Arqueiro", profile: "combatente", vidaBonus: 1, estaminaBonus: 4, manaBonus: 1 },
   { id: "ninja", name: "Ninja", profile: "combatente", vidaBonus: 1, estaminaBonus: 3, manaBonus: 2 },
-  { id: "lanceiro", name: "Lanceiro", profile: "combatente", vidaBonus: 3, estaminaBonus: 3, manaBonus: 0 },
-  { id: "pistoleiro", name: "Pistoleiro", profile: "combatente", vidaBonus: 2, estaminaBonus: 4, manaBonus: 0 },
 ] as const;
 
 export function getLevelTier(level: number): { tierIndex: number; label: string } {
