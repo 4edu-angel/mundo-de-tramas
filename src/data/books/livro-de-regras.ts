@@ -7,11 +7,11 @@ export const LIVRO_DE_REGRAS_MANIFEST: BookManifest = {
   subtitle: "LIVRO DE REGRAS",
   category: "Livro de Regras",
   edition: "1ª Edição Digital",
-  ruleVersion: "1.3",
+  ruleVersion: "1.4",
   coverImage: "/books/livro-de-regras/cover.jpg",
   spineTitle: "MUNDO DE TRAMAS",
   description:
-    "Compêndio oficial de regras básicas para o RPG de mesa Mundo de Tramas: raças, perfis e classes (com guia do Combatente), atributos, perícias por passos, combate (ataque e defesa), armas, armaduras, escudos e domínio de magias e técnicas.",
+    "Compêndio oficial de regras básicas para o RPG de mesa Mundo de Tramas: raças, perfis e classes (com guia do Combatente, classe Guerreiro e lista de Técnicas Marciais), atributos, perícias por passos, combate (ataque e defesa), armas, armaduras, escudos e domínio de magias e técnicas.",
   status: "available",
   isBuiltIn: true,
   theme: {
@@ -47,10 +47,10 @@ export const LIVRO_DE_REGRAS_MANIFEST: BookManifest = {
       ],
       displayOrder: 1,
       status: "published",
-      ruleVersion: "1.3",
+      ruleVersion: "1.4",
       kind: "index",
       transcription:
-        "Índice Geral — Mundo de Tramas, Livro de Regras. Página 01: Índice Geral. Página 02: Sistema de Raças. Página 03: Sistema de Perfis e Classes. Página 04: Perfil: Combatente. Página 05: Sistema de Atributos e Evolução. Página 06: Atributos e Modificadores. Página 07: Sistema de Perícias por Passos. Página 08: Perícias Disponíveis. Página 09: Ataques por Passos. Página 10: Sistema de Defesa no Combate. Página 11: Sistema de Armas. Página 12: Armaduras e Escudos. Página 13: Domínio de Magias e Técnicas. Página 14: Colofão e Encerramento.",
+        "Índice Geral — Mundo de Tramas, Livro de Regras. Página 01: Índice Geral. Página 02: Sistema de Raças. Página 03: Sistema de Perfis e Classes. Página 04: Perfil: Combatente. Página 05: Classe: Guerreiro. Página 06: Lista de Técnicas Marciais. Página 07: Sistema de Atributos e Evolução. Página 08: Atributos e Modificadores. Página 09: Sistema de Perícias por Passos. Página 10: Perícias Disponíveis. Página 11: Ataques por Passos. Página 12: Sistema de Defesa no Combate. Página 13: Sistema de Armas. Página 14: Armaduras e Escudos. Página 15: Domínio de Magias e Técnicas. Página 16: Colofão e Encerramento.",
     },
     {
       id: "page-sistema-de-racas",
@@ -237,11 +237,119 @@ Suas técnicas marciais gastam Estamina e evoluem com treino: Básica (100 PD) -
     },
 
     // =========================================================================
-    // ABERTURA 3 (Págs. 05–06): Atributos e Evolução | Atributos e Modificadores
+    // ABERTURA 3 (Págs. 05–06): Classe: Guerreiro | Lista de Técnicas Marciais
+    // =========================================================================
+    {
+      id: "page-classe-guerreiro",
+      pageNumber: 5,
+      title: "Classe: Guerreiro",
+      chapter: "Guerreiro",
+      section: "Classes Combatentes",
+      imagePath: "/books/livro-de-regras/pages/classe-guerreiro.jpg",
+      description:
+        "Ficha completa da classe Combatente Guerreiro: Técnica de Combate e melhorias dos níveis 6, 11 e 16 (Recuperar Fôlego, Mestre das Armas, Surto de Ação e Mestre da Guerra).",
+      keywords: [
+        "guerreiro",
+        "classe guerreiro",
+        "classe combatente",
+        "técnica de combate",
+        "técnica marcial",
+        "técnicas marciais",
+        "melhoria nível 6",
+        "melhoria nível 11",
+        "melhoria nível 16",
+        "recuperar fôlego",
+        "mestre das armas",
+        "surto de ação",
+        "mestre da guerra",
+        "ataque crítico",
+        "crítico garantido",
+        "estamina",
+        "descanso longo",
+      ],
+      displayOrder: 5,
+      status: "published",
+      ruleVersion: "1.4",
+      kind: "image",
+      transcription: `GUERREIRO — Mundo de Tramas • Classe Combatente.
+Vida: +3 | Estamina: +4 | Mana: +1.
+"Nós somos o aço que não dobra. Não dependemos de sorte nem de truques arcanos — cada cicatriz é uma lição e cada golpe, pura disciplina. Com qualquer arma nas mãos, somos nós que ditamos o ritmo da batalha."
+TÉCNICA DE COMBATE:
+O Guerreiro domina as mais diversas formas de combate e sabe adaptar sua técnica às exigências de cada confronto.
+Uma vez por rodada, após realizar um ataque ou uma ação de combate, ele pode aplicar uma Técnica Marcial de combate.
+O Guerreiro aprende 2 técnicas marciais da lista de técnicas marciais.
+MELHORIA NÍVEL 6:
+A experiência permite ao Guerreiro executar mais um ataque na sua ação padrão e aprender mais uma técnica marcial.
+Recuperar Fôlego (4 Estamina) — Uma vez por descanso longo, o Guerreiro pode recuperar vida igual à metade do seu valor de Constituição.
+Mestre das Armas (6 Estamina) — Uma vez por descanso longo, o Guerreiro pode jogar o dado de dano 2 vezes e escolher o melhor resultado.
+Surto de Ação (8 Estamina) — Uma vez por descanso longo, o Guerreiro realiza uma ação padrão adicional na sua rodada.
+MELHORIA NÍVEL 11:
+O Guerreiro aprende mais uma técnica marcial. Agora você pode aplicar 2 técnicas marciais em ataques distintos no mesmo turno. Além disso, quando realizar um ataque crítico ou reduzir uma criatura a 0 pontos de vida, o Guerreiro pode realizar um novo ataque a uma criatura adjacente e aplicar uma técnica marcial mesmo que já tenha usado todas as técnicas marciais no seu turno.
+O Guerreiro pode usar Recuperar Fôlego, Mestre das Armas e Surto de Ação 2 vezes por descanso longo.
+MELHORIA NÍVEL 16:
+O Guerreiro aprende mais uma técnica marcial, realiza mais um ataque extra na sua ação padrão e pode aplicar uma técnica marcial em todos os seus ataques com armas.
+O Guerreiro pode usar Recuperar Fôlego, Mestre das Armas e Surto de Ação 3 vezes por descanso longo.
+Mestre da Guerra (12 Estamina) — Uma vez por descanso longo, o Guerreiro tem crítico garantido em todos os seus ataques até o fim da próxima rodada.`,
+    },
+    {
+      id: "page-lista-tecnicas-marciais",
+      pageNumber: 6,
+      title: "Lista de Técnicas Marciais",
+      chapter: "Técnicas Marciais",
+      section: "Classes Combatentes",
+      imagePath: "/books/livro-de-regras/pages/lista-tecnicas-marciais.jpg",
+      description:
+        "As 15 técnicas marciais oficiais ordenadas por custo de Estamina (2 a 8): Avanço, Empurrão, Desequilíbrio, Guarda Alta, Varrida, Golpe Atordoante, Corte Profundo, Proteção, Desarme, Golpe Preciso, Fintar, Ruptura, Quebra de Guarda, Pressão e Investida.",
+      keywords: [
+        "técnicas marciais",
+        "lista de técnicas marciais",
+        "estamina",
+        "avanço",
+        "empurrão",
+        "desequilíbrio",
+        "guarda alta",
+        "varrida",
+        "golpe atordoante",
+        "corte profundo",
+        "sangramento",
+        "proteção",
+        "desarme",
+        "golpe preciso",
+        "fintar",
+        "ruptura",
+        "quebra de guarda",
+        "pressão",
+        "investida",
+        "ataque de oportunidade",
+      ],
+      displayOrder: 6,
+      status: "published",
+      ruleVersion: "1.4",
+      kind: "image",
+      transcription: `LISTA DE TÉCNICAS MARCIAIS — Mundo de Tramas • Ordenadas por custo de Estamina.
+AVANÇO (2 Estamina): Após atingir uma criatura, você pode avançar até metade do seu deslocamento sem provocar ataques de oportunidade desse alvo.
+EMPURRÃO (4 Estamina): O alvo deve realizar um teste de resistência de Força; em caso de falha, é empurrado em uma direção à sua escolha por uma distância em metros igual à metade do seu valor de Força.
+DESEQUILÍBRIO (4 Estamina): Ao atingir uma criatura, você pode tentar derrubá-la. Caso ela falhe no teste de resistência de Força, ficará caída.
+GUARDA ALTA (4 Estamina): Após realizar um ataque, você assume uma postura defensiva até o início do seu próximo turno, recebendo +1 em sua Defesa.
+VARRIDA (4 Estamina): Você ataca as pernas de um alvo para reduzir seu deslocamento à metade até o fim da próxima rodada. O alvo deve realizar um teste de resistência de Constituição para evitar a condição.
+GOLPE ATORDOANTE (6 Estamina): Seu ataque é direcionado a um ponto vulnerável. O alvo deve realizar um teste de resistência de Constituição ou ficará Incapaz de Esquivar até o início do próximo turno.
+CORTE PROFUNDO (6 Estamina): Seu golpe provoca um ferimento persistente. O alvo deve realizar um teste de resistência de Constituição ou sofrerá dano de Sangramento até que obtenha sucesso no teste de resistência.
+PROTEÇÃO (6 Estamina): Ao atingir uma criatura, você pode assumir uma posição entre ela e um aliado. Até o início do seu próximo turno, sempre que esse aliado for alvo de um ataque corpo a corpo, você pode se tornar o novo alvo.
+DESARME (6 Estamina): Você tenta retirar a arma ou objeto que o alvo esteja empunhando. Caso ele falhe no teste de resistência de Força, deixa o objeto cair em um espaço adjacente.
+GOLPE PRECISO (6 Estamina): Você concentra toda a força em um único ataque. Você aumenta o passo do dado de ataque da arma até o fim da rodada.
+FINTAR (6 Estamina): Você engana a guarda do inimigo. O alvo deve fazer um teste de resistência de Sabedoria; em caso de falha, você recebe vantagem no próximo ataque contra esse alvo.
+RUPTURA (6 Estamina): Seu ataque compromete a postura do adversário. O alvo deve fazer um teste de resistência de Sabedoria; em caso de falha, ele recebe desvantagem no próximo ataque que realizar contra você.
+QUEBRA DE GUARDA (8 Estamina): Seu ataque abre a defesa do inimigo. Até o início do seu próximo turno, o alvo não pode usar Aparar e Bloqueio para se defender.
+PRESSÃO (8 Estamina): Você provoca um ataque de oportunidade em um alvo que se mova adjacente a você, mesmo que esse alvo não saia do seu alcance.
+INVESTIDA (8 Estamina): Ao atingir um alvo com a Investida, você soma ao dano aplicado metade do deslocamento percorrido e o alvo deve realizar um teste de resistência de Constituição ou será empurrado para trás metade do deslocamento percorrido.`,
+    },
+
+    // =========================================================================
+    // ABERTURA 4 (Págs. 07–08): Atributos e Evolução | Atributos e Modificadores
     // =========================================================================
     {
       id: "page-04-atributos-e-evolucao",
-      pageNumber: 5,
+      pageNumber: 7,
       title: "Sistema de Atributos e Evolução",
       chapter: "Atributos e Evolução",
       section: "Atributos & Evolução",
@@ -279,7 +387,7 @@ Suas técnicas marciais gastam Estamina e evoluem com treino: Básica (100 PD) -
         "estamina",
         "mana",
       ],
-      displayOrder: 5,
+      displayOrder: 7,
       status: "published",
       ruleVersion: "1.2",
       kind: "image",
@@ -319,7 +427,7 @@ Observação de balanceamento: Os 10 pontos iniciais e o limite inicial de +3 s�
     },
     {
       id: "page-05-atributos-e-modificadores",
-      pageNumber: 6,
+      pageNumber: 8,
       title: "Atributos e Modificadores",
       chapter: "Atributos e Modificadores",
       section: "Atributos & Evolução",
@@ -350,7 +458,7 @@ Observação de balanceamento: Os 10 pontos iniciais e o limite inicial de +3 s�
         "constituição",
         "esquiva",
       ],
-      displayOrder: 6,
+      displayOrder: 8,
       status: "published",
       ruleVersion: "1.0",
       kind: "image",
@@ -365,11 +473,11 @@ Resumo: Os passos mostram a evolução da classe. Os modificadores mostram a cap
     },
 
     // =========================================================================
-    // ABERTURA 4 (Págs. 07–08): Sistema de Perícias por Passos | Perícias Disponíveis
+    // ABERTURA 5 (Págs. 09–10): Sistema de Perícias por Passos | Perícias Disponíveis
     // =========================================================================
     {
       id: "page-pericias-por-passos",
-      pageNumber: 7,
+      pageNumber: 9,
       title: "Sistema de Perícias por Passos",
       chapter: "Perícias por Passos",
       section: "Perícias",
@@ -395,7 +503,7 @@ Resumo: Os passos mostram a evolução da classe. Os modificadores mostram a cap
         "valor",
         "atributos",
       ],
-      displayOrder: 7,
+      displayOrder: 9,
       status: "published",
       ruleVersion: "1.1",
       kind: "image",
@@ -412,7 +520,7 @@ Regra fundamental: aumentou o atributo, aumentou todas as perícias vinculadas a
     },
     {
       id: "page-pericias-disponiveis",
-      pageNumber: 8,
+      pageNumber: 10,
       title: "Perícias Disponíveis",
       chapter: "Perícias Disponíveis",
       section: "Perícias",
@@ -451,7 +559,7 @@ Regra fundamental: aumentou o atributo, aumentou todas as perícias vinculadas a
         "liderança",
         "negociação",
       ],
-      displayOrder: 8,
+      displayOrder: 10,
       status: "published",
       ruleVersion: "1.1",
       kind: "image",
@@ -495,11 +603,11 @@ Resumo rápido: Cada perícia pertence a um atributo. Para fazer um teste: role 
     },
 
     // =========================================================================
-    // ABERTURA 5 (Págs. 09–10): Ataques por Passos | Sistema de Defesa no Combate
+    // ABERTURA 6 (Págs. 11–12): Ataques por Passos | Sistema de Defesa no Combate
     // =========================================================================
     {
       id: "page-06-ataques-por-passos",
-      pageNumber: 9,
+      pageNumber: 11,
       title: "Ataques por Passos",
       chapter: "Ataques por Passos",
       section: "Combate",
@@ -528,7 +636,7 @@ Resumo rápido: Cada perícia pertence a um atributo. Para fazer um teste: role 
         "assassino",
         "aumento de passo",
       ],
-      displayOrder: 9,
+      displayOrder: 11,
       status: "published",
       ruleVersion: "1.0",
       kind: "image",
@@ -544,7 +652,7 @@ Resumo: Ataques evoluem por passos, subindo para o próximo dado da escala sem a
     },
     {
       id: "page-defesa-no-combate",
-      pageNumber: 10,
+      pageNumber: 12,
       title: "Sistema de Defesa no Combate",
       chapter: "Defesa no Combate",
       section: "Combate",
@@ -570,7 +678,7 @@ Resumo: Ataques evoluem por passos, subindo para o próximo dado da escala sem a
         "escudo leve",
         "escudo pesado",
       ],
-      displayOrder: 10,
+      displayOrder: 12,
       status: "published",
       ruleVersion: "1.1",
       kind: "image",
@@ -587,11 +695,11 @@ Resumo: a Defesa vem do dado, atributo e equipamento. Armaduras e escudos aument
     },
 
     // =========================================================================
-    // ABERTURA 6 (Págs. 11–12): Sistema de Armas | Armaduras e Escudos
+    // ABERTURA 7 (Págs. 13–14): Sistema de Armas | Armaduras e Escudos
     // =========================================================================
     {
       id: "page-sistema-de-armas",
-      pageNumber: 11,
+      pageNumber: 13,
       title: "Sistema de Armas",
       chapter: "Armas e Catalisadores",
       section: "Equipamentos",
@@ -645,7 +753,7 @@ Resumo: a Defesa vem do dado, atributo e equipamento. Armaduras e escudos aument
         "símbolo sagrado",
         "adaga ritualística",
       ],
-      displayOrder: 11,
+      displayOrder: 13,
       status: "published",
       ruleVersion: "1.1",
       kind: "image",
@@ -693,7 +801,7 @@ Filosofia do sistema: cada arma oferece um estilo próprio de combate. Nenhuma a
     },
     {
       id: "page-armaduras-e-escudos",
-      pageNumber: 12,
+      pageNumber: 14,
       title: "Armaduras e Escudos",
       chapter: "Armaduras e Escudos",
       section: "Equipamentos",
@@ -739,7 +847,7 @@ Filosofia do sistema: cada arma oferece um estilo próprio de combate. Nenhuma a
         "escudo torre",
         "escudo bastião",
       ],
-      displayOrder: 12,
+      displayOrder: 14,
       status: "published",
       ruleVersion: "1.1",
       kind: "image",
@@ -780,11 +888,11 @@ Resumo rápido: Leve: mais mobilidade. Média: equilíbrio. Pesada: mais proteç
     },
 
     // =========================================================================
-    // ABERTURA 7 (Págs. 13–14): Domínio de Magias e Técnicas | Colofão
+    // ABERTURA 8 (Págs. 15–16): Domínio de Magias e Técnicas | Colofão
     // =========================================================================
     {
       id: "page-07-dominio-magias-tecnicas",
-      pageNumber: 13,
+      pageNumber: 15,
       title: "Domínio de Magias e Técnicas",
       chapter: "Domínio de Magias e Técnicas",
       section: "Magias & Encerramento",
@@ -819,7 +927,7 @@ Resumo rápido: Leve: mais mobilidade. Média: equilíbrio. Pesada: mais proteç
         "mana",
         "estamina",
       ],
-      displayOrder: 13,
+      displayOrder: 15,
       status: "published",
       ruleVersion: "1.2",
       kind: "image",
@@ -835,7 +943,7 @@ Resumo: o nível mostra a experiência do personagem. O domínio mostra o quanto
     },
     {
       id: "page-08-encerramento",
-      pageNumber: 14,
+      pageNumber: 16,
       title: "Colofão — Fim do Livro de Regras",
       chapter: "Encerramento",
       section: "Magias & Encerramento",
@@ -850,12 +958,12 @@ Resumo: o nível mostra a experiência do personagem. O domínio mostra o quanto
         "mundo de tramas",
         "biblioteca",
       ],
-      displayOrder: 14,
+      displayOrder: 16,
       status: "published",
-      ruleVersion: "1.3",
+      ruleVersion: "1.4",
       kind: "colophon",
       transcription:
-        "Mundo de Tramas — Livro de Regras — Fim do Tomo I. Edição Digital Interativa v1.3. Este compêndio integra a Biblioteca de Mundo de Tramas.",
+        "Mundo de Tramas — Livro de Regras — Fim do Tomo I. Edição Digital Interativa v1.4. Este compêndio integra a Biblioteca de Mundo de Tramas.",
     },
   ],
 };
