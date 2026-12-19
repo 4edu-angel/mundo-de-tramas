@@ -297,11 +297,12 @@ export function renderIndexPageCanvas(
   ctx.textAlign = "right";
   ctx.fillText("PÁGINA", marginX + contentWidth - 24 * s, headerY + 35 * s);
 
-  // Lista dinâmica dos capítulos a partir do manifesto (com escala adaptativa elegante para 13+ capítulos)
+  // Lista dinâmica dos capítulos a partir do manifesto (com escala adaptativa elegante para 13–22 capítulos)
   const entries = getIndexEntries(pages);
-  const visibleEntries = entries.slice(0, 18);
-  const listTop = headerY + headerH + 16 * s;
-  const listBottom = height - 178 * s;
+  const visibleEntries = entries.slice(0, 22);
+  const isDenseList = visibleEntries.length >= 16;
+  const listTop = headerY + headerH + (isDenseList ? 12 * s : 16 * s);
+  const listBottom = height - (isDenseList ? 156 * s : 178 * s);
   const availableH = Math.max(300 * s, listBottom - listTop);
   const rowHeight = Math.min(118 * s, availableH / Math.max(1, visibleEntries.length));
   const densityScale = Math.min(1, rowHeight / (92 * s));
@@ -313,6 +314,9 @@ export function renderIndexPageCanvas(
     const rowMid = rowTop + rowHeight * 0.5;
     const roman = toRomanNumeral(idx + 1);
     const showDesc = rowHeight >= 66 * s;
+    const rowPadY = rowHeight < 52 * s ? 2.4 * s : 3.5 * s;
+    const compactFontScale =
+      visibleEntries.length > 18 ? 0.74 : visibleEntries.length >= 16 ? 0.79 : 0.85;
 
     // Fundo suave alternado estilo pergaminho
     ctx.fillStyle =
@@ -320,22 +324,30 @@ export function renderIndexPageCanvas(
     ctx.strokeStyle = "rgba(121, 13, 13, 0.24)";
     ctx.lineWidth = Math.max(1, 1.4 * s);
     ctx.beginPath();
-    ctx.roundRect(marginX, rowTop + 3.5 * s, contentWidth, rowHeight - 7 * s, 8 * s);
+    ctx.roundRect(
+      marginX,
+      rowTop + rowPadY,
+      contentWidth,
+      rowHeight - rowPadY * 2,
+      rowHeight < 52 * s ? 6 * s : 8 * s
+    );
     ctx.fill();
     ctx.stroke();
 
     // Emblema romano
-    const badgeW = 68 * s * Math.max(0.76, densityScale);
-    const badgeH = Math.min(rowHeight - 14 * s, 40 * s * Math.max(0.76, densityScale));
+    const badgeW = 68 * s * Math.max(0.72, densityScale);
+    const badgeH = Math.min(rowHeight - rowPadY * 2 - 6 * s, 40 * s * Math.max(0.72, densityScale));
     const badgeX = marginX + contentWidth - badgeW - 16 * s;
 
     ctx.fillStyle = accentColor;
     ctx.textAlign = "left";
-    ctx.font = `700 ${Math.round((showDesc ? 21 : 22) * s * Math.max(0.82, densityScale))}px ${displayFont}`;
+    ctx.font = `700 ${Math.round((showDesc ? 21 : 22) * s * Math.max(compactFontScale - 0.03, densityScale))}px ${displayFont}`;
     ctx.fillText(
       `${roman}.`,
       marginX + 18 * s,
-      showDesc ? rowMid - 6 * s * densityScale : rowMid + 7 * s * Math.max(0.84, densityScale)
+      showDesc
+        ? rowMid - 6 * s * densityScale
+        : rowMid + 6.5 * s * Math.max(compactFontScale, densityScale)
     );
 
     if (showDesc) {
@@ -362,29 +374,29 @@ export function renderIndexPageCanvas(
         maxTitleW
       );
     } else {
-      // Layout editorial de 1 linha ultra-nítido (12–18 capítulos): Título em destaque + rótulo da seção
+      // Layout editorial de 1 linha ultra-nítido (12–22 capítulos): Título em destaque + rótulo da seção
       const sectionTag = entry.section ?? "";
-      const sectionReserve = sectionTag ? 175 * s : 0;
-      const maxTitleW = badgeX - (marginX + 96 * s) - sectionReserve - 16 * s;
+      const sectionReserve = sectionTag ? 185 * s : 0;
+      const maxTitleW = badgeX - (marginX + 98 * s) - sectionReserve - 14 * s;
 
       ctx.fillStyle = "#1D0E08";
-      ctx.font = `700 ${Math.round(23.5 * s * Math.max(0.85, densityScale))}px ${displayFont}`;
+      ctx.font = `700 ${Math.round(23.5 * s * Math.max(compactFontScale, densityScale))}px ${displayFont}`;
       ctx.fillText(
         entry.title,
-        marginX + 96 * s,
-        rowMid + 7.5 * s * Math.max(0.85, densityScale),
+        marginX + 98 * s,
+        rowMid + 7 * s * Math.max(compactFontScale, densityScale),
         Math.max(240 * s, maxTitleW)
       );
 
       if (sectionTag) {
         ctx.fillStyle = bronzeColor;
         ctx.textAlign = "right";
-        ctx.font = `italic 500 ${Math.round(18.5 * s * Math.max(0.82, densityScale))}px ${bodyFont}`;
+        ctx.font = `italic 500 ${Math.round(18.5 * s * Math.max(compactFontScale - 0.03, densityScale))}px ${bodyFont}`;
         ctx.fillText(
           sectionTag,
           badgeX - 18 * s,
-          rowMid + 6.5 * s * Math.max(0.82, densityScale),
-          165 * s
+          rowMid + 6 * s * Math.max(compactFontScale - 0.03, densityScale),
+          178 * s
         );
       }
     }
@@ -399,16 +411,16 @@ export function renderIndexPageCanvas(
 
     ctx.fillStyle = "#F7EBD1";
     ctx.textAlign = "center";
-    ctx.font = `700 ${Math.round(23 * s * Math.max(0.75, densityScale))}px ${displayFont}`;
+    ctx.font = `700 ${Math.round(23 * s * Math.max(0.72, densityScale))}px ${displayFont}`;
     ctx.fillText(
       String(entry.pageNumber).padStart(2, "0"),
       badgeX + badgeW / 2,
-      rowMid + 8 * s * Math.max(0.75, densityScale)
+      rowMid + 7.2 * s * Math.max(0.72, densityScale)
     );
 
     // Converter Y do Canvas (0 no topo) para UV do Three.js (0 embaixo, 1 no topo)
-    const uvMaxY = 1 - (rowTop + 4 * s) / height;
-    const uvMinY = 1 - (rowTop + rowHeight - 4 * s) / height;
+    const uvMaxY = 1 - (rowTop + rowPadY) / height;
+    const uvMinY = 1 - (rowTop + rowHeight - rowPadY) / height;
     hitRegions.push({
       pageNumber: entry.pageNumber,
       title: entry.title,
@@ -419,12 +431,13 @@ export function renderIndexPageCanvas(
   });
 
   // Nota de rodapé
-  const footerBoxY = height - 164 * s;
+  const footerBoxY = height - (isDenseList ? 144 * s : 164 * s);
+  const footerBoxH = isDenseList ? 56 * s : 74 * s;
   ctx.fillStyle = "rgba(184, 149, 81, 0.16)";
   ctx.strokeStyle = "#790D0D";
   ctx.lineWidth = Math.max(1.2, 1.6 * s);
   ctx.beginPath();
-  ctx.roundRect(marginX, footerBoxY, contentWidth, 74 * s, 10 * s);
+  ctx.roundRect(marginX, footerBoxY, contentWidth, footerBoxH, 10 * s);
   ctx.fill();
   ctx.stroke();
 
@@ -434,7 +447,7 @@ export function renderIndexPageCanvas(
   ctx.fillText(
     "Clique em um capítulo acima ou arraste o canto das folhas para folhear.",
     width / 2,
-    footerBoxY + 43 * s
+    footerBoxY + footerBoxH * 0.58
   );
 
   // Número da página no rodapé

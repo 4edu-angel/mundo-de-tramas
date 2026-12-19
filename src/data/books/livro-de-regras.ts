@@ -7,11 +7,11 @@ export const LIVRO_DE_REGRAS_MANIFEST: BookManifest = {
   subtitle: "LIVRO DE REGRAS",
   category: "Livro de Regras",
   edition: "1ª Edição Digital",
-  ruleVersion: "1.4",
+  ruleVersion: "1.5",
   coverImage: "/books/livro-de-regras/cover.jpg",
   spineTitle: "MUNDO DE TRAMAS",
   description:
-    "Compêndio oficial de regras básicas para o RPG de mesa Mundo de Tramas: raças, perfis e classes (com guia do Combatente, classe Guerreiro e lista de Técnicas Marciais), atributos, perícias por passos, combate (ataque e defesa), armas, armaduras, escudos e domínio de magias e técnicas.",
+    "Compêndio oficial de regras básicas para o RPG de mesa Mundo de Tramas: raças, perfis e classes (Combatente, Guerreiro e Bárbaro), atributos, perícias por passos, combate (ataque e defesa), armas, armaduras, escudos, domínio de magias e técnicas marciais e sistema de sanidade.",
   status: "available",
   isBuiltIn: true,
   theme: {
@@ -47,10 +47,10 @@ export const LIVRO_DE_REGRAS_MANIFEST: BookManifest = {
       ],
       displayOrder: 1,
       status: "published",
-      ruleVersion: "1.4",
+      ruleVersion: "1.5",
       kind: "index",
       transcription:
-        "Índice Geral — Mundo de Tramas, Livro de Regras. Página 01: Índice Geral. Página 02: Sistema de Raças. Página 03: Sistema de Perfis e Classes. Página 04: Perfil: Combatente. Página 05: Classe: Guerreiro. Página 06: Lista de Técnicas Marciais. Página 07: Sistema de Atributos e Evolução. Página 08: Atributos e Modificadores. Página 09: Sistema de Perícias por Passos. Página 10: Perícias Disponíveis. Página 11: Ataques por Passos. Página 12: Sistema de Defesa no Combate. Página 13: Sistema de Armas. Página 14: Armaduras e Escudos. Página 15: Domínio de Magias e Técnicas. Página 16: Colofão e Encerramento.",
+        "Índice Geral — Mundo de Tramas, Livro de Regras. Página 01: Índice Geral. Página 02: Sistema de Raças. Página 03: Sistema de Perfis e Classes. Página 04: Perfil: Combatente. Página 05: Classe: Guerreiro. Página 06: Classe: Bárbaro. Página 07: Sistema de Atributos e Evolução. Página 08: Atributos e Modificadores. Página 09: Sistema de Perícias por Passos. Página 10: Perícias Disponíveis. Página 11: Ataques por Passos. Página 12: Sistema de Defesa no Combate. Página 13: Sistema de Armas. Página 14: Armaduras e Escudos. Página 15: Domínio de Magias e Técnicas. Página 16: Lista de Técnicas Marciais. Página 17: Sistema de Sanidade. Página 18: Colofão e Encerramento.",
     },
     {
       id: "page-sistema-de-racas",
@@ -237,7 +237,7 @@ Suas técnicas marciais gastam Estamina e evoluem com treino: Básica (100 PD) -
     },
 
     // =========================================================================
-    // ABERTURA 3 (Págs. 05–06): Classe: Guerreiro | Lista de Técnicas Marciais
+    // ABERTURA 3 (Págs. 05–06): Classe: Guerreiro | Classe: Bárbaro
     // =========================================================================
     {
       id: "page-classe-guerreiro",
@@ -292,56 +292,52 @@ O Guerreiro pode usar Recuperar Fôlego, Mestre das Armas e Surto de Ação 3 ve
 Mestre da Guerra (12 Estamina) — Uma vez por descanso longo, o Guerreiro tem crítico garantido em todos os seus ataques até o fim da próxima rodada.`,
     },
     {
-      id: "page-lista-tecnicas-marciais",
+      id: "page-classe-barbaro",
       pageNumber: 6,
-      title: "Lista de Técnicas Marciais",
-      chapter: "Técnicas Marciais",
+      title: "Classe: Bárbaro",
+      chapter: "Bárbaro",
       section: "Classes Combatentes",
-      imagePath: "/books/livro-de-regras/pages/lista-tecnicas-marciais.jpg",
+      imagePath: "/books/livro-de-regras/pages/classe-barbaro.jpg",
       description:
-        "As 15 técnicas marciais oficiais ordenadas por custo de Estamina (2 a 8): Avanço, Empurrão, Desequilíbrio, Guarda Alta, Varrida, Golpe Atordoante, Corte Profundo, Proteção, Desarme, Golpe Preciso, Fintar, Ruptura, Quebra de Guarda, Pressão e Investida.",
+        "Ficha completa da classe Combatente Bárbaro: Fúria Primitiva e melhorias dos níveis 6, 11 e 16 (Incontrolável, Fôlego Selvagem e Força Brutal).",
       keywords: [
-        "técnicas marciais",
-        "lista de técnicas marciais",
+        "bárbaro",
+        "classe bárbaro",
+        "classe combatente",
+        "fúria primitiva",
+        "fúria",
+        "incontrolável",
+        "fôlego selvagem",
+        "força brutal",
+        "melhoria nível 6",
+        "melhoria nível 11",
+        "melhoria nível 16",
+        "reduzir dano físico",
+        "terreno difícil",
+        "intimidar",
         "estamina",
-        "avanço",
-        "empurrão",
-        "desequilíbrio",
-        "guarda alta",
-        "varrida",
-        "golpe atordoante",
-        "corte profundo",
-        "sangramento",
-        "proteção",
-        "desarme",
-        "golpe preciso",
-        "fintar",
-        "ruptura",
-        "quebra de guarda",
-        "pressão",
-        "investida",
-        "ataque de oportunidade",
+        "machado",
       ],
       displayOrder: 6,
       status: "published",
-      ruleVersion: "1.4",
+      ruleVersion: "1.5",
       kind: "image",
-      transcription: `LISTA DE TÉCNICAS MARCIAIS — Mundo de Tramas • Ordenadas por custo de Estamina.
-AVANÇO (2 Estamina): Após atingir uma criatura, você pode avançar até metade do seu deslocamento sem provocar ataques de oportunidade desse alvo.
-EMPURRÃO (4 Estamina): O alvo deve realizar um teste de resistência de Força; em caso de falha, é empurrado em uma direção à sua escolha por uma distância em metros igual à metade do seu valor de Força.
-DESEQUILÍBRIO (4 Estamina): Ao atingir uma criatura, você pode tentar derrubá-la. Caso ela falhe no teste de resistência de Força, ficará caída.
-GUARDA ALTA (4 Estamina): Após realizar um ataque, você assume uma postura defensiva até o início do seu próximo turno, recebendo +1 em sua Defesa.
-VARRIDA (4 Estamina): Você ataca as pernas de um alvo para reduzir seu deslocamento à metade até o fim da próxima rodada. O alvo deve realizar um teste de resistência de Constituição para evitar a condição.
-GOLPE ATORDOANTE (6 Estamina): Seu ataque é direcionado a um ponto vulnerável. O alvo deve realizar um teste de resistência de Constituição ou ficará Incapaz de Esquivar até o início do próximo turno.
-CORTE PROFUNDO (6 Estamina): Seu golpe provoca um ferimento persistente. O alvo deve realizar um teste de resistência de Constituição ou sofrerá dano de Sangramento até que obtenha sucesso no teste de resistência.
-PROTEÇÃO (6 Estamina): Ao atingir uma criatura, você pode assumir uma posição entre ela e um aliado. Até o início do seu próximo turno, sempre que esse aliado for alvo de um ataque corpo a corpo, você pode se tornar o novo alvo.
-DESARME (6 Estamina): Você tenta retirar a arma ou objeto que o alvo esteja empunhando. Caso ele falhe no teste de resistência de Força, deixa o objeto cair em um espaço adjacente.
-GOLPE PRECISO (6 Estamina): Você concentra toda a força em um único ataque. Você aumenta o passo do dado de ataque da arma até o fim da rodada.
-FINTAR (6 Estamina): Você engana a guarda do inimigo. O alvo deve fazer um teste de resistência de Sabedoria; em caso de falha, você recebe vantagem no próximo ataque contra esse alvo.
-RUPTURA (6 Estamina): Seu ataque compromete a postura do adversário. O alvo deve fazer um teste de resistência de Sabedoria; em caso de falha, ele recebe desvantagem no próximo ataque que realizar contra você.
-QUEBRA DE GUARDA (8 Estamina): Seu ataque abre a defesa do inimigo. Até o início do seu próximo turno, o alvo não pode usar Aparar e Bloqueio para se defender.
-PRESSÃO (8 Estamina): Você provoca um ataque de oportunidade em um alvo que se mova adjacente a você, mesmo que esse alvo não saia do seu alcance.
-INVESTIDA (8 Estamina): Ao atingir um alvo com a Investida, você soma ao dano aplicado metade do deslocamento percorrido e o alvo deve realizar um teste de resistência de Constituição ou será empurrado para trás metade do deslocamento percorrido.`,
+      transcription: `BÁRBARO — Mundo de Tramas • Classe Combatente.
+Vida: +4 | Estamina: +2 | Mana: 0.
+"Esqueça a armadura pesada e os planos bonitos. Quando o sangue ferve e a fúria toma conta, não existe dor — só o peso do machado e quem cai primeiro."
+FÚRIA PRIMITIVA:
+Tipo: Ação Bônus • Tempo: 1 minuto • Custo: 4 Estamina • Usos: 2.
+O Bárbaro libera uma força violenta que aumenta sua capacidade de combate e resistência. Enquanto estiver em Fúria, você soma seu valor de Força como dano adicional no ataque bem-sucedido e testes de Perícias baseados em Força, além de reduzir dano físico igual ao seu valor de Constituição.
+Enquanto estiver em Fúria, o Bárbaro não pode conjurar magias ou realizar ações que exijam concentração, pois seu corpo é guiado pelo instinto e pela agressividade. A Fúria termina quando o combate se encerra ou quando o Bárbaro passa uma rodada sem atacar ou sofrer ameaças.
+MELHORIA NÍVEL 6:
+O número de usos da Fúria antes de um descanso aumenta em 1. Você sofre apenas metade do dano de ataques físicos e recebe vantagem em testes para andar em terreno difícil.
+Incontrolável (4 Estamina) — Você aumenta o dado de dano da sua arma em um passo até o fim da rodada. Você pode usar Incontrolável por uma quantidade de vezes igual aos usos da sua Fúria.
+MELHORIA NÍVEL 11:
+O número de usos da Fúria antes de um descanso aumenta em 1. Além disso, ao derrotar uma criatura, você pode realizar um ataque adicional a outra criatura adjacente.
+Fôlego Selvagem (8 Estamina) — Você recupera vida igual ao seu valor de Constituição. Fôlego Selvagem pode ser usado por uma quantidade de vezes igual aos usos da sua Fúria.
+MELHORIA NÍVEL 16:
+O número de usos da Fúria antes de um descanso aumenta em 1. Você recebe vantagem para intimidar uma criatura hostil e aplicar uma penalidade de -10 no ataque dela por uma rodada.
+Força Brutal (12 Estamina) — Você aumenta o dano da sua arma com mais um dado do mesmo tipo. Força Brutal pode ser usado por uma quantidade de vezes igual aos usos da sua Fúria.`,
     },
 
     // =========================================================================
@@ -888,14 +884,14 @@ Resumo rápido: Leve: mais mobilidade. Média: equilíbrio. Pesada: mais proteç
     },
 
     // =========================================================================
-    // ABERTURA 8 (Págs. 15–16): Domínio de Magias e Técnicas | Colofão
+    // ABERTURA 8 (Págs. 15–16): Domínio de Magias e Técnicas | Lista de Técnicas Marciais
     // =========================================================================
     {
       id: "page-07-dominio-magias-tecnicas",
       pageNumber: 15,
       title: "Domínio de Magias e Técnicas",
       chapter: "Domínio de Magias e Técnicas",
-      section: "Magias & Encerramento",
+      section: "Magias & Técnicas",
       imagePath:
         "/books/livro-de-regras/pages/dominio-magias-tecnicas.jpg",
       description:
@@ -942,11 +938,121 @@ Resumo rápido: Leve: mais mobilidade. Média: equilíbrio. Pesada: mais proteç
 Resumo: o nível mostra a experiência do personagem. O domínio mostra o quanto ele treinou aquela habilidade.`,
     },
     {
-      id: "page-08-encerramento",
+      id: "page-lista-tecnicas-marciais",
       pageNumber: 16,
+      title: "Lista de Técnicas Marciais",
+      chapter: "Técnicas Marciais",
+      section: "Magias & Técnicas",
+      imagePath: "/books/livro-de-regras/pages/lista-tecnicas-marciais.jpg",
+      description:
+        "As 15 técnicas marciais oficiais ordenadas por custo de Estamina (2 a 8): Avanço, Empurrão, Desequilíbrio, Guarda Alta, Varrida, Golpe Atordoante, Corte Profundo, Proteção, Desarme, Golpe Preciso, Fintar, Ruptura, Quebra de Guarda, Pressão e Investida.",
+      keywords: [
+        "técnicas marciais",
+        "lista de técnicas marciais",
+        "estamina",
+        "avanço",
+        "empurrão",
+        "desequilíbrio",
+        "guarda alta",
+        "varrida",
+        "golpe atordoante",
+        "corte profundo",
+        "sangramento",
+        "proteção",
+        "desarme",
+        "golpe preciso",
+        "fintar",
+        "ruptura",
+        "quebra de guarda",
+        "pressão",
+        "investida",
+        "ataque de oportunidade",
+      ],
+      displayOrder: 16,
+      status: "published",
+      ruleVersion: "1.4",
+      kind: "image",
+      transcription: `LISTA DE TÉCNICAS MARCIAIS — Mundo de Tramas • Ordenadas por custo de Estamina.
+AVANÇO (2 Estamina): Após atingir uma criatura, você pode avançar até metade do seu deslocamento sem provocar ataques de oportunidade desse alvo.
+EMPURRÃO (4 Estamina): O alvo deve realizar um teste de resistência de Força; em caso de falha, é empurrado em uma direção à sua escolha por uma distância em metros igual à metade do seu valor de Força.
+DESEQUILÍBRIO (4 Estamina): Ao atingir uma criatura, você pode tentar derrubá-la. Caso ela falhe no teste de resistência de Força, ficará caída.
+GUARDA ALTA (4 Estamina): Após realizar um ataque, você assume uma postura defensiva até o início do seu próximo turno, recebendo +1 em sua Defesa.
+VARRIDA (4 Estamina): Você ataca as pernas de um alvo para reduzir seu deslocamento à metade até o fim da próxima rodada. O alvo deve realizar um teste de resistência de Constituição para evitar a condição.
+GOLPE ATORDOANTE (6 Estamina): Seu ataque é direcionado a um ponto vulnerável. O alvo deve realizar um teste de resistência de Constituição ou ficará Incapaz de Esquivar até o início do próximo turno.
+CORTE PROFUNDO (6 Estamina): Seu golpe provoca um ferimento persistente. O alvo deve realizar um teste de resistência de Constituição ou sofrerá dano de Sangramento até que obtenha sucesso no teste de resistência.
+PROTEÇÃO (6 Estamina): Ao atingir uma criatura, você pode assumir uma posição entre ela e um aliado. Até o início do seu próximo turno, sempre que esse aliado for alvo de um ataque corpo a corpo, você pode se tornar o novo alvo.
+DESARME (6 Estamina): Você tenta retirar a arma ou objeto que o alvo esteja empunhando. Caso ele falhe no teste de resistência de Força, deixa o objeto cair em um espaço adjacente.
+GOLPE PRECISO (6 Estamina): Você concentra toda a força em um único ataque. Você aumenta o passo do dado de ataque da arma até o fim da rodada.
+FINTAR (6 Estamina): Você engana a guarda do inimigo. O alvo deve fazer um teste de resistência de Sabedoria; em caso de falha, você recebe vantagem no próximo ataque contra esse alvo.
+RUPTURA (6 Estamina): Seu ataque compromete a postura do adversário. O alvo deve fazer um teste de resistência de Sabedoria; em caso de falha, ele recebe desvantagem no próximo ataque que realizar contra você.
+QUEBRA DE GUARDA (8 Estamina): Seu ataque abre a defesa do inimigo. Até o início do seu próximo turno, o alvo não pode usar Aparar e Bloqueio para se defender.
+PRESSÃO (8 Estamina): Você provoca um ataque de oportunidade em um alvo que se mova adjacente a você, mesmo que esse alvo não saia do seu alcance.
+INVESTIDA (8 Estamina): Ao atingir um alvo com a Investida, você soma ao dano aplicado metade do deslocamento percorrido e o alvo deve realizar um teste de resistência de Constituição ou será empurrado para trás metade do deslocamento percorrido.`,
+    },
+
+    // =========================================================================
+    // ABERTURA 9 (Págs. 17–18): Sistema de Sanidade | Colofão
+    // =========================================================================
+    {
+      id: "page-sistema-de-sanidade",
+      pageNumber: 17,
+      title: "Sistema de Sanidade",
+      chapter: "Sanidade e Pavor",
+      section: "Sanidade & Encerramento",
+      imagePath: "/books/livro-de-regras/pages/sistema-de-sanidade.jpg",
+      description:
+        "Resistência mental, fórmula da Sanidade Máxima, tabelas por classe e raça, testes de Valor, Colapso, recuperação em descanso longo e Dado de Pavor.",
+      keywords: [
+        "sanidade",
+        "sistema de sanidade",
+        "sanidade máxima",
+        "resistência mental",
+        "horrores",
+        "equilíbrio",
+        "valor",
+        "colapso",
+        "pânico",
+        "trauma",
+        "recuperação de sanidade",
+        "dado de pavor",
+        "pavor",
+        "vencer o pavor",
+        "controlar o pavor",
+        "sabedoria",
+        "inteligência",
+        "clérigo",
+        "alto elfo",
+      ],
+      displayOrder: 17,
+      status: "published",
+      ruleVersion: "1.5",
+      kind: "image",
+      transcription: `SISTEMA DE SANIDADE — Mundo de Tramas — Resistência mental, horrores e equilíbrio.
+1. FÓRMULA DA SANIDADE:
+Sanidade Máxima = Base da Classe + Raça + SAB + INT.
+Sobe automaticamente quando SAB ou INT aumentar. Arcanistas (base 10–14) • Combatentes (base 6–10).
+2. SANIDADE BASE POR CLASSE:
+ARCANISTAS (10–14): Clérigo 14, Mago 13, Druida 13, Elementalista 12, Alquimista 12, Feiticeiro 11, Invocador 11, Bruxo 10.
+COMBATENTES (6–10): Ninja 10, Cavaleiro 9, Espadachim 9, Arqueiro 8, Guerreiro 8, Lanceiro 8, Lutador 8, Pistoleiro 7, Ladino 7, Bárbaro 6.
+3. BÔNUS DE SANIDADE POR RAÇA (0 A +5):
+Alto Elfo +5, Elfo Comum +4, Anão +4, Humano +3, Meio-Elfo +3, Halfling +3, Draconato +2, Golias +2, Tiefling +2, Meio-Orc +1, Orc 0, Goblinoide 0.
+Ferais: bônus variável (0 a +5) conforme a linhagem, com o mestre.
+4. TESTES, COLAPSO E RECUPERAÇÃO:
+Role Valor (SAB) contra horrores ou ataques mentais. Falha: Leve (-1), Grave (-2 a -3), Extremo (-4+).
+Colapso (0): pânico, trauma temporário ou desmaio.
+Recuperação: descanso longo recupera 1d4 de Sanidade (apenas o dado). Esse dado sobe de passo (1d4 -> 1d6 -> 1d8 -> 1d10 -> 1d12) em ambientes seguros, cenas de alívio, apoio de aliados, Medicina ou fé (a critério do mestre).
+5. DADO DE PAVOR:
+Sob efeito de Pavor, role o Dado de Pavor (1d6) junto com seu teste. Qualquer dado com resultado inferior ao Dado de Pavor é anulado (vale 0); resultados iguais ou maiores são mantidos.
+Pavor acumulado sobe de passo: 1d6 -> 1d8 -> 1d10 -> 1d12.
+Vencer o Pavor (Gratuito): Tirar 1 no Dado de Pavor encerra a condição.
+Controlar o Pavor (1 Sanidade): Reduz o Dado de Pavor em 1 passo antes do teste.`,
+    },
+    {
+      id: "page-08-encerramento",
+      pageNumber: 18,
       title: "Colofão — Fim do Livro de Regras",
       chapter: "Encerramento",
-      section: "Magias & Encerramento",
+      section: "Sanidade & Encerramento",
       imagePath: null,
       description:
         "Página final ornamentada do Livro de Regras de Mundo de Tramas.",
@@ -958,12 +1064,12 @@ Resumo: o nível mostra a experiência do personagem. O domínio mostra o quanto
         "mundo de tramas",
         "biblioteca",
       ],
-      displayOrder: 16,
+      displayOrder: 18,
       status: "published",
-      ruleVersion: "1.4",
+      ruleVersion: "1.5",
       kind: "colophon",
       transcription:
-        "Mundo de Tramas — Livro de Regras — Fim do Tomo I. Edição Digital Interativa v1.4. Este compêndio integra a Biblioteca de Mundo de Tramas.",
+        "Mundo de Tramas — Livro de Regras — Fim do Tomo I. Edição Digital Interativa v1.5. Este compêndio integra a Biblioteca de Mundo de Tramas.",
     },
   ],
 };
