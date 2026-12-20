@@ -13,7 +13,7 @@ test.describe("Mundo de Tramas — Livro de Regras Digital Interativo", () => {
 
     await page.goto("/", { waitUntil: "networkidle" });
 
-    // 1. Verifica todas as 16 imagens oficiais + capa acessíveis via HTTP 200
+    // 1. Verifica todas as 14 imagens oficiais + capa acessíveis via HTTP 200
     const assetUrls = [
       "/books/livro-de-regras/cover.jpg",
       "/books/livro-de-regras/pages/sistema-de-racas.jpg",
@@ -25,8 +25,6 @@ test.describe("Mundo de Tramas — Livro de Regras Digital Interativo", () => {
       "/books/livro-de-regras/pages/page-05-atributos-e-modificadores.png",
       "/books/livro-de-regras/pages/sistema-pericias-por-passos.jpg",
       "/books/livro-de-regras/pages/pericias-disponiveis.jpg",
-      "/books/livro-de-regras/pages/page-06-ataques-por-passos.png",
-      "/books/livro-de-regras/pages/sistema-defesa-combate.jpg",
       "/books/livro-de-regras/pages/sistema-de-armas.jpg",
       "/books/livro-de-regras/pages/armaduras-e-escudos.jpg",
       "/books/livro-de-regras/pages/dominio-magias-tecnicas.jpg",
@@ -110,7 +108,7 @@ test.describe("Mundo de Tramas — Livro de Regras Digital Interativo", () => {
         }
       }
 
-      // Visão Geral (Miniaturas) com todas as 18 páginas -> salto para Pág. 06 (Guerreiro + Bárbaro) e Pág. 09 (Perícias)
+      // Visão Geral (Miniaturas) com todas as 16 páginas -> salto para Pág. 06 (Guerreiro + Bárbaro) e Pág. 09 (Perícias)
       await page.getByTestId("btn-toggle-overview").click();
       await expect(page.getByTestId("page-overview-modal")).toBeVisible();
       await page.waitForTimeout(350);
@@ -167,19 +165,19 @@ test.describe("Mundo de Tramas — Livro de Regras Digital Interativo", () => {
       await page.keyboard.press("Escape");
     }
 
-    // 4. Navegação pelo índice agrupado (Pág. 17 Sanidade), busca ("Katana" -> Pág. 13) e marcadores persistentes
+    // 4. Navegação pelo índice agrupado (Pág. 15 Sanidade), busca ("Katana" -> Pág. 11) e marcadores persistentes
     await page.getByTestId("btn-toggle-index").click();
     await expect(page.getByTestId("interactive-index-drawer")).toBeVisible();
-    await page.getByTestId("index-item-page-17").click();
+    await page.getByTestId("index-item-page-15").click();
     await page.waitForTimeout(1600);
-    await expect(pageIndicator).toContainText("17");
+    await expect(pageIndicator).toContainText("15");
 
     await page.getByTestId("btn-toggle-search").click();
     await expect(page.getByTestId("rule-search-modal")).toBeVisible();
     await page.getByTestId("rule-search-input").fill("Katana");
-    await page.getByTestId("search-result-page-13").click();
+    await page.getByTestId("search-result-page-11").click();
     await page.waitForTimeout(1600);
-    await expect(pageIndicator).toContainText("13");
+    await expect(pageIndicator).toContainText("11");
 
     await page.getByTestId("btn-toggle-bookmarks").click();
     const firstBookmark = page

@@ -50,7 +50,7 @@ export interface CharacterProgressionResult {
 const STEP_SIDES = [4, 6, 8, 10, 12] as const;
 
 /**
- * Escala oficial de passos de Mundo de Tramas (Página 06 — Ataques por Passos):
+ * Escala oficial de passos de Mundo de Tramas (Página 09 — Sistema de Perícias por Passos):
  * 1º=1d4, 2º=1d6, 3º=1d8, 4º=1d10, 5º=1d12; após 1d12, cada passo concede +1.
  */
 export function getStepDie(step: number): StepDieSpec {

@@ -61,10 +61,12 @@ function TabletopToolsPanel() {
   const completeOpening = useBookStore((s) => s.completeOpening);
   const setToolsOpen = useBookStore((s) => s.setToolsOpen);
 
-  const ataquesPageNumber =
-    pages.find((p) => p.id.includes("ataques"))?.pageNumber ?? 5;
+  const stepScalePageNumber =
+    pages.find((p) => p.id.includes("pericias-por-passos"))?.pageNumber ??
+    pages.find((p) => p.id.includes("atributos-e-modificadores"))?.pageNumber ??
+    9;
   const perfisPageNumber =
-    pages.find((p) => p.id.includes("perfis"))?.pageNumber ?? 2;
+    pages.find((p) => p.id.includes("perfis"))?.pageNumber ?? 3;
 
   const [activeTab, setActiveTab] = useState<ToolTab>("dice");
 
@@ -374,7 +376,7 @@ function TabletopToolsPanel() {
                     Escala Oficial de Passos
                   </h3>
                   <span className="font-serif text-xs italic text-[#F3E2BE]/70 tabular-nums">
-                    Pág. {String(ataquesPageNumber).padStart(2, "0")}
+                    Pág. {String(stepScalePageNumber).padStart(2, "0")}
                   </span>
                 </div>
 
@@ -893,7 +895,7 @@ function TabletopToolsPanel() {
             type="button"
             onClick={() =>
               handleJumpToPage(
-                activeTab === "dice" ? ataquesPageNumber : perfisPageNumber
+                activeTab === "dice" ? stepScalePageNumber : perfisPageNumber
               )
             }
             className="inline-flex min-h-9 cursor-pointer items-center gap-1.5 rounded px-2 font-serif text-sm text-[#E5C67E] underline-offset-4 transition-colors hover:bg-[#B89551]/15 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B89551]"
@@ -901,7 +903,7 @@ function TabletopToolsPanel() {
             <BookOpen className="h-3.5 w-3.5 text-[#B89551]" aria-hidden="true" />
             <span>
               {activeTab === "dice"
-                ? `Ver Escala na Pág. ${String(ataquesPageNumber).padStart(2, "0")}`
+                ? `Ver Escala na Pág. ${String(stepScalePageNumber).padStart(2, "0")}`
                 : `Consultar Pág. ${String(perfisPageNumber).padStart(2, "0")}`}
             </span>
           </button>

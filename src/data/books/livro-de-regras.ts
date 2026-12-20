@@ -7,11 +7,11 @@ export const LIVRO_DE_REGRAS_MANIFEST: BookManifest = {
   subtitle: "LIVRO DE REGRAS",
   category: "Livro de Regras",
   edition: "1ª Edição Digital",
-  ruleVersion: "1.5",
+  ruleVersion: "1.6",
   coverImage: "/books/livro-de-regras/cover.jpg",
   spineTitle: "MUNDO DE TRAMAS",
   description:
-    "Compêndio oficial de regras básicas para o RPG de mesa Mundo de Tramas: raças, perfis e classes (Combatente, Guerreiro e Bárbaro), atributos, perícias por passos, combate (ataque e defesa), armas, armaduras, escudos, domínio de magias e técnicas marciais e sistema de sanidade.",
+    "Compêndio oficial de regras básicas para o RPG de mesa Mundo de Tramas: raças, perfis e classes (Combatente, Guerreiro e Bárbaro), atributos, perícias por passos, armas, armaduras, escudos, domínio de magias e técnicas marciais e sistema de sanidade.",
   status: "available",
   isBuiltIn: true,
   theme: {
@@ -47,10 +47,10 @@ export const LIVRO_DE_REGRAS_MANIFEST: BookManifest = {
       ],
       displayOrder: 1,
       status: "published",
-      ruleVersion: "1.5",
+      ruleVersion: "1.6",
       kind: "index",
       transcription:
-        "Índice Geral — Mundo de Tramas, Livro de Regras. Página 01: Índice Geral. Página 02: Sistema de Raças. Página 03: Sistema de Perfis e Classes. Página 04: Perfil: Combatente. Página 05: Classe: Guerreiro. Página 06: Classe: Bárbaro. Página 07: Sistema de Atributos e Evolução. Página 08: Atributos e Modificadores. Página 09: Sistema de Perícias por Passos. Página 10: Perícias Disponíveis. Página 11: Ataques por Passos. Página 12: Sistema de Defesa no Combate. Página 13: Sistema de Armas. Página 14: Armaduras e Escudos. Página 15: Domínio de Magias e Técnicas. Página 16: Lista de Técnicas Marciais. Página 17: Sistema de Sanidade. Página 18: Colofão e Encerramento.",
+        "Índice Geral — Mundo de Tramas, Livro de Regras. Página 01: Índice Geral. Página 02: Sistema de Raças. Página 03: Sistema de Perfis e Classes. Página 04: Perfil: Combatente. Página 05: Classe: Guerreiro. Página 06: Classe: Bárbaro. Página 07: Sistema de Atributos e Evolução. Página 08: Atributos e Modificadores. Página 09: Sistema de Perícias por Passos. Página 10: Perícias Disponíveis. Página 11: Sistema de Armas. Página 12: Armaduras e Escudos. Página 13: Domínio de Magias e Técnicas. Página 14: Lista de Técnicas Marciais. Página 15: Sistema de Sanidade. Página 16: Colofão e Encerramento.",
     },
     {
       id: "page-sistema-de-racas",
@@ -599,103 +599,11 @@ Resumo rápido: Cada perícia pertence a um atributo. Para fazer um teste: role 
     },
 
     // =========================================================================
-    // ABERTURA 6 (Págs. 11–12): Ataques por Passos | Sistema de Defesa no Combate
-    // =========================================================================
-    {
-      id: "page-06-ataques-por-passos",
-      pageNumber: 11,
-      title: "Ataques por Passos",
-      chapter: "Ataques por Passos",
-      section: "Combate",
-      imagePath: "/books/livro-de-regras/pages/page-06-ataques-por-passos.png",
-      description:
-        "Guia rápido de progressão ofensiva, escala completa de dados de 1d4 até 1d12, ataque inicial por classe e funcionamento do aumento de passo.",
-      keywords: [
-        "ataques por passos",
-        "progressão ofensiva",
-        "escala dos passos",
-        "1d4",
-        "1d6",
-        "1d8",
-        "1d10",
-        "1d12",
-        "ataque físico",
-        "ataque mágico",
-        "magos",
-        "combatentes",
-        "feiticeiro",
-        "necromante",
-        "invocador",
-        "guerreiro",
-        "cavaleiro",
-        "espadachim",
-        "assassino",
-        "aumento de passo",
-      ],
-      displayOrder: 11,
-      status: "published",
-      ruleVersion: "1.0",
-      kind: "image",
-      transcription: `Ataques por Passos — Guia rápido de progressão ofensiva.
-Visão Geral: Os ataques agora usam progressão por passos. Em vez de aumentar a quantidade de dados, o personagem sobe para o próximo dado da escala.
-Escala dos Passos: 1º passo - 1d4, 2º passo - 1d6, 3º passo - 1d8, 4º passo - 1d10, 5º passo - 1d12. Após atingir 1d12, cada novo passo concede +1 ao resultado.
-Ataque Inicial por Classe:
-Magos (Feiticeiro, Necromante, Invocador): Ataque Físico 1d4, Ataque Mágico 1d8. Mais frágeis no físico, mais fortes na magia.
-Combatentes (Guerreiro, Cavaleiro, Espadachim, Assassino): Ataque Físico 1d8, Ataque Mágico 1d4. Mais fortes no físico, menos foco em magia.
-Como Funciona o Aumento de Passo: Cada aumento de passo substitui o dado pelo próximo da escala. Exemplo: 1d4 -> 1d6 -> 1d8 -> 1d10 -> 1d12. O modificador apropriado continua sendo somado normalmente.
-Exemplos: Guerreiro (Ataque Físico 1d8 -> 1d10), Assassino (Ataque Físico 1d8 -> 1d10), Feiticeiro (Ataque Mágico 1d8 -> 1d10).
-Resumo: Ataques evoluem por passos, subindo para o próximo dado da escala sem acumular vários dados.`,
-    },
-    {
-      id: "page-defesa-no-combate",
-      pageNumber: 12,
-      title: "Sistema de Defesa no Combate",
-      chapter: "Defesa no Combate",
-      section: "Combate",
-      imagePath: "/books/livro-de-regras/pages/sistema-defesa-combate.jpg",
-      description:
-        "Modelo Ataque vs. Defesa, evolução do dado de Defesa por nível, Esquiva, Aparar, Bloqueio, redução de dano da armadura e durabilidade.",
-      keywords: [
-        "defesa",
-        "sistema de defesa",
-        "combate",
-        "ataque vs defesa",
-        "esquiva",
-        "aparar",
-        "bloqueio",
-        "dado de defesa",
-        "proteção da armadura",
-        "redução de dano",
-        "durabilidade",
-        "bônus de equipamento",
-        "armadura leve",
-        "armadura média",
-        "armadura pesada",
-        "escudo leve",
-        "escudo pesado",
-      ],
-      displayOrder: 12,
-      status: "published",
-      ruleVersion: "1.1",
-      kind: "image",
-      transcription: `SISTEMA DE DEFESA NO COMBATE — Como a Defesa funciona no modelo Ataque vs. Defesa.
-1. Regra principal: ATAQUE = Dado de Ataque + Atributo. DEFESA = Dado de Defesa + Atributo + Equipamento. Se o Ataque for igual ou maior que a Defesa, o golpe acerta. Se a Defesa for maior, o golpe é evitado.
-2. Do que a Defesa é feita? Dado de Defesa: representa o treino e a experiência do personagem. Atributo: representa a forma como ele se protege. Equipamento: representa a ajuda da armadura, do escudo ou da arma. Defesa = Dado-base + Atributo + Bônus do equipamento.
-3. Evolução do dado de Defesa: Nível 1-5 (Combatente 1d6, Arcanista 1d4), Nível 6-10 (Combatente 1d8, Arcanista 1d6), Nível 11-15 (Combatente 1d10, Arcanista 1d8), Nível 16-20 (Combatente 1d12, Arcanista 1d10). Quando o personagem sobe de nível, seu dado de Defesa pode aumentar de passo.
-4. Tipos de Defesa: Esquiva (Dado de Defesa + Destreza — Desviar do golpe com velocidade e reflexo), Aparar (Dado de Defesa + Força — Desviar o ataque usando a arma), Bloqueio (Dado de Defesa + Constituição — Aguentar o impacto com escudo ou armadura). O jogador escolhe a defesa que faz sentido naquela situação.
-5. Bônus de equipamento: Armadura leve (+1), Armadura média (+2), Armadura pesada (+3), Escudo leve (+1), Escudo pesado (+2). Equipamentos melhoram a defesa certa, dependendo do estilo do personagem.
-6. Proteção da Armadura: Além de aumentar a Defesa, a armadura reduz o dano quando o golpe acerta. Redução de Dano = Bônus de Defesa da armadura. Exemplo: uma armadura com +2 na Defesa reduz 2 pontos do dano recebido. Durabilidade: Toda armadura tem Durabilidade (Dur). Quando reduz dano, ela perde 1 ponto de Durabilidade. Ao chegar em 0, a armadura quebra e perde seu bônus.
-7. Exemplo passo a passo: Guerreiro com armadura média (+2). 1. Ataque do Inimigo: Dado de Ataque 1d8 + Força +3 = 9. 2. Defesa do Guerreiro: Dado de Defesa 1d8 + Constituição +3 + Armadura (+2) = 10. 3. Resultado: Ataque 9 x Defesa 10 — O golpe não acerta. Se o Ataque fosse 12 (acertando): Dano rolado 7, Redução da armadura (+2): 7 - 2 = 5, A armadura perde 1 ponto de Durabilidade.
-8. Como aumentar a Defesa? 1. Subir de nível: aumenta o dado de Defesa. 2. Melhorar atributos: aumenta o modificador defensivo. 3. Conseguir equipamentos: melhora a proteção e pode fornecer redução de dano. 4. Aprender habilidades defensivas: desbloqueia novas formas de se defender. 5. Treinar habilidades: aperfeiçoa a defesa ao longo da campanha.
-Resumo: a Defesa vem do dado, atributo e equipamento. Armaduras e escudos aumentam a Defesa e reduzem o dano recebido em um valor igual ao seu bônus, mas se desgastam até quebrar.`,
-    },
-
-    // =========================================================================
-    // ABERTURA 7 (Págs. 13–14): Sistema de Armas | Armaduras e Escudos
+    // ABERTURA 6 (Págs. 11–12): Sistema de Armas | Armaduras e Escudos
     // =========================================================================
     {
       id: "page-sistema-de-armas",
-      pageNumber: 13,
+      pageNumber: 11,
       title: "Sistema de Armas",
       chapter: "Armas e Catalisadores",
       section: "Equipamentos",
@@ -749,7 +657,7 @@ Resumo: a Defesa vem do dado, atributo e equipamento. Armaduras e escudos aument
         "símbolo sagrado",
         "adaga ritualística",
       ],
-      displayOrder: 13,
+      displayOrder: 11,
       status: "published",
       ruleVersion: "1.1",
       kind: "image",
@@ -797,7 +705,7 @@ Filosofia do sistema: cada arma oferece um estilo próprio de combate. Nenhuma a
     },
     {
       id: "page-armaduras-e-escudos",
-      pageNumber: 14,
+      pageNumber: 12,
       title: "Armaduras e Escudos",
       chapter: "Armaduras e Escudos",
       section: "Equipamentos",
@@ -843,7 +751,7 @@ Filosofia do sistema: cada arma oferece um estilo próprio de combate. Nenhuma a
         "escudo torre",
         "escudo bastião",
       ],
-      displayOrder: 14,
+      displayOrder: 12,
       status: "published",
       ruleVersion: "1.1",
       kind: "image",
@@ -884,11 +792,11 @@ Resumo rápido: Leve: mais mobilidade. Média: equilíbrio. Pesada: mais proteç
     },
 
     // =========================================================================
-    // ABERTURA 8 (Págs. 15–16): Domínio de Magias e Técnicas | Lista de Técnicas Marciais
+    // ABERTURA 7 (Págs. 13–14): Domínio de Magias e Técnicas | Lista de Técnicas Marciais
     // =========================================================================
     {
       id: "page-07-dominio-magias-tecnicas",
-      pageNumber: 15,
+      pageNumber: 13,
       title: "Domínio de Magias e Técnicas",
       chapter: "Domínio de Magias e Técnicas",
       section: "Magias & Técnicas",
@@ -923,7 +831,7 @@ Resumo rápido: Leve: mais mobilidade. Média: equilíbrio. Pesada: mais proteç
         "mana",
         "estamina",
       ],
-      displayOrder: 15,
+      displayOrder: 13,
       status: "published",
       ruleVersion: "1.2",
       kind: "image",
@@ -939,7 +847,7 @@ Resumo: o nível mostra a experiência do personagem. O domínio mostra o quanto
     },
     {
       id: "page-lista-tecnicas-marciais",
-      pageNumber: 16,
+      pageNumber: 14,
       title: "Lista de Técnicas Marciais",
       chapter: "Técnicas Marciais",
       section: "Magias & Técnicas",
@@ -968,7 +876,7 @@ Resumo: o nível mostra a experiência do personagem. O domínio mostra o quanto
         "investida",
         "ataque de oportunidade",
       ],
-      displayOrder: 16,
+      displayOrder: 14,
       status: "published",
       ruleVersion: "1.4",
       kind: "image",
@@ -991,11 +899,11 @@ INVESTIDA (8 Estamina): Ao atingir um alvo com a Investida, você soma ao dano a
     },
 
     // =========================================================================
-    // ABERTURA 9 (Págs. 17–18): Sistema de Sanidade | Colofão
+    // ABERTURA 8 (Págs. 15–16): Sistema de Sanidade | Colofão
     // =========================================================================
     {
       id: "page-sistema-de-sanidade",
-      pageNumber: 17,
+      pageNumber: 15,
       title: "Sistema de Sanidade",
       chapter: "Sanidade e Pavor",
       section: "Sanidade & Encerramento",
@@ -1023,7 +931,7 @@ INVESTIDA (8 Estamina): Ao atingir um alvo com a Investida, você soma ao dano a
         "clérigo",
         "alto elfo",
       ],
-      displayOrder: 17,
+      displayOrder: 15,
       status: "published",
       ruleVersion: "1.5",
       kind: "image",
@@ -1049,7 +957,7 @@ Controlar o Pavor (1 Sanidade): Reduz o Dado de Pavor em 1 passo antes do teste.
     },
     {
       id: "page-08-encerramento",
-      pageNumber: 18,
+      pageNumber: 16,
       title: "Colofão — Fim do Livro de Regras",
       chapter: "Encerramento",
       section: "Sanidade & Encerramento",
@@ -1064,12 +972,12 @@ Controlar o Pavor (1 Sanidade): Reduz o Dado de Pavor em 1 passo antes do teste.
         "mundo de tramas",
         "biblioteca",
       ],
-      displayOrder: 18,
+      displayOrder: 16,
       status: "published",
-      ruleVersion: "1.5",
+      ruleVersion: "1.6",
       kind: "colophon",
       transcription:
-        "Mundo de Tramas — Livro de Regras — Fim do Tomo I. Edição Digital Interativa v1.5. Este compêndio integra a Biblioteca de Mundo de Tramas.",
+        "Mundo de Tramas — Livro de Regras — Fim do Tomo I. Edição Digital Interativa v1.6. Este compêndio integra a Biblioteca de Mundo de Tramas.",
     },
   ],
 };
