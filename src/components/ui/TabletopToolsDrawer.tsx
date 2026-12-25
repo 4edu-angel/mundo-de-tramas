@@ -62,8 +62,8 @@ function TabletopToolsPanel() {
   const setToolsOpen = useBookStore((s) => s.setToolsOpen);
 
   const stepScalePageNumber =
-    pages.find((p) => p.id.includes("pericias-por-passos"))?.pageNumber ??
-    pages.find((p) => p.id.includes("atributos-e-modificadores"))?.pageNumber ??
+    pages.find((p) => p.id.includes("sistema-de-pericias"))?.pageNumber ??
+    pages.find((p) => p.id.includes("pericias"))?.pageNumber ??
     9;
   const perfisPageNumber =
     pages.find((p) => p.id.includes("perfis"))?.pageNumber ?? 3;

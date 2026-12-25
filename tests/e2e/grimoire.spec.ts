@@ -13,23 +13,26 @@ test.describe("Mundo de Tramas — Livro de Regras Digital Interativo", () => {
 
     await page.goto("/", { waitUntil: "networkidle" });
 
-    // 1. Verifica todas as 14 imagens oficiais + capa acessíveis via HTTP 200
+    // 1. Verifica todas as 17 imagens oficiais + capa acessíveis via HTTP 200
     const assetUrls = [
       "/books/livro-de-regras/cover.jpg",
       "/books/livro-de-regras/pages/sistema-de-racas.jpg",
-      "/books/livro-de-regras/pages/page-02-perfis-e-classes.jpeg",
+      "/books/livro-de-regras/pages/sistema-perfis-e-classes.jpg",
       "/books/livro-de-regras/pages/perfil-combatente.jpg",
       "/books/livro-de-regras/pages/classe-guerreiro.jpg",
       "/books/livro-de-regras/pages/classe-barbaro.jpg",
       "/books/livro-de-regras/pages/sistema-atributos-e-evolucao.jpg",
       "/books/livro-de-regras/pages/page-05-atributos-e-modificadores.png",
-      "/books/livro-de-regras/pages/sistema-pericias-por-passos.jpg",
+      "/books/livro-de-regras/pages/sistema-de-pericias.jpg",
       "/books/livro-de-regras/pages/pericias-disponiveis.jpg",
+      "/books/livro-de-regras/pages/tabela-de-proficiencias.png",
+      "/books/livro-de-regras/pages/sistema-ataque-e-defesa.jpg",
       "/books/livro-de-regras/pages/sistema-de-armas.jpg",
       "/books/livro-de-regras/pages/armaduras-e-escudos.jpg",
       "/books/livro-de-regras/pages/dominio-magias-tecnicas.jpg",
       "/books/livro-de-regras/pages/lista-tecnicas-marciais.jpg",
       "/books/livro-de-regras/pages/sistema-de-sanidade.jpg",
+      "/books/livro-de-regras/pages/ficha-de-personagem.jpg",
     ];
     for (const url of assetUrls) {
       const res = await page.request.get(url);
@@ -108,7 +111,7 @@ test.describe("Mundo de Tramas — Livro de Regras Digital Interativo", () => {
         }
       }
 
-      // Visão Geral (Miniaturas) com todas as 16 páginas -> salto para Pág. 06 (Guerreiro + Bárbaro) e Pág. 09 (Perícias)
+      // Visão Geral (Miniaturas) com todas as 19 páginas -> salto para Pág. 06 (Guerreiro + Bárbaro) e Pág. 09 (Perícias)
       await page.getByTestId("btn-toggle-overview").click();
       await expect(page.getByTestId("page-overview-modal")).toBeVisible();
       await page.waitForTimeout(350);
@@ -165,19 +168,19 @@ test.describe("Mundo de Tramas — Livro de Regras Digital Interativo", () => {
       await page.keyboard.press("Escape");
     }
 
-    // 4. Navegação pelo índice agrupado (Pág. 15 Sanidade), busca ("Katana" -> Pág. 11) e marcadores persistentes
+    // 4. Navegação pelo índice agrupado (Pág. 18 Ficha de Personagem), busca ("Katana" -> Pág. 13) e marcadores persistentes
     await page.getByTestId("btn-toggle-index").click();
     await expect(page.getByTestId("interactive-index-drawer")).toBeVisible();
-    await page.getByTestId("index-item-page-15").click();
+    await page.getByTestId("index-item-page-18").click();
     await page.waitForTimeout(1600);
-    await expect(pageIndicator).toContainText("15");
+    await expect(pageIndicator).toContainText("18");
 
     await page.getByTestId("btn-toggle-search").click();
     await expect(page.getByTestId("rule-search-modal")).toBeVisible();
     await page.getByTestId("rule-search-input").fill("Katana");
-    await page.getByTestId("search-result-page-11").click();
+    await page.getByTestId("search-result-page-13").click();
     await page.waitForTimeout(1600);
-    await expect(pageIndicator).toContainText("11");
+    await expect(pageIndicator).toContainText("13");
 
     await page.getByTestId("btn-toggle-bookmarks").click();
     const firstBookmark = page

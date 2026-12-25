@@ -50,7 +50,7 @@ export interface CharacterProgressionResult {
 const STEP_SIDES = [4, 6, 8, 10, 12] as const;
 
 /**
- * Escala oficial de passos de Mundo de Tramas (Página 09 — Sistema de Perícias por Passos):
+ * Escala oficial de passos de Mundo de Tramas (Página 09 — Sistema de Perícias):
  * 1º=1d4, 2º=1d6, 3º=1d8, 4º=1d10, 5º=1d12; após 1d12, cada passo concede +1.
  */
 export function getStepDie(step: number): StepDieSpec {
@@ -142,22 +142,23 @@ export const PROFILE_BASE: Record<
 };
 
 /**
- * Todas as 18 classes oficiais (8 Arcanistas da Pág. 03 + 10 Combatentes da Pág. 04).
+ * Todas as 18 classes oficiais (Página 03 — Sistema de Perfis e Classes v2.0):
+ * 8 Arcanistas + 10 Combatentes com valores unificados às fichas individuais.
  */
 export const OFFICIAL_CLASSES: readonly ClassSpec[] = [
   // Arcanistas (8)
   { id: "mago", name: "Mago", profile: "arcanista", vidaBonus: 1, estaminaBonus: 1, manaBonus: 4 },
-  { id: "esticeiro", name: "Esticeiro", profile: "arcanista", vidaBonus: 0, estaminaBonus: 2, manaBonus: 4 },
+  { id: "feiticeiro", name: "Feiticeiro", profile: "arcanista", vidaBonus: 0, estaminaBonus: 2, manaBonus: 4 },
   { id: "bruxo", name: "Bruxo", profile: "arcanista", vidaBonus: 2, estaminaBonus: 0, manaBonus: 4 },
   { id: "druida", name: "Druida", profile: "arcanista", vidaBonus: 2, estaminaBonus: 1, manaBonus: 3 },
   { id: "clerigo", name: "Clérigo", profile: "arcanista", vidaBonus: 3, estaminaBonus: 0, manaBonus: 3 },
   { id: "elementalista", name: "Elementalista", profile: "arcanista", vidaBonus: 0, estaminaBonus: 1, manaBonus: 5 },
   { id: "alquimista", name: "Alquimista", profile: "arcanista", vidaBonus: 1, estaminaBonus: 3, manaBonus: 2 },
   { id: "invocador", name: "Invocador", profile: "arcanista", vidaBonus: 1, estaminaBonus: 0, manaBonus: 5 },
-  // Combatentes (10 — incluindo Bárbaro e Lutador de Perfil: Combatente)
-  { id: "guerreiro", name: "Guerreiro", profile: "combatente", vidaBonus: 4, estaminaBonus: 2, manaBonus: 0 },
+  // Combatentes (10)
+  { id: "guerreiro", name: "Guerreiro", profile: "combatente", vidaBonus: 3, estaminaBonus: 4, manaBonus: 1 },
+  { id: "barbaro", name: "Bárbaro", profile: "combatente", vidaBonus: 4, estaminaBonus: 2, manaBonus: 0 },
   { id: "cavaleiro", name: "Cavaleiro", profile: "combatente", vidaBonus: 5, estaminaBonus: 1, manaBonus: 0 },
-  { id: "barbaro", name: "Bárbaro", profile: "combatente", vidaBonus: 5, estaminaBonus: 1, manaBonus: 0 },
   { id: "lutador", name: "Lutador", profile: "combatente", vidaBonus: 3, estaminaBonus: 3, manaBonus: 0 },
   { id: "lanceiro", name: "Lanceiro", profile: "combatente", vidaBonus: 3, estaminaBonus: 3, manaBonus: 0 },
   { id: "espadachim", name: "Espadachim", profile: "combatente", vidaBonus: 2, estaminaBonus: 3, manaBonus: 1 },
@@ -169,10 +170,11 @@ export const OFFICIAL_CLASSES: readonly ClassSpec[] = [
 
 export function getLevelTier(level: number): { tierIndex: number; label: string } {
   const lvl = Math.max(1, Math.min(20, Math.floor(level)));
-  if (lvl <= 5) return { tierIndex: 0, label: "Níveis 1–5" };
-  if (lvl <= 10) return { tierIndex: 1, label: "Níveis 6–10" };
-  if (lvl <= 15) return { tierIndex: 2, label: "Níveis 11–15" };
-  return { tierIndex: 3, label: "Níveis 16–20" };
+  if (lvl <= 3) return { tierIndex: 0, label: "Níveis 1–3" };
+  if (lvl <= 8) return { tierIndex: 1, label: "Níveis 4–8" };
+  if (lvl <= 13) return { tierIndex: 2, label: "Níveis 9–13" };
+  if (lvl <= 18) return { tierIndex: 3, label: "Níveis 14–18" };
+  return { tierIndex: 4, label: "Níveis 19–20" };
 }
 
 function buildFormulaSummary(

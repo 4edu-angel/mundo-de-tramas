@@ -7,11 +7,11 @@ export const LIVRO_DE_REGRAS_MANIFEST: BookManifest = {
   subtitle: "LIVRO DE REGRAS",
   category: "Livro de Regras",
   edition: "1ª Edição Digital",
-  ruleVersion: "1.6",
+  ruleVersion: "2.0",
   coverImage: "/books/livro-de-regras/cover.jpg",
   spineTitle: "MUNDO DE TRAMAS",
   description:
-    "Compêndio oficial de regras básicas para o RPG de mesa Mundo de Tramas: raças, perfis e classes (Combatente, Guerreiro e Bárbaro), atributos, perícias por passos, armas, armaduras, escudos, domínio de magias e técnicas marciais e sistema de sanidade.",
+    "Compêndio oficial de regras básicas para o RPG de mesa Mundo de Tramas: raças, perfis e 18 classes (Combatente, Guerreiro e Bárbaro), atributos, 31 perícias, tabela de proficiências, combate unificado em 1d12, armas, armaduras, escudos, domínio de magias e técnicas marciais, sanidade e ficha de personagem.",
   status: "available",
   isBuiltIn: true,
   theme: {
@@ -47,10 +47,10 @@ export const LIVRO_DE_REGRAS_MANIFEST: BookManifest = {
       ],
       displayOrder: 1,
       status: "published",
-      ruleVersion: "1.6",
+      ruleVersion: "2.0",
       kind: "index",
       transcription:
-        "Índice Geral — Mundo de Tramas, Livro de Regras. Página 01: Índice Geral. Página 02: Sistema de Raças. Página 03: Sistema de Perfis e Classes. Página 04: Perfil: Combatente. Página 05: Classe: Guerreiro. Página 06: Classe: Bárbaro. Página 07: Sistema de Atributos e Evolução. Página 08: Atributos e Modificadores. Página 09: Sistema de Perícias por Passos. Página 10: Perícias Disponíveis. Página 11: Sistema de Armas. Página 12: Armaduras e Escudos. Página 13: Domínio de Magias e Técnicas. Página 14: Lista de Técnicas Marciais. Página 15: Sistema de Sanidade. Página 16: Colofão e Encerramento.",
+        "Índice Geral — Mundo de Tramas, Livro de Regras. Página 01: Índice Geral. Página 02: Sistema de Raças. Página 03: Sistema de Perfis e Classes. Página 04: Perfil: Combatente. Página 05: Classe: Guerreiro. Página 06: Classe: Bárbaro. Página 07: Sistema de Atributos e Evolução. Página 08: Atributos e Modificadores. Página 09: Sistema de Perícias. Página 10: Perícias Disponíveis. Página 11: Tabela de Proficiências. Página 12: Sistema de Ataque e Defesa. Página 13: Sistema de Armas. Página 14: Armaduras e Escudos. Página 15: Domínio de Magias e Técnicas. Página 16: Lista de Técnicas Marciais. Página 17: Sistema de Sanidade. Página 18: Ficha de Personagem. Página 19: Colofão e Encerramento.",
     },
     {
       id: "page-sistema-de-racas",
@@ -127,9 +127,9 @@ FERAIS — Bônus: varia conforme a linhagem. Habilidade: Variável. A habilidad
       title: "Sistema de Perfis e Classes",
       chapter: "Perfis e Classes",
       section: "Perfis & Classes",
-      imagePath: "/books/livro-de-regras/pages/page-02-perfis-e-classes.jpeg",
+      imagePath: "/books/livro-de-regras/pages/sistema-perfis-e-classes.jpg",
       description:
-        "Base inicial dos perfis Arcanista e Combatente, dados-base de evolução, bônus de classe, progressão dos passos e fórmula definitiva de recursos.",
+        "Bases iniciais dos perfis Arcanista e Combatente, combate unificado em 1d12, bônus das 18 classes e evolução dos dados de recursos nos níveis 4, 9, 14 e 19.",
       keywords: [
         "perfis",
         "classes",
@@ -138,8 +138,13 @@ FERAIS — Bônus: varia conforme a linhagem. Habilidade: Variável. A habilidad
         "vida",
         "estamina",
         "mana",
+        "sanidade base",
+        "combate unificado",
+        "1d12",
+        "luta",
+        "pontaria",
+        "arcanismo",
         "mago",
-        "esticeiro",
         "feiticeiro",
         "bruxo",
         "druida",
@@ -148,30 +153,35 @@ FERAIS — Bônus: varia conforme a linhagem. Habilidade: Variável. A habilidad
         "alquimista",
         "invocador",
         "guerreiro",
+        "bárbaro",
+        "cavaleiro",
+        "lutador",
+        "lanceiro",
         "espadachim",
         "ladino",
-        "cavaleiro",
+        "pistoleiro",
         "arqueiro",
         "ninja",
-        "lanceiro",
-        "pistoleiro",
         "constituição",
         "inteligência",
-        "fórmula definitiva",
-        "progressão dos passos",
+        "evolução dos dados de recursos",
       ],
       displayOrder: 3,
       status: "published",
-      ruleVersion: "1.0",
+      ruleVersion: "2.0",
       kind: "image",
-      transcription: `Sistema de Perfis e Classes — Base inicial, bônus da classe e progressão de dados.
-1. Base inicial dos perfis: Vida (Arcanista 10, Combatente 12), Estamina (Arcanista 8, Combatente 12), Mana (Arcanista 12, Combatente 6). Total: Arcanista 30, Combatente 30. Valores-base antes dos bônus de classe.
-2. Dados-base de evolução: Vida (Arcanista 1d6, Combatente 1d8), Estamina (Arcanista 1d4, Combatente 1d6), Mana (Arcanista 1d8, Combatente 1d4).
-3. Bônus das classes Arcanistas: Mago (Vida +1, Estamina +1, Mana +4), Esticeiro (Vida +0, Estamina +2, Mana +4), Bruxo (Vida +2, Estamina +0, Mana +4), Druida (Vida +2, Estamina +1, Mana +3), Clérigo (Vida +3, Estamina +0, Mana +3), Elementalista (Vida +0, Estamina +1, Mana +5), Alquimista (Vida +1, Estamina +3, Mana +2), Invocador (Vida +1, Estamina +0, Mana +5).
-4. Bônus das classes Combatentes: Guerreiro (Vida +4, Estamina +2, Mana +0), Espadachim (Vida +2, Estamina +3, Mana +1), Ladino (Vida +2, Estamina +4, Mana +0), Cavaleiro (Vida +5, Estamina +1, Mana +0), Arqueiro (Vida +1, Estamina +4, Mana +1), Ninja (Vida +1, Estamina +3, Mana +2), Lanceiro (Vida +3, Estamina +3, Mana +0), Pistoleiro (Vida +2, Estamina +4, Mana +0). Cada classe distribui 6 pontos de bônus entre os recursos.
-5. Progressão dos passos: Os dados aumentam automaticamente de passo no nível 6 e depois a cada 5 níveis. Arcanistas: Nível 1-5 (Vida 1d6, Estamina 1d4, Mana 1d8), Nível 6-10 (Vida 1d8, Estamina 1d6, Mana 1d10), Nível 11-15 (Vida 1d10, Estamina 1d8, Mana 1d12), Nível 16-20 (Vida 1d12, Estamina 1d10, Mana 1d12+1). Combatentes: Nível 1-5 (Vida 1d8, Estamina 1d6, Mana 1d4), Nível 6-10 (Vida 1d10, Estamina 1d8, Mana 1d6), Nível 11-15 (Vida 1d12, Estamina 1d10, Mana 1d8), Nível 16-20 (Vida 1d12+1, Estamina 1d12, Mana 1d10).
-6. Exemplo prático: Guerreiro — Recursos iniciais no nível 1: Vida 16 (12 + 4), Estamina 14 (12 + 2), Mana 6 (6 + 0). Ganhos ao subir de nível: Vida (Níveis 2-5: 1d8 + 4, Níveis 6-10: 1d10 + 4), Estamina (Níveis 2-5: 1d6 + 2, Níveis 6-10: 1d8 + 2), Mana (Níveis 2-5: 1d4, Níveis 6-10: 1d6). Somar também o modificador do atributo correspondente.
-7. Fórmula definitiva: Dado do Perfil + Bônus da Classe + Modificador do Atributo = Ganho permanente do recurso. Vida e Estamina usam Constituição. Mana usa Inteligência. Neste modelo, os passos dos dados aumentam automaticamente com o nível.`,
+      transcription: `SISTEMA DE PERFIS E CLASSES — Mundo de Tramas — Bases iniciais, evolução de recursos e 18 classes.
+1. OS DOIS PERFIS (BASE INICIAL — NÍVEL 1):
+PERFIL ARCANISTA: Vida 10 | Estamina 8 | Mana 12. Sanidade Base: 10 a 14 • Perícia de Ataque: Arcanismo. Evolução (1º Passo): Vida 1d6 | Est. 1d4 | Mana 1d8.
+PERFIL COMBATENTE: Vida 12 | Estamina 12 | Mana 6. Sanidade Base: 6 a 10 • Perícias: Luta / Pontaria. Evolução (1º Passo): Vida 1d8 | Est. 1d6 | Mana 1d4.
+Combate unificado: todos os perfis usam o dado padrão 1d12 para Ataque (+ Perícia + Atributo) e Defesa (+ Atributo).
+2. CLASSES POR PERFIL (BÔNUS DE RECURSOS):
+ARCANISTAS (8 Classes): Mago (Vida +1, Est. +1, Mana +4), Feiticeiro (Vida +0, Est. +2, Mana +4), Bruxo (Vida +2, Est. +0, Mana +4), Druida (Vida +2, Est. +1, Mana +3), Clérigo (Vida +3, Est. +0, Mana +3), Elementalista (Vida +0, Est. +1, Mana +5), Alquimista (Vida +1, Est. +3, Mana +2), Invocador (Vida +1, Est. +0, Mana +5).
+COMBATENTES (10 Classes): Guerreiro (Vida +3, Est. +4, Mana +1), Bárbaro (Vida +4, Est. +2, Mana +0), Cavaleiro (Vida +5, Est. +1, Mana +0), Lutador (Vida +3, Est. +3, Mana +0), Lanceiro (Vida +3, Est. +3, Mana +0), Espadachim (Vida +2, Est. +3, Mana +1), Ladino (Vida +2, Est. +4, Mana +0), Pistoleiro (Vida +2, Est. +4, Mana +0), Arqueiro (Vida +1, Est. +4, Mana +1), Ninja (Vida +1, Est. +3, Mana +2).
+3. EVOLUÇÃO DOS DADOS DE RECURSOS (NÍVEIS 4, 9, 14 E 19):
+ARCANISTA: Mana (1º 1d8, 2º 1d10, 3º 1d12, 4º 1d12+1), Vida (1º 1d6, 2º 1d8, 3º 1d10, 4º 1d12), Estamina (1º 1d4, 2º 1d6, 3º 1d8, 4º 1d10).
+COMBATENTE: Vida (1º 1d8, 2º 1d10, 3º 1d12, 4º 1d12+1), Estamina (1º 1d6, 2º 1d8, 3º 1d10, 4º 1d12), Mana (1º 1d4, 2º 1d6, 3º 1d8, 4º 1d10).
+FÓRMULA ao subir de nível: Dado do Perfil + Bônus da Classe + CON (Vida/Estamina) ou + INT (Mana).`,
     },
     {
       id: "page-perfil-combatente",
@@ -181,12 +191,17 @@ FERAIS — Bônus: varia conforme a linhagem. Habilidade: Variável. A habilidad
       section: "Perfis & Classes",
       imagePath: "/books/livro-de-regras/pages/perfil-combatente.jpg",
       description:
-        "O guia completo da linha de frente: dados iniciais, evolução dos passos, todas as 10 classes Combatentes (incluindo Bárbaro e Lutador) e conselhos de campo.",
+        "O guia completo da linha de frente: combate padrão em 1d12, evolução dos dados de recursos, todas as 10 classes Combatentes e conselhos de campo.",
       keywords: [
         "perfil combatente",
         "combatente",
         "palavra de guerreiro",
         "linha de frente",
+        "combate padrão",
+        "1d12",
+        "luta",
+        "pontaria",
+        "sanidade base",
         "guerreiro",
         "cavaleiro",
         "bárbaro",
@@ -198,31 +213,28 @@ FERAIS — Bônus: varia conforme a linhagem. Habilidade: Variável. A habilidad
         "arqueiro",
         "ninja",
         "técnicas marciais",
-        "dados iniciais",
-        "evolução dos dados",
+        "evolução dos dados de recursos",
         "conselhos de campo",
       ],
       displayOrder: 4,
       status: "published",
-      ruleVersion: "1.3",
+      ruleVersion: "2.0",
       kind: "image",
       transcription: `PERFIL: COMBATENTE — Mundo de Tramas — O guia da linha de frente, explicado por um Guerreiro.
 PALAVRA DE GUERREIRO: Escute bem, recruta! Enquanto os arcanistas leem livros lá atrás, somos nós que seguramos a linha de frente. Nosso corpo é a nossa arma: temos mais Vida para aguentar o tranco, mais Estamina para emendar técnicas marciais e o golpe físico mais pesado do campo de batalha. Escolha seu aço, confie na sua armadura e nunca recue!
 1. O QUE DEFINE UM COMBATENTE:
-Base Inicial — Nv 1: Vida 12, Estamina 12, Mana 6 (Antes do bônus da classe).
-Dados Iniciais: Ataque Físico 1d8, Ataque Mágico 1d4, Defesa 1d6.
+Base Inicial — Nv 1: Vida 12, Estamina 12, Mana 6, Sanidade Base: 6 a 10.
+Combate Padrão: Ataque 1d12 + Perícia + Atrib., Defesa 1d12 + Atrib. (+ Equip.), Perícias: Luta / Pontaria.
 Atributos-Chave: FOR (Pesado / Aparar), DES (Ágil / Esquiva), CON (Vida / Bloqueio).
-2. EVOLUÇÃO DOS DADOS (PASSOS):
+2. EVOLUÇÃO DOS DADOS DE RECURSOS:
 Vida: 1º Passo 1d8, 2º Passo 1d10, 3º Passo 1d12, 4º Passo 1d12 + 1.
 Estamina: 1º Passo 1d6, 2º Passo 1d8, 3º Passo 1d10, 4º Passo 1d12.
 Mana: 1º Passo 1d4, 2º Passo 1d6, 3º Passo 1d8, 4º Passo 1d10.
-Ataque Físico: 1º Passo 1d8, 2º Passo 1d10, 3º Passo 1d12, 4º Passo 1d12 + 1.
-Defesa: 1º Passo 1d6, 2º Passo 1d8, 3º Passo 1d10, 4º Passo 1d12.
-Fórmula ao evoluir recursos: Dado do Perfil + Bônus da Classe + CON (Vida/Estamina) ou + INT (Mana).
-3. AS 10 CLASSES COMBATENTES (+6 PONTOS DE BÔNUS):
-GUERREIRO (Vida +4 | Est. +2 | Mana +0): Linha de frente equilibrada.
+Fórmula ao evoluir: Dado do Perfil + Bônus da Classe + CON (Vida/Estamina) ou + INT (Mana). Ataque e Defesa usam sempre 1d12.
+3. AS 10 CLASSES COMBATENTES:
+GUERREIRO (Vida +3 | Est. +4 | Mana +1): Linha de frente equilibrada.
 CAVALEIRO (Vida +5 | Est. +1 | Mana +0): Muralha de aço e proteção.
-BÁRBARO (Vida +5 | Est. +1 | Mana +0): Fúria e resistência brutal.
+BÁRBARO (Vida +4 | Est. +2 | Mana +0): Fúria e resistência brutal.
 LUTADOR (Vida +3 | Est. +3 | Mana +0): Combate desarmado e vigor.
 LANCEIRO (Vida +3 | Est. +3 | Mana +0): Alcance, vigor e controle.
 ESPADACHIM (Vida +2 | Est. +3 | Mana +1): Duelos e técnica apurada.
@@ -385,7 +397,7 @@ Força Brutal (12 Estamina) — Você aumenta o dano da sua arma com mais um dad
       ],
       displayOrder: 7,
       status: "published",
-      ruleVersion: "1.2",
+      ruleVersion: "2.0",
       kind: "image",
       transcription: `SISTEMA DE ATRIBUTOS E EVOLUÇÃO — Regras de atributos, progressão por nível e despertar de habilidades.
 1. Atributos iniciais — Nível 1: O personagem começa com 10 pontos de atributo para distribuir livremente entre os seis atributos.
@@ -400,26 +412,26 @@ Regras de distribuição inicial: Todos os atributos começam em 0. Nenhum atrib
 Nível 1: Escolha seu Perfil, a Classe correspondente e receba os benefícios para este nível.
 Nível 2: Desperta um Poder Mágico ou Habilidade Marcial.
 Nível 3: Aumento de um atributo em 2 pontos ou dois atributos em 1 ponto.
-Nível 4: Aumento de passo nos dados.
+Nível 4: Aumento de passo nos dados de recursos.
 Nível 5: Recebe uma habilidade da sua raça.
 Nível 6: Receba os benefícios de Perfil e Classe para este nível.
 Nível 7: Desperta um Poder Mágico ou Habilidade Marcial.
 Nível 8: Aumento de um atributo em 2 pontos ou dois atributos em 1 ponto.
-Nível 9: Aumento de passo nos dados.
+Nível 9: Aumento de passo nos dados de recursos.
 Nível 10: Escolha um Talento.
 Nível 11: Receba os benefícios de Perfil e Classe para este nível.
 Nível 12: Desperta um Poder Mágico ou Habilidade Marcial.
 Nível 13: Aumento de um atributo em 2 pontos ou dois atributos em 1 ponto.
-Nível 14: Aumento de passo nos dados.
+Nível 14: Aumento de passo nos dados de recursos.
 Nível 15: Escolha um Talento.
 Nível 16: Receba os benefícios de Perfil e Classe para este nível.
 Nível 17: Desperta um Poder Mágico ou Habilidade Marcial.
 Nível 18: Aumento de um atributo em 2 pontos ou dois atributos em 1 ponto.
-Nível 19: Aumento de passo nos dados.
+Nível 19: Aumento de passo nos dados de recursos.
 Nível 20: Ascensão.
 3. Despertar de Habilidade: Ao receber um Despertar, o jogador pode escolher uma nova magia ou técnica. A habilidade começa na categoria Básica, com 50% dos Pontos de Domínio necessários para aprendê-la. O restante deverá ser conquistado através do treinamento.
-4. Progressão total até o nível 20: 10 Pontos de atributo iniciais, 8 Pontos de atributo conquistados, 4 Despertares de Habilidade, 4 Aumentos de passo nos dados. Total de pontos de atributo no nível 20: 18 pontos.
-Observação de balanceamento: Os 10 pontos iniciais e o limite inicial de +3 são sugestões. Como os modificadores também influenciam o crescimento de recursos e o tempo de treinamento, é importante evitar atributos excessivamente elevados no início da campanha.`,
+4. Progressão total até o nível 20: 10 Pontos de atributo iniciais, 8 Pontos de atributo conquistados, 4 Despertares de Habilidade, 4 Aumentos de passo (recursos). Total de pontos de atributo no nível 20: 18 pontos.
+Observação de balanceamento: Os 10 pontos iniciais e o limite inicial de +3 são sugestões. Como os modificadores também influenciam o crescimento de recursos e o tempo de treinamento, é importante evitar atributos excessivamente elevados no início da campanha. Os aumentos de passo aplicam-se aos dados de recursos (Vida, Estamina e Mana); Ataque e Defesa usam sempre o dado padrão 1d12.`,
     },
     {
       id: "page-05-atributos-e-modificadores",
@@ -469,50 +481,53 @@ Resumo: Os passos mostram a evolução da classe. Os modificadores mostram a cap
     },
 
     // =========================================================================
-    // ABERTURA 5 (Págs. 09–10): Sistema de Perícias por Passos | Perícias Disponíveis
+    // ABERTURA 5 (Págs. 09–10): Sistema de Perícias | Perícias Disponíveis
     // =========================================================================
     {
-      id: "page-pericias-por-passos",
+      id: "page-sistema-de-pericias",
       pageNumber: 9,
-      title: "Sistema de Perícias por Passos",
-      chapter: "Perícias por Passos",
+      title: "Sistema de Perícias",
+      chapter: "Sistema de Perícias",
       section: "Perícias",
-      imagePath: "/books/livro-de-regras/pages/sistema-pericias-por-passos.jpg",
+      imagePath: "/books/livro-de-regras/pages/sistema-de-pericias.jpg",
       description:
-        "Como as perícias funcionam em Mundo de Tramas: tabela de aumento de dado por atributo, exemplo prático, como fazer testes contra CD e evolução.",
+        "Todas as 31 perícias (incluindo Luta e Pontaria), escala de dados por atributo (1d4 até 1d12+1...) e uso em combate unificado 1d12.",
       keywords: [
         "perícias",
-        "perícias por passos",
-        "teste de perícia",
-        "cd",
-        "classe de dificuldade",
+        "sistema de perícias",
+        "31 perícias",
+        "escala por atributo",
+        "luta",
+        "pontaria",
+        "arcanismo",
         "1d4",
         "1d6",
         "1d8",
         "1d10",
         "1d12",
-        "evolução de perícias",
-        "níveis ímpares",
+        "testes comuns",
+        "em combate",
         "alquimia",
-        "arcanismo",
         "percepção",
         "valor",
         "atributos",
       ],
       displayOrder: 9,
       status: "published",
-      ruleVersion: "1.1",
+      ruleVersion: "2.0",
       kind: "image",
-      transcription: `SISTEMA DE PERÍCIAS POR PASSOS — Como as perícias funcionam em Mundo de Tramas.
-1. Regra principal: Todas as perícias começam em 1d4. Cada +1 em um atributo aumenta 1 passo em todas as perícias ligadas a ele. Atributo define o dado das perícias.
-2. Tabela de aumento do dado: Atributo 0 (Nenhum, 1d4), +1 (+1 passo, 1d6), +2 (+2 passos, 1d8), +3 (+3 passos, 1d10), +4 (+4 passos, 1d12), +5 (+5 passos, 1d12 + 1), +6 (+6 passos, 1d12 + 2), +7 (+7 passos, 1d12 + 3). Depois do 1d12, cada novo passo vira +1 no resultado.
-3. Ordem dos passos: 1d4 -> 1d6 -> 1d8 -> 1d10 -> 1d12. Depois: 1d12 + 1, 1d12 + 2, 1d12 + 3.
-4. Perícias por atributo: FORÇA (FOR): Atletismo, Ferraria, Intimidação Física, Esforço. DESTREZA (DES): Acrobacia, Furtividade, Ladinagem, Pilotagem. CONSTITUIÇÃO (CON): Vigor. INTELIGÊNCIA (INT): Arcanismo, Runas, Alquimia, História, Investigação, Religião, Análise Tática, Engenharia. SABEDORIA (SAB): Valor, Percepção, Intuição, Sobrevivência, Medicina, Adestramento. CARISMA (CAR): Persuasão, Enganação, Intimidação, Atuação, Liderança, Negociação.
-5. Exemplo prático: Personagem com Inteligência +3 (1d4 -> 1d6 -> 1d8 -> 1d10): Arcanismo 1d10, Runas 1d10, Alquimia 1d10, História 1d10, Investigação 1d10, Religião 1d10, Análise Tática 1d10, Engenharia 1d10. Não é preciso distribuir pontos de perícia. Todas evoluem juntas com o atributo.
-6. Como fazer um teste: 1. Escolha a perícia. 2. Veja qual atributo ela usa. 3. Role o dado da perícia. 4. Compare o resultado com a CD. O atributo não é somado no teste. Ele já define o dado da perícia. Exemplo: Alquimia com Inteligência +3 usa 1d10. Se rolar 8 e a CD for 7, o teste tem sucesso.
-7. Evolução: Nos níveis ímpares, o personagem recebe +1 em um atributo. Quando um atributo aumenta, todas as perícias ligadas a ele aumentam 1 passo automaticamente. Antes (Sabedoria +2): Valor 1d8, Percepção 1d8. Depois (Sabedoria +3): Valor 1d10, Percepção 1d10.
-8. Resumo rápido: Não existe distribuição de pontos de perícia. Toda perícia começa em 1d4. O atributo determina o dado da perícia. Aumentou o atributo, aumentaram as perícias ligadas a ele. Para testar, role apenas o dado da perícia.
-Regra fundamental: aumentou o atributo, aumentou todas as perícias vinculadas a ele.`,
+      transcription: `SISTEMA DE PERÍCIAS — Mundo de Tramas — Todas as 31 perícias e escala por atributo.
+1. COMO FUNCIONAM AS PERÍCIAS:
+Tabela Atributo -> Dado: 0 (1d4), +1 (1d6), +2 (1d8), +3 (1d10), +4 (1d12), +5+ (1d12+1...).
+Testes comuns: o valor do atributo define automaticamente o dado da perícia (sem distribuir pontos).
+Em combate (1d12): Luta (corpo a corpo), Pontaria (distância) e Arcanismo (magia) somam-se ao dado padrão 1d12 + Atributo.
+2. LISTA COMPLETA DAS 31 PERÍCIAS:
+FORÇA (FOR) — 5 PERÍCIAS: Atletismo (Correr, saltar, escalar e nadar), Ferraria (Forjar, manter e reparar armas/armaduras), Intimidação Física (Impor medo pelo porte ou força), Esforço (Levantar, empurrar ou quebrar objetos), Luta (Combate corpo a corpo com armas ou mãos livres).
+DESTREZA (DES) — 5 PERÍCIAS: Acrobacia (Equilíbrio, cambalhotas e quedas), Furtividade (Mover-se em silêncio e se esconder), Ladinagem (Abrir fechaduras, desarmar armadilhas), Pilotagem (Conduzir montarias, carroças e veículos), Pontaria (Ataques à distância — arcos, bestas, armas de fogo).
+CONSTITUIÇÃO (CON) — 1 PERÍCIA: Vigor (Resistir a venenos, fadiga, frio e doenças).
+INTELIGÊNCIA (INT) — 8 PERÍCIAS: Arcanismo (Conhecimento arcano e ataques mágicos), Runas (Ler, inscrever e ativar símbolos mágicos), Alquimia (Poções, venenos, elixires e reagentes), História (Reinos, guerras, lendas e linhagens), Investigação (Encontrar pistas, deduzir e analisar cenas), Religião (Deuses, cultos, rituais e entidades), Análise Tática (Ler o campo de batalha e pontos fracos), Engenharia (Mecanismos, estruturas e engenhocas).
+SABEDORIA (SAB) — 6 PERÍCIAS: Valor (Coragem, enfrentar o medo e testes de Sanidade), Percepção (Notar detalhes, emboscadas e sons), Intuição (Perceber mentiras e intenções ocultas), Sobrevivência (Rastrear, caçar e se orientar na natureza), Medicina (Estabilizar feridos e tratar doenças), Adestramento (Acalmar, treinar e lidar com animais).
+CARISMA (CAR) — 6 PERÍCIAS: Persuasão (Convencer com argumentos e diplomacia), Enganação (Mentir, blefar e disfarçar intenções), Intimidação (Ameaçar e dobrar pela presença), Atuação (Música, teatro, disfarce e expressão), Liderança (Inspirar e coordenar aliados em ação), Negociação (Barganhar preços, acordos e contratos).`,
     },
     {
       id: "page-pericias-disponiveis",
@@ -522,17 +537,20 @@ Regra fundamental: aumentou o atributo, aumentou todas as perícias vinculadas a
       section: "Perícias",
       imagePath: "/books/livro-de-regras/pages/pericias-disponiveis.jpg",
       description:
-        "Lista completa das 29 perícias organizadas por atributo (FOR, DES, CON, INT, SAB e CAR) com a descrição prática de cada uma.",
+        "Lista completa das 31 perícias organizadas por atributo (com Luta em FOR e Pontaria em DES) e resumo rápido de evolução e proficiência.",
       keywords: [
         "perícias disponíveis",
+        "31 perícias",
         "atletismo",
         "ferraria",
         "intimidação física",
         "esforço",
+        "luta",
         "acrobacia",
         "furtividade",
         "ladinagem",
         "pilotagem",
+        "pontaria",
         "vigor",
         "arcanismo",
         "runas",
@@ -554,10 +572,11 @@ Regra fundamental: aumentou o atributo, aumentou todas as perícias vinculadas a
         "atuação",
         "liderança",
         "negociação",
+        "proficiência",
       ],
       displayOrder: 10,
       status: "published",
-      ruleVersion: "1.1",
+      ruleVersion: "2.0",
       kind: "image",
       transcription: `PERÍCIAS DISPONÍVEIS — Lista organizada por atributo.
 FORÇA (FOR):
@@ -565,11 +584,13 @@ Atletismo: Escalar, nadar, saltar e correr.
 Ferraria: Forjar, reparar e manter equipamentos.
 Intimidação Física: Ameaçar usando força e presença.
 Esforço: Levantar, empurrar, arrastar e quebrar objetos.
+Luta: Combate corpo a corpo com armas ou mãos livres.
 DESTREZA (DES):
 Acrobacia: Equilíbrio, saltos e movimentos ágeis.
 Furtividade: Mover-se sem ser percebido.
 Ladinagem: Abrir fechaduras, furtar e desarmar mecanismos.
 Pilotagem: Conduzir veículos e embarcações.
+Pontaria: Ataques à distância com arcos, bestas e armas de fogo.
 CONSTITUIÇÃO (CON):
 Vigor: Suportar cansaço, esforço e condições físicas adversas.
 INTELIGÊNCIA (INT):
@@ -595,15 +616,124 @@ Intimidação: Pressionar com palavras e presença.
 Atuação: Interpretar, cantar e entreter.
 Liderança: Comandar, inspirar e organizar pessoas.
 Negociação: Barganhar e fechar acordos.
-Resumo rápido: Cada perícia pertence a um atributo. Para fazer um teste: role o dado da perícia e some o atributo correspondente. Exemplo: Vigor 1d8 + Constituição +3.`,
+Resumo rápido: Todas as perícias começam em 0: ao usar uma perícia de valor 0, usa-se só o valor do atributo relacionado. Evolução por atributo: cada +1 no atributo sobe +1 passo nas perícias dele (0 -> 1d4 -> 1d6 -> 1d8 -> 1d10 -> 1d12). Proficiência (máx. 2 perícias): concede +1 passo extra na perícia escolhida. Para fazer um teste: role o dado da perícia e some o atributo correspondente.`,
     },
 
     // =========================================================================
-    // ABERTURA 6 (Págs. 11–12): Sistema de Armas | Armaduras e Escudos
+    // ABERTURA 6 (Págs. 11–12): Tabela de Proficiências | Sistema de Ataque e Defesa
+    // =========================================================================
+    {
+      id: "page-tabela-de-proficiencias",
+      pageNumber: 11,
+      title: "Tabela de Proficiências",
+      chapter: "Proficiências",
+      section: "Proficiências & Combate",
+      imagePath: "/books/livro-de-regras/pages/tabela-de-proficiencias.png",
+      description:
+        "Hierarquia das 6 proficiências iniciais (2 por Perfil, 2 por Raça e 2 por Classe), regra de repetição e tabelas completas das 13 raças e 18 classes.",
+      keywords: [
+        "proficiências",
+        "tabela de proficiências",
+        "6 proficiências",
+        "hierarquia",
+        "repetição",
+        "perfil arcanista",
+        "perfil combatente",
+        "proficiências por raça",
+        "proficiências por classe",
+        "criação de ficha",
+        "luta",
+        "pontaria",
+        "arcanismo",
+        "runas",
+        "atletismo",
+        "ferraria",
+        "análise tática",
+      ],
+      displayOrder: 11,
+      status: "published",
+      ruleVersion: "2.0",
+      kind: "image",
+      transcription: `TABELA DE PROFICIÊNCIAS — Mundo de Tramas — Hierarquia: 2 por Perfil • 2 por Raça • 2 por Classe.
+1. REGRAS DE PROFICIÊNCIA (TOTAL: 6 PROFICIÊNCIAS):
+Efeito: cada proficiência concede +1 passo extra na perícia (sobre o passo do atributo).
+Hierarquia: você recebe 2 proficiências pelo Perfil, 2 pela Raça e 2 pela Classe.
+Repetição: se receber proficiência em uma perícia que já possui, escolha outra no lugar.
+2. PROFICIÊNCIAS POR PERFIL (+2 PROFICIÊNCIAS):
+PERFIL ARCANISTA: Arcanismo • Runas — Base mágica e domínio de símbolos arcanos.
+PERFIL COMBATENTE: Luta • Atletismo — Treino marcial e preparo físico de batalha.
+3. PROFICIÊNCIAS POR RAÇA (+2 PROFICIÊNCIAS):
+RAÇAS (1 A 7): Humano (Persuasão + 1 à escolha), Orc (Intimidação Física, Esforço), Goblinoide (Furtividade, Ladinagem), Tiefling (Enganação, Intimidação), Anão (Ferraria, Vigor), Halfling (Acrobacia, Furtividade), Elfo Comum (Percepção, Sobrevivência).
+RAÇAS (8 A 13): Alto Elfo (Arcanismo, História), Draconato (Intimidação, Valor), Meio-Orc (Esforço, Vigor), Meio-Elfo (Persuasão, Intuição), Golias (Atletismo, Esforço), Ferais (Percepção, Sobrevivência* — pode variar conforme a linhagem, com o mestre).
+4. PROFICIÊNCIAS POR CLASSE (+2 PROFICIÊNCIAS):
+ARCANISTAS (8 CLASSES): Mago (História, Investigação), Feiticeiro (Intimidação, Persuasão), Bruxo (Enganação, Religião), Druida (Sobrevivência, Adestramento), Clérigo (Religião, Medicina), Elementalista (Percepção, Valor), Alquimista (Alquimia, Medicina), Invocador (Religião, Análise Tática).
+COMBATENTES (10 CLASSES): Guerreiro (Análise Tática, Vigor), Bárbaro (Intimidação Física, Sobrevivência), Cavaleiro (Liderança, Valor), Lutador (Acrobacia, Vigor), Lanceiro (Análise Tática, Percepção), Espadachim (Acrobacia, Atuação), Ladino (Furtividade, Ladinagem), Pistoleiro (Pontaria, Engenharia), Arqueiro (Pontaria, Percepção), Ninja (Furtividade, Acrobacia).
+Exemplo de Repetição: Alto Elfo (Arcanismo, História) + Arcanista (Arcanismo, Runas) -> Arcanismo repete; o jogador escolhe 1 perícia livre no lugar.
+PASSO A PASSO NA CRIAÇÃO DE FICHA: 1º Anote as 2 do Perfil -> 2º Some as 2 da Raça -> 3º Some as 2 da Classe -> 4º Troque repetições! Cada proficiência eleva a perícia em +1 passo (ex.: 0 -> 1d4, 1d4 -> 1d6, 1d6 -> 1d8).`,
+    },
+    {
+      id: "page-sistema-ataque-e-defesa",
+      pageNumber: 12,
+      title: "Sistema de Ataque e Defesa",
+      chapter: "Ataque e Defesa",
+      section: "Proficiências & Combate",
+      imagePath: "/books/livro-de-regras/pages/sistema-ataque-e-defesa.jpg",
+      description:
+        "Sistema de combate unificado com dado padrão 1d12: fórmulas de Ataque (Luta, Pontaria, Arcanismo), Defesa (Esquiva, Aparar, Bloqueio) e exemplos práticos.",
+      keywords: [
+        "ataque e defesa",
+        "sistema de ataque e defesa",
+        "combate",
+        "dado padrão 1d12",
+        "1d12",
+        "como atacar",
+        "como defender",
+        "luta",
+        "pontaria",
+        "arcanismo",
+        "corpo a corpo",
+        "à distância",
+        "ataque mágico",
+        "esquiva",
+        "aparar",
+        "bloqueio",
+        "acerto",
+        "golpe evitado",
+        "broquel",
+        "couro sombrio",
+      ],
+      displayOrder: 12,
+      status: "published",
+      ruleVersion: "2.0",
+      kind: "image",
+      transcription: `SISTEMA DE ATAQUE E DEFESA — Mundo de Tramas — Dado padrão 1d12 para combate.
+1. VISÃO GERAL — DADO PADRÃO 1D12:
+Todo teste de Ataque e Defesa usa o dado padrão: 1d12.
+Ataques e defesas não evoluem mais por passos. O dado base é sempre 1d12, somado à Perícia, ao Atributo e aos bônus de equipamento.
+2. COMO ATACAR:
+Ataque = 1d12 + Perícia + Atributo (+ Bônus da Arma).
+Corpo a Corpo: Perícia Luta, Atributo FOR (ou DES) — Espada, machado, adaga.
+À Distância: Perícia Pontaria, Atributo DES — Arco, besta, arma de fogo.
+Mágico: Perícia Arcanismo, Atributo INT — Magias e catalisadores.
+3. COMO DEFENDER:
+Defesa = 1d12 + Atributo (+ Armadura / Escudo / Arma).
+ESQUIVA: 1d12 + DES — Desviar do golpe com agilidade.
+APARAR: 1d12 + FOR — Desviar usando a arma ou broquel.
+BLOQUEIO: 1d12 + CON — Absorver com armadura ou escudo.
+4. RESOLUÇÃO E EXEMPLOS PRÁTICOS:
+Ataque >= Defesa -> Acerto! | Defesa > Ataque -> Golpe Evitado!
+Guerreiro (Espada): 1d12 + Luta + FOR (+ bônus da espada).
+Mago (Magia): 1d12 + Arcanismo + INT (+ bônus da varinha).
+Ladina (Esquiva): 1d12 + DES (+ bônus do Couro sombrio).
+RESUMO: Um único dado padrão (1d12) para atacar e defender. Quem domina sua Perícia e Atributo tem vantagem constante no combate.`,
+    },
+
+    // =========================================================================
+    // ABERTURA 7 (Págs. 13–14): Sistema de Armas | Armaduras e Escudos
     // =========================================================================
     {
       id: "page-sistema-de-armas",
-      pageNumber: 11,
+      pageNumber: 13,
       title: "Sistema de Armas",
       chapter: "Armas e Catalisadores",
       section: "Equipamentos",
@@ -657,7 +787,7 @@ Resumo rápido: Cada perícia pertence a um atributo. Para fazer um teste: role 
         "símbolo sagrado",
         "adaga ritualística",
       ],
-      displayOrder: 11,
+      displayOrder: 13,
       status: "published",
       ruleVersion: "1.1",
       kind: "image",
@@ -705,7 +835,7 @@ Filosofia do sistema: cada arma oferece um estilo próprio de combate. Nenhuma a
     },
     {
       id: "page-armaduras-e-escudos",
-      pageNumber: 12,
+      pageNumber: 14,
       title: "Armaduras e Escudos",
       chapter: "Armaduras e Escudos",
       section: "Equipamentos",
@@ -751,7 +881,7 @@ Filosofia do sistema: cada arma oferece um estilo próprio de combate. Nenhuma a
         "escudo torre",
         "escudo bastião",
       ],
-      displayOrder: 12,
+      displayOrder: 14,
       status: "published",
       ruleVersion: "1.1",
       kind: "image",
@@ -792,11 +922,11 @@ Resumo rápido: Leve: mais mobilidade. Média: equilíbrio. Pesada: mais proteç
     },
 
     // =========================================================================
-    // ABERTURA 7 (Págs. 13–14): Domínio de Magias e Técnicas | Lista de Técnicas Marciais
+    // ABERTURA 8 (Págs. 15–16): Domínio de Magias e Técnicas | Lista de Técnicas Marciais
     // =========================================================================
     {
       id: "page-07-dominio-magias-tecnicas",
-      pageNumber: 13,
+      pageNumber: 15,
       title: "Domínio de Magias e Técnicas",
       chapter: "Domínio de Magias e Técnicas",
       section: "Magias & Técnicas",
@@ -831,7 +961,7 @@ Resumo rápido: Leve: mais mobilidade. Média: equilíbrio. Pesada: mais proteç
         "mana",
         "estamina",
       ],
-      displayOrder: 13,
+      displayOrder: 15,
       status: "published",
       ruleVersion: "1.2",
       kind: "image",
@@ -847,7 +977,7 @@ Resumo: o nível mostra a experiência do personagem. O domínio mostra o quanto
     },
     {
       id: "page-lista-tecnicas-marciais",
-      pageNumber: 14,
+      pageNumber: 16,
       title: "Lista de Técnicas Marciais",
       chapter: "Técnicas Marciais",
       section: "Magias & Técnicas",
@@ -876,9 +1006,9 @@ Resumo: o nível mostra a experiência do personagem. O domínio mostra o quanto
         "investida",
         "ataque de oportunidade",
       ],
-      displayOrder: 14,
+      displayOrder: 16,
       status: "published",
-      ruleVersion: "1.4",
+      ruleVersion: "2.0",
       kind: "image",
       transcription: `LISTA DE TÉCNICAS MARCIAIS — Mundo de Tramas • Ordenadas por custo de Estamina.
 AVANÇO (2 Estamina): Após atingir uma criatura, você pode avançar até metade do seu deslocamento sem provocar ataques de oportunidade desse alvo.
@@ -890,7 +1020,7 @@ GOLPE ATORDOANTE (6 Estamina): Seu ataque é direcionado a um ponto vulnerável.
 CORTE PROFUNDO (6 Estamina): Seu golpe provoca um ferimento persistente. O alvo deve realizar um teste de resistência de Constituição ou sofrerá dano de Sangramento até que obtenha sucesso no teste de resistência.
 PROTEÇÃO (6 Estamina): Ao atingir uma criatura, você pode assumir uma posição entre ela e um aliado. Até o início do seu próximo turno, sempre que esse aliado for alvo de um ataque corpo a corpo, você pode se tornar o novo alvo.
 DESARME (6 Estamina): Você tenta retirar a arma ou objeto que o alvo esteja empunhando. Caso ele falhe no teste de resistência de Força, deixa o objeto cair em um espaço adjacente.
-GOLPE PRECISO (6 Estamina): Você concentra toda a força em um único ataque. Você aumenta o passo do dado de ataque da arma até o fim da rodada.
+GOLPE PRECISO (6 Estamina): Você concentra toda a força em um único ataque. Você recebe vantagem no teste de ataque da arma até o fim da rodada.
 FINTAR (6 Estamina): Você engana a guarda do inimigo. O alvo deve fazer um teste de resistência de Sabedoria; em caso de falha, você recebe vantagem no próximo ataque contra esse alvo.
 RUPTURA (6 Estamina): Seu ataque compromete a postura do adversário. O alvo deve fazer um teste de resistência de Sabedoria; em caso de falha, ele recebe desvantagem no próximo ataque que realizar contra você.
 QUEBRA DE GUARDA (8 Estamina): Seu ataque abre a defesa do inimigo. Até o início do seu próximo turno, o alvo não pode usar Aparar e Bloqueio para se defender.
@@ -899,14 +1029,14 @@ INVESTIDA (8 Estamina): Ao atingir um alvo com a Investida, você soma ao dano a
     },
 
     // =========================================================================
-    // ABERTURA 8 (Págs. 15–16): Sistema de Sanidade | Colofão
+    // ABERTURA 9 (Págs. 17–18): Sistema de Sanidade | Ficha de Personagem
     // =========================================================================
     {
       id: "page-sistema-de-sanidade",
-      pageNumber: 15,
+      pageNumber: 17,
       title: "Sistema de Sanidade",
       chapter: "Sanidade e Pavor",
-      section: "Sanidade & Encerramento",
+      section: "Sanidade & Ficha",
       imagePath: "/books/livro-de-regras/pages/sistema-de-sanidade.jpg",
       description:
         "Resistência mental, fórmula da Sanidade Máxima, tabelas por classe e raça, testes de Valor, Colapso, recuperação em descanso longo e Dado de Pavor.",
@@ -931,7 +1061,7 @@ INVESTIDA (8 Estamina): Ao atingir um alvo com a Investida, você soma ao dano a
         "clérigo",
         "alto elfo",
       ],
-      displayOrder: 15,
+      displayOrder: 17,
       status: "published",
       ruleVersion: "1.5",
       kind: "image",
@@ -956,11 +1086,55 @@ Vencer o Pavor (Gratuito): Tirar 1 no Dado de Pavor encerra a condição.
 Controlar o Pavor (1 Sanidade): Reduz o Dado de Pavor em 1 passo antes do teste.`,
     },
     {
+      id: "page-ficha-de-personagem",
+      pageNumber: 18,
+      title: "Ficha de Personagem",
+      chapter: "Ficha de Personagem",
+      section: "Sanidade & Ficha",
+      imagePath: "/books/livro-de-regras/pages/ficha-de-personagem.jpg",
+      description:
+        "Modelo oficial da Ficha de Personagem de Mundo de Tramas: Dados Gerais, Recursos (Vida, Estamina, Mana e Sanidade), Atributos, Defesas e Ataques em 1d12, 31 Perícias e Inventário.",
+      keywords: [
+        "ficha",
+        "ficha de personagem",
+        "dados gerais",
+        "recursos",
+        "vida",
+        "estamina",
+        "mana",
+        "sanidade",
+        "atributos",
+        "defesas",
+        "ataques",
+        "dado padrão 1d12",
+        "perícias",
+        "equipamentos",
+        "inventário",
+      ],
+      displayOrder: 18,
+      status: "published",
+      ruleVersion: "2.0",
+      kind: "image",
+      transcription: `FICHA DE PERSONAGEM — Mundo de Tramas.
+Nome, Retrato do personagem.
+DADOS GERAIS: Perfil, Classe, Nível.
+RECURSOS: Vida (Atual / Máxima), Estamina (Atual / Máxima), Mana (Atual / Máxima), Sanidade (Atual / Máxima).
+ATRIBUTOS: Força (FOR), Destreza (DES), Constituição (CON), Inteligência (INT), Sabedoria (SAB), Carisma (CAR).
+DEFESAS: Dado Padrão: 1d12. Esquiva (DES), Bloqueio (CON), Aparar (FOR). Armadura, RED, DUR.
+ATAQUES: Dado Padrão: 1d12 (+ Perícia + Atrib.). Tabela: Arma / Magia, Acerto, Dano.
+PERÍCIAS (31 perícias): FORÇA (Atletismo, Ferraria, Intimidação Física, Esforço, Luta), DESTREZA (Acrobacia, Furtividade, Ladinagem, Pilotagem, Pontaria), CONSTITUIÇÃO (Vigor), INTELIGÊNCIA (Arcanismo, Runas, Alquimia, História, Investigação, Religião, Análise Tática, Engenharia), SABEDORIA (Valor, Percepção, Intuição, Sobrevivência, Medicina, Adestramento), CARISMA (Persuasão, Enganação, Intimidação, Atuação, Liderança, Negociação).
+EQUIPAMENTOS & INVENTÁRIO.`,
+    },
+
+    // =========================================================================
+    // ABERTURA 10 (Pág. 19): Colofão — Fim do Livro de Regras
+    // =========================================================================
+    {
       id: "page-08-encerramento",
-      pageNumber: 16,
+      pageNumber: 19,
       title: "Colofão — Fim do Livro de Regras",
       chapter: "Encerramento",
-      section: "Sanidade & Encerramento",
+      section: "Encerramento",
       imagePath: null,
       description:
         "Página final ornamentada do Livro de Regras de Mundo de Tramas.",
@@ -972,12 +1146,12 @@ Controlar o Pavor (1 Sanidade): Reduz o Dado de Pavor em 1 passo antes do teste.
         "mundo de tramas",
         "biblioteca",
       ],
-      displayOrder: 16,
+      displayOrder: 19,
       status: "published",
-      ruleVersion: "1.6",
+      ruleVersion: "2.0",
       kind: "colophon",
       transcription:
-        "Mundo de Tramas — Livro de Regras — Fim do Tomo I. Edição Digital Interativa v1.6. Este compêndio integra a Biblioteca de Mundo de Tramas.",
+        "Mundo de Tramas — Livro de Regras — Fim do Tomo I. Edição Digital Interativa v2.0. Este compêndio integra a Biblioteca de Mundo de Tramas.",
     },
   ],
 };
